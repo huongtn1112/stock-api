@@ -25,9 +25,10 @@ async def run_batch_sync_background():
     telegram = get_telegram_notifier()
     
     try:
-        # Calculate date range: past 1 year
+        # Calculate date range: past 90 days (optimized for vnstock API compatibility)
+        # Note: vnstock API may fail with ranges > 90 days for some symbols
         to_date = date.today()
-        from_date = to_date - timedelta(days=365)
+        from_date = to_date - timedelta(days=90)
         
         # Send start notification
         if telegram:
@@ -66,7 +67,7 @@ async def run_batch_sync_background():
                 "date_range": {
                     "from": from_date.isoformat(),
                     "to": to_date.isoformat(),
-                    "years": 1
+                    "days": 90
                 },
                 "optimization": {
                     "parallel": True,
@@ -208,7 +209,7 @@ async def get_missing(
 @router.get("/batch-daily")
 async def sync_batch_daily():
     """
-    🚀 DAILY BATCH SYNC: Start background sync for the past 1 year.
+    🚀 DAILY BATCH SYNC: Start background sync for the past 90 days.
     
     Optimized for daily cron jobs with timeout protection.
     
@@ -222,7 +223,7 @@ async def sync_batch_daily():
         Immediate confirmation that background sync was started
         
     Background process will:
-    - Sync data for the past 1 year (365 days)
+    - Sync data for the past 90 days (optimized for vnstock API)
     - Run in parallel with 3 workers
     - Send completion notifications via Telegram
     """

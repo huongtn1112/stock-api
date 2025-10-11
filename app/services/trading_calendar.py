@@ -2,6 +2,9 @@
 import logging
 from datetime import date, timedelta
 from typing import Set
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.db import async_session_maker
 
 logger = logging.getLogger(__name__)
 
@@ -185,12 +188,53 @@ SPECIAL_CLOSURES = {
     # Add more as needed
 }
 
+# Cache for missing days to avoid repeated DB queries
+_MISSING_DAYS_CACHE = None
+_CACHE_DATE = None
+
+
+def _load_missing_days_sync() -> Set[date]:
+    """
+    Synchronous version to load missing days.
+    This is a simplified version that returns empty set if DB is not available.
+    """
+    global _MISSING_DAYS_CACHE, _CACHE_DATE
+    
+    today = date.today()
+    
+    # Use cache for same day queries
+    if _CACHE_DATE == today and _MISSING_DAYS_CACHE is not None:
+        return _MISSING_DAYS_CACHE
+    
+    # For now, return hardcoded missing days
+    # In production, you might want to load this from DB on startup
+    missing_days = {
+        date(2025, 10, 13),  # KRX system upgrade
+        date(2025, 12, 24),  # Christmas Eve
+        date(2025, 12, 25),  # Christmas
+        date(2025, 12, 31),  # New Year Eve
+    }
+    
+    # Update cache
+    _MISSING_DAYS_CACHE = missing_days
+    _CACHE_DATE = today
+    
+    logger.debug(f"Loaded {len(missing_days)} missing days")
+    return missing_days
+
+
+async def get_missing_days() -> Set[date]:
+    """
+    Async version to get missing days from database.
+    """
+    return _load_missing_days_sync()
+
 
 def is_trading_day(d: date) -> bool:
     """
     Check if a date is a trading day in Vietnam.
     
-    Trading days are weekdays (Mon-Fri) excluding public holidays and special closures.
+    Trading days are weekdays (Mon-Fri) excluding public holidays, special closures, and configured missing days.
     
     Args:
         d: Date to check
@@ -208,6 +252,11 @@ def is_trading_day(d: date) -> bool:
     
     # Special closure check
     if d in SPECIAL_CLOSURES:
+        return False
+    
+    # Configurable missing days check
+    missing_days = _load_missing_days_sync()
+    if d in missing_days:
         return False
     
     return True

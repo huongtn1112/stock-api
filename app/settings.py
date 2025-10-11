@@ -11,6 +11,11 @@ class Settings(BaseSettings):
     MAX_WORKERS: int = 3  # Giảm từ 8 → 3 cho free tier (1 CPU, 1GB RAM)
     CHUNK_DAYS: int = 365
     
+    # Market hours (Vietnam timezone GMT+7)
+    MARKET_OPEN_HOUR: int = 9   # 9:00 AM
+    MARKET_CLOSE_HOUR: int = 15  # 3:00 PM (15:00)
+    DATA_READY_HOUR: int = 16    # 4:00 PM (16:00) - data available 1 hour after close
+    
     # Telegram notifications
     TELEGRAM_BOT_TOKEN: Optional[str] = None
     TELEGRAM_GROUP_CHAT_ID: Optional[str] = None

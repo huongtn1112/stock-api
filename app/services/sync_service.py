@@ -57,53 +57,85 @@ async def sync_symbol(
         min_date = min(existing_dates) if existing_dates else None
         all_missing_dates = get_missing_trading_days(from_date, to_date, existing_dates, min_date=min_date)
         
-        # FILTER: Ignore recent dates that might not have data yet (vnstock delay)
-        # Ignore dates in current month and last month as data might be delayed
+        # SMART IGNORE LOGIC: Based on current month completeness and market hours
+        # NEW LOGIC:
+        # 1. Check if today is a trading day and if data should be available
+        # 2. If current month has ANY missing trading days -> sync entire month
+        # 3. Otherwise -> ignore recent days based on data availability time
+        
+        from datetime import datetime, time
+        from app.services.trading_calendar import is_trading_day
+        
         today = date.today()
+        current_time = datetime.now().time()
         current_month_start = today.replace(day=1)
-        last_month_end = current_month_start - timedelta(days=1)
-        last_month_start = last_month_end.replace(day=1)
         
-        ignore_start = last_month_start
-        missing_dates = {d for d in all_missing_dates if d < ignore_start}
+        # Check if data should be available for today
+        data_ready_time = time(settings.DATA_READY_HOUR, 0)  # 16:00
+        is_today_trading_day = is_trading_day(today)
+        is_data_ready_for_today = current_time >= data_ready_time
         
-        # ADDITIONAL FILTER: Ignore very old dates that are persistently missing
-        # If a date is > 2 years old and still missing, likely data doesn't exist
-        two_years_ago = today - timedelta(days=730)
-        persistently_missing = {d for d in missing_dates if d < two_years_ago}
-        if persistently_missing:
-            missing_dates = missing_dates - persistently_missing
-            logger.info(f"🗂️ {symbol}: Ignored {len(persistently_missing)} very old missing dates (>2 years)")
+        # Check if current month has any missing trading days
+        current_month_missing = {d for d in all_missing_dates if d >= current_month_start}
         
-        if len(all_missing_dates) != len(missing_dates):
-            ignored_count = len(all_missing_dates) - len(missing_dates)
-            ignored_dates = sorted([d for d in all_missing_dates if d >= ignore_start or d < two_years_ago])
-            logger.info(f"⏰ {symbol}: Ignored {ignored_count} dates (recent/old): {[d.isoformat() for d in ignored_dates[:5]]}...")
+        # Special handling for today if it's a trading day
+        if is_today_trading_day and not is_data_ready_for_today:
+            # Today is trading day but data not ready yet -> exclude today from missing check
+            current_month_missing = {d for d in current_month_missing if d < today}
+            logger.debug(f"⏰ {symbol}: Today is trading day but data not ready yet (wait until {data_ready_time})")
         
-        if not missing_dates:
-            logger.info(f"✅ {symbol}: Up to date")
-            return {
-                "symbol": symbol,
-                "status": "up_to_date",
-                "missing_count": 0,
-                "inserted": 0,
-                "updated": 0
-            }
+        has_current_month_missing = len(current_month_missing) > 0
         
-        # EARLY EXIT OPTIMIZATION: Skip if very few old missing dates
-        # If <= 20 missing dates AND all are older than 1 month, skip to save resources
-        one_month_ago = date.today() - timedelta(days=30)
-        old_missing_dates = {d for d in missing_dates if d <= one_month_ago}
+        if has_current_month_missing:
+            # Current month has missing data -> DON'T ignore anything (sync entire month)
+            should_ignore_recent = False
+            ignore_cutoff_date = None
+            logger.info(f"🔄 {symbol}: Current month has {len(current_month_missing)} missing dates - syncing entire month (no ignore)")
+        else:
+            # Current month is complete -> only ignore today if data not ready yet
+            if is_today_trading_day and not is_data_ready_for_today:
+                should_ignore_recent = True
+                ignore_cutoff_date = today  # Ignore only today
+                logger.debug(f"⏰ {symbol}: Current month complete, ignoring today (data not ready)")
+            else:
+                # No need to ignore anything - current month is complete and today's data is ready (or today is not trading day)
+                should_ignore_recent = False
+                ignore_cutoff_date = None
+                logger.debug(f"✅ {symbol}: Current month complete, no ignore needed")
         
-        if len(missing_dates) <= 20 and len(old_missing_dates) == len(missing_dates):
-            logger.info(f"⏭️ {symbol}: Skipping {len(missing_dates)} old missing dates (all >1 month old)")
-            return {
-                "symbol": symbol,
-                "status": "skipped_old_data",
-                "missing_count": len(missing_dates),
-                "inserted": 0,
-                "updated": 0
-            }
+        # ENHANCED MISSING DATA DETECTION
+        # Check for significant missing data that should trigger re-sync
+        # Count BEFORE filtering to get accurate missing counts
+        one_year_ago = today - timedelta(days=365)
+        one_month_ago = today - timedelta(days=30)
+        
+        # Count missing dates in the last year and last month BEFORE filtering
+        missing_last_year = {d for d in all_missing_dates if d >= one_year_ago}
+        missing_last_month = {d for d in all_missing_dates if d >= one_month_ago}
+        
+        should_refetch = False
+        refetch_reason = ""
+        refetch_date_range = None
+        
+        if len(missing_last_year) > 20:
+            should_refetch = True
+            refetch_reason = f"High missing data in last year: {len(missing_last_year)} dates"
+            refetch_date_range = (one_year_ago, to_date)
+            logger.info(f"🔄 {symbol}: {refetch_reason} - will refetch last year")
+        elif len(missing_last_month) > 1:
+            should_refetch = True
+            refetch_reason = f"High missing data in last month: {len(missing_last_month)} dates"
+            refetch_date_range = (one_month_ago, to_date)
+            logger.info(f"🔄 {symbol}: {refetch_reason} - will refetch last month")
+        
+        # NOW apply the ignore filter for normal processing
+        # FIXED: Only filter if we should ignore recent dates
+        if should_ignore_recent and ignore_cutoff_date:
+            missing_dates = {d for d in all_missing_dates if d < ignore_cutoff_date}
+            logger.debug(f"📊 {symbol}: Filtered missing dates (ignoring >= {ignore_cutoff_date}): {len(missing_dates)}")
+        else:
+            missing_dates = all_missing_dates
+            logger.debug(f"📊 {symbol}: Using all missing dates (no ignore): {len(missing_dates)}")
         
         # OPTIMIZATION: If many missing dates (>100) OR long time range (>2 years), fetch in larger chunks
         years_back = (to_date - from_date).days // 365

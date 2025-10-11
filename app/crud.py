@@ -14,6 +14,7 @@ from app.models import (
     StockDataDetail,
     StockRealtimePrice,
     SyncLog,
+    MissingDay,
 )
 
 
@@ -376,3 +377,94 @@ async def update_symbol_status(
     
     await session.execute(stmt)
     await session.commit()
+
+
+# Missing Days CRUD Operations
+
+async def get_missing_days(
+    session: AsyncSession,
+    from_date: Optional[date] = None,
+    to_date: Optional[date] = None
+) -> List[MissingDay]:
+    """
+    Get missing days within a date range.
+    
+    Args:
+        session: Database session
+        from_date: Optional start date
+        to_date: Optional end date
+        
+    Returns:
+        List of MissingDay objects
+    """
+    stmt = select(MissingDay)
+    
+    if from_date:
+        stmt = stmt.where(MissingDay.date >= from_date)
+    if to_date:
+        stmt = stmt.where(MissingDay.date <= to_date)
+    
+    stmt = stmt.order_by(MissingDay.date)
+    
+    result = await session.execute(stmt)
+    return list(result.scalars().all())
+
+
+async def add_missing_day(
+    session: AsyncSession,
+    missing_date: date,
+    reason: str
+) -> MissingDay:
+    """
+    Add a new missing day.
+    
+    Args:
+        session: Database session
+        missing_date: Date to mark as missing
+        reason: Reason for the missing day
+        
+    Returns:
+        Created MissingDay object
+    """
+    missing_day = MissingDay(date=missing_date, reason=reason)
+    session.add(missing_day)
+    await session.commit()
+    await session.refresh(missing_day)
+    return missing_day
+
+
+async def remove_missing_day(
+    session: AsyncSession,
+    missing_date: date
+) -> None:
+    """
+    Remove a missing day.
+    
+    Args:
+        session: Database session
+        missing_date: Date to remove from missing days
+    """
+    from sqlalchemy import delete
+    
+    stmt = delete(MissingDay).where(MissingDay.date == missing_date)
+    await session.execute(stmt)
+    await session.commit()
+
+
+async def is_date_missing(
+    session: AsyncSession,
+    check_date: date
+) -> bool:
+    """
+    Check if a date is marked as missing.
+    
+    Args:
+        session: Database session
+        check_date: Date to check
+        
+    Returns:
+        True if date is missing, False otherwise
+    """
+    stmt = select(MissingDay).where(MissingDay.date == check_date)
+    result = await session.execute(stmt)
+    return result.scalar_one_or_none() is not None

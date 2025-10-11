@@ -173,3 +173,20 @@ class SyncLog(Base):
     
     def __repr__(self) -> str:
         return f"<SyncLog(type={self.sync_type}, symbol={self.symbol}, date={self.sync_date}, status={self.status})>"
+
+
+class MissingDay(Base):
+    """Missing days table for special closure dates."""
+    
+    __tablename__ = "missing_day"
+    __table_args__ = (
+        Index("idx_missing_day_date", "date"),
+        {"schema": "vni"}
+    )
+    
+    date: Mapped[date] = mapped_column(Date, primary_key=True)
+    reason: Mapped[str] = mapped_column(String(255), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
+    
+    def __repr__(self) -> str:
+        return f"<MissingDay(date={self.date}, reason={self.reason})>"

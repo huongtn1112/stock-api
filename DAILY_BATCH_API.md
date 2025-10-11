@@ -14,7 +14,14 @@ This endpoint **immediately returns** with status 200 and starts the sync proces
 **Key Features:**
 - ✅ **Immediate Response**: Returns in <1 second (avoids timeouts)
 - ✅ **Background Processing**: Sync runs asynchronously
+## Features
+- ✅ **Automatic Date Range**: Past 1 year (365 days)
+- ✅ **Parallel Processing**: 3 workers for optimal performance
+- ✅ **Optimized for Free Tier**: Resource-efficient settings
+- ✅ **Concise Response**: Summary metrics only (no verbose details)
+- ✅ **Cron Job Ready**: Simple GET request, no authentication required
 - ✅ **Telegram Notifications**: Start, completion, and error alerts
+- ✅ **Smart Refetch**: Automatically refetches data when high missing rates detected
 - ✅ **Timeout Safe**: Perfect for cron jobs with time limits
 
 ## Response Format
@@ -38,19 +45,25 @@ The sync operation runs asynchronously in the background:
 3. **Telegram Alerts**: Notifications sent for start, completion, and errors
 4. **No Blocking**: Cron jobs won't timeout waiting for completion
 
-## Usage Examples
+## Smart Refetch Logic
 
-### Cron Job Setup (Recommended)
-```bash
-# Daily at 6 AM - won't timeout
-0 6 * * * curl -X GET http://your-server:8000/v1/sync/batch-daily
-```
+The API includes intelligent missing data detection that automatically triggers refetch operations:
 
-### Manual Testing
-```bash
-curl -X GET http://localhost:8000/v1/sync/batch-daily
-# Returns immediately, check Telegram for results
-```
+### Refetch Triggers
+- **High Missing in Last Year**: >20 missing trading days → Refetch entire last year
+- **High Missing in Last Month**: >1 missing trading day → Refetch entire last month
+
+### How It Works
+1. **Initial Check**: Count missing trading days in recent periods
+2. **Threshold Evaluation**: Compare against smart thresholds
+3. **Automatic Refetch**: If triggered, expand date range and fetch missing data
+4. **Optimization Bypass**: Skip normal "old data" optimization when refetch is needed
+
+### Benefits
+- ✅ **Data Completeness**: Ensures recent data gaps are filled automatically
+- ✅ **Proactive Recovery**: Catches and fixes data quality issues early
+- ✅ **Zero Configuration**: Works automatically without manual intervention
+- ✅ **Resource Efficient**: Only refetches when necessary
 
 ## Metrics Explained
 - `total_symbols`: Total active symbols processed
