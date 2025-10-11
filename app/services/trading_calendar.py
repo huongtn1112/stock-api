@@ -164,6 +164,8 @@ VIETNAM_HOLIDAYS = {
     date(2030, 4, 30),  # 30/4
     date(2030, 5, 1),   # 1/5
     date(2030, 9, 2),   # 2/9
+}
+
 # Special market closure dates (not holidays but market was closed)
 SPECIAL_CLOSURES = {
     # COVID-19 related closures
