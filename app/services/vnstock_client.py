@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 @retry(
     stop=stop_after_attempt(3),
     wait=wait_exponential(multiplier=1, min=2, max=10),
-    retry=retry_if_exception_type((ConnectionError, TimeoutError)),
+    retry=retry_if_exception_type((ConnectionError, TimeoutError, ValueError)),
 )
 def _fetch_stock_data_vnstock3(
     symbol: str,
@@ -92,8 +92,8 @@ def _fetch_stock_data_vnstock3(
         return records
         
     except Exception as e:
-        logger.error(f"Error fetching data for {symbol}: {e}")
-        return []
+        logger.error(f"Error fetching data for {symbol}: {type(e).__name__}: {e}")
+        raise  # Re-raise to trigger retry
 
 
 async def fetch_ohlcv(
