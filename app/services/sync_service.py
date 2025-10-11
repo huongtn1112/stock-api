@@ -67,8 +67,14 @@ async def sync_symbol(
         
         logger.info(f"📊 {symbol}: Found {len(missing_dates)} missing trading days")
         
+        # OPTIMIZATION: If many missing dates (>100), fetch in larger chunks to reduce API calls
+        chunk_days = settings.CHUNK_DAYS
+        if len(missing_dates) > 100:
+            chunk_days = 3 * 365  # Fetch 3 years at once for symbols with many missing dates
+            logger.info(f"🔄 {symbol}: Using large chunks ({chunk_days} days) due to {len(missing_dates)} missing dates")
+        
         # Fetch data from vnstock
-        records = await fetch_ohlcv(symbol, from_date, to_date)
+        records = await fetch_ohlcv(symbol, from_date, to_date, chunk_days=chunk_days)
         
         if not records:
             logger.warning(f"⚠️ {symbol}: No data returned from vnstock")

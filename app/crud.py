@@ -76,6 +76,7 @@ async def bulk_upsert_stock_data(
     Bulk upsert stock data with ON CONFLICT handling.
     
     OPTIMIZED: Better rowcount handling for accurate reporting.
+    FIX: Deduplicate rows by (symbol, date) to prevent CardinalityViolation.
     
     Args:
         session: Database session
@@ -88,6 +89,7 @@ async def bulk_upsert_stock_data(
         return 0
     
     # Convert date strings to datetime objects and ensure proper types
+    processed_rows = []
     for row in rows:
         # Convert trade_date string to datetime
         if 'date' in row and isinstance(row['date'], str):
@@ -103,8 +105,32 @@ async def bulk_upsert_stock_data(
         # Ensure volume is int
         if 'volume' in row and row['volume'] is not None:
             row['volume'] = int(row['volume'])
+        
+        processed_rows.append(row)
     
-    stmt = insert(StockData).values(rows)
+    # FIX: Deduplicate by (symbol, date) - keep the last occurrence
+    # This prevents CardinalityViolation when multiple rows conflict with same PK
+    seen_keys = set()
+    deduplicated_rows = []
+    for row in reversed(processed_rows):  # Reverse to keep last occurrence
+        key = (row['symbol'], row['date'])
+        if key not in seen_keys:
+            seen_keys.add(key)
+            deduplicated_rows.append(row)
+    
+    deduplicated_rows.reverse()  # Restore original order
+    
+    # Log deduplication if it occurred
+    if len(deduplicated_rows) < len(processed_rows):
+        from app.settings import settings
+        import logging
+        logger = logging.getLogger(__name__)
+        logger.warning(f"Deduplicated {len(processed_rows) - len(deduplicated_rows)} duplicate rows in bulk_upsert_stock_data")
+    
+    if not deduplicated_rows:
+        return 0
+    
+    stmt = insert(StockData).values(deduplicated_rows)
     
     # Define update columns (all except primary keys)
     update_dict = {
@@ -123,9 +149,8 @@ async def bulk_upsert_stock_data(
     result = await session.execute(stmt)
     await session.commit()
     
-    # PostgreSQL ON CONFLICT doesn't return accurate rowcount
-    # Return number of rows we attempted to insert
-    return len(rows)
+    # Return number of unique rows we attempted to insert
+    return len(deduplicated_rows)
 
 
 # ==================== Intraday Data CRUD ====================

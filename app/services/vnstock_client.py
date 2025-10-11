@@ -1,7 +1,7 @@
 """VNStock client for fetching stock data."""
 import logging
 from datetime import date, timedelta
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 
 from tenacity import (
     retry,
@@ -99,7 +99,8 @@ def _fetch_stock_data_vnstock3(
 async def fetch_ohlcv(
     symbol: str,
     start_date: date,
-    end_date: date
+    end_date: date,
+    chunk_days: Optional[int] = None
 ) -> List[Dict[str, Any]]:
     """
     Fetch OHLCV data for a symbol with chunking for large date ranges.
@@ -108,14 +109,16 @@ async def fetch_ohlcv(
         symbol: Stock symbol
         start_date: Start date
         end_date: End date
+        chunk_days: Days per chunk (default: from settings)
         
     Returns:
         List of dictionaries with stock data
     """
+    if chunk_days is None:
+        chunk_days = settings.CHUNK_DAYS
+    
     all_records = []
     current_start = start_date
-    chunk_days = settings.CHUNK_DAYS
-    
     while current_start <= end_date:
         current_end = min(
             current_start + timedelta(days=chunk_days - 1),
