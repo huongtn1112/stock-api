@@ -7,6 +7,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.routers import health, sync, admin, intraday
+from app.services.telegram_notifier import init_telegram_notifier
+from app.settings import settings
 
 # Configure logging
 logging.basicConfig(
@@ -21,6 +23,14 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI):
     """Lifespan context manager for startup/shutdown events."""
     logger.info("Starting VN Stock Sync API")
+    
+    # Initialize Telegram notifier if configured
+    if settings.TELEGRAM_BOT_TOKEN and settings.TELEGRAM_GROUP_CHAT_ID:
+        init_telegram_notifier(settings.TELEGRAM_BOT_TOKEN, settings.TELEGRAM_GROUP_CHAT_ID)
+        logger.info("✅ Telegram notifications enabled")
+    else:
+        logger.warning("⚠️ Telegram notifications not configured (missing bot token or chat ID)")
+    
     yield
     logger.info("Shutting down VN Stock Sync API")
 

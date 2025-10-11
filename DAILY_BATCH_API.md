@@ -24,6 +24,7 @@ curl -X POST http://localhost:8000/admin/sync-all-missing \
 - ✅ **Optimized for Free Tier**: Resource-efficient settings
 - ✅ **Comprehensive Metrics**: Success rates, error counts, records inserted
 - ✅ **Cron Job Ready**: Simple GET request, no authentication required
+- ✅ **Telegram Notifications**: Automatic alerts on success/failure
 
 ## Response Format
 ```json
@@ -84,11 +85,65 @@ curl -X GET http://localhost:8000/v1/sync/batch-daily | jq '.summary'
 - `success_rate`: Percentage of successful syncs
 - `avg_records_per_symbol`: Average new records per symbol
 
-## Optimizations
-- **Early Exit**: Skips symbols with ≤20 missing dates that are >1 month old
-- **Parallel Processing**: 3 concurrent workers for faster sync
-- **Chunking**: Large date ranges split into manageable chunks
-- **Resource Limits**: Optimized for free tier constraints
+## Telegram Notifications
+
+The API automatically sends notifications to Telegram when sync operations complete:
+
+### Success Notification
+When sync completes successfully, you'll receive a detailed summary:
+
+```
+🚀 Stock Sync Completed Successfully
+
+📅 Time: 2025-10-11 14:30:00
+📊 Summary:
+• Total Symbols: 1500
+• Success: 1450 ✅
+• Errors: 25 ❌
+• No Data: 15 📭
+• Up to Date: 10 🔄
+• Skipped Old: 5 ⏭️
+
+💾 Records Inserted: 25000
+📈 Success Rate: 96.67%
+📊 Avg Records/Symbol: 16.7
+
+📅 Date Range: 2024-10-11 → 2025-10-11
+⚡ Optimization: Parallel processing with 3 workers
+```
+
+### Error Notification
+When sync fails, you'll receive an alert with error details:
+
+```
+🚨 Stock Sync Failed
+
+📅 Time: 2025-10-11 14:30:00
+❌ Error: Database connection timeout
+
+📋 Details:
+• Status: Failed
+• Endpoint: /v1/sync/batch-daily
+• Timestamp: 2025-10-11 14:30:00
+
+🔧 Action Required: Check server logs for detailed error information
+📞 Contact: System Administrator
+```
+
+### Configuration
+Set these environment variables to enable Telegram notifications:
+
+```bash
+TELEGRAM_BOT_TOKEN=your_bot_token_from_botfather
+TELEGRAM_GROUP_CHAT_ID=your_group_chat_id
+```
+
+### Testing Notifications
+Test your Telegram setup:
+
+```bash
+curl -X POST http://localhost:8000/v1/sync/test-telegram
+```
 
 ## Error Handling
 - Returns HTTP 500 with error details on failure

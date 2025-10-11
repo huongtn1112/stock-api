@@ -12,6 +12,7 @@ from app.services.sync_service import (
     sync_all_symbols,
     get_missing_dates
 )
+from app.services.telegram_notifier import get_telegram_notifier
 
 router = APIRouter(prefix="/v1/sync", tags=["sync"])
 
@@ -146,10 +147,13 @@ async def sync_batch_daily():
     - Runs in parallel with 3 workers (optimized for free tier)
     - Returns detailed metrics and results
     - Perfect for daily cron job automation
+    - Sends Telegram notifications on success/failure
     
     Returns:
         Detailed sync results with metrics
     """
+    telegram = get_telegram_notifier()
+    
     try:
         # Calculate date range: past 1 year
         to_date = date.today()
@@ -166,7 +170,7 @@ async def sync_batch_daily():
         results = sync_result["results"]
         metrics = sync_result["metrics"]
         
-        return {
+        response_data = {
             "status": "completed",
             "summary": {
                 "total_symbols": metrics["total_symbols"],
@@ -193,5 +197,54 @@ async def sync_batch_daily():
             "details": results
         }
         
+        # Send success notification to Telegram
+        if telegram:
+            await telegram.send_sync_success_notification(response_data["summary"])
+        
+        return response_data
+        
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Daily batch sync failed: {str(e)}")
+        error_message = str(e)
+        
+        # Send error notification to Telegram
+        if telegram:
+            await telegram.send_sync_error_notification(error_message)
+        
+        raise HTTPException(status_code=500, detail=f"Daily batch sync failed: {error_message}")
+
+
+@router.post("/test-telegram")
+async def test_telegram_notification():
+    """
+    🧪 Test Telegram notification configuration.
+    
+    Sends a test message to verify Telegram bot setup.
+    
+    Returns:
+        Test result
+    """
+    telegram = get_telegram_notifier()
+    
+    if not telegram:
+        raise HTTPException(
+            status_code=500, 
+            detail="Telegram notifications not configured. Check TELEGRAM_BOT_TOKEN and TELEGRAM_GROUP_CHAT_ID in environment variables."
+        )
+    
+    try:
+        success = await telegram.send_test_notification()
+        
+        if success:
+            return {
+                "status": "success",
+                "message": "Test notification sent to Telegram successfully",
+                "chat_id": telegram.chat_id
+            }
+        else:
+            raise HTTPException(
+                status_code=500,
+                detail="Failed to send test notification. Check bot token and chat ID configuration."
+            )
+            
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Telegram test failed: {str(e)}")

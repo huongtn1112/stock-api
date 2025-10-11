@@ -11,6 +11,10 @@ class Settings(BaseSettings):
     MAX_WORKERS: int = 3  # Giảm từ 8 → 3 cho free tier (1 CPU, 1GB RAM)
     CHUNK_DAYS: int = 365
     
+    # Telegram notifications
+    TELEGRAM_BOT_TOKEN: Optional[str] = None
+    TELEGRAM_GROUP_CHAT_ID: Optional[str] = None
+    
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
