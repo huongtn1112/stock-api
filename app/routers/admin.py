@@ -28,6 +28,13 @@ class BackfillRequest(BaseModel):
     parallel: bool = Field(True, description="Run in parallel")
 
 
+class ValidateSymbolsRequest(BaseModel):
+    """Request model for validating symbols."""
+    max_symbols: Optional[int] = Field(None, description="Limit number of symbols to validate")
+    days_back: int = Field(30, description="Days to look back for validation")
+    dry_run: bool = Field(True, description="Only validate, don't update database")
+
+
 @router.post("/sync-all-missing")
 async def sync_all_missing_data(
     request: SyncAllMissingRequest = SyncAllMissingRequest()
@@ -61,28 +68,28 @@ async def sync_all_missing_data(
     max_workers = request.max_workers or min(settings.MAX_WORKERS, 3)
     
     # Gọi optimized sync_all_symbols
-    results = await sync_all_symbols(
+    sync_result = await sync_all_symbols(
         from_date=from_date,
         to_date=to_date,
         parallel=request.parallel,
         max_workers=max_workers
     )
     
-    # Tính toán thống kê tổng hợp
-    total_symbols = len(results)
-    success_count = sum(1 for r in results if r.get('status') == 'success')
-    error_count = sum(1 for r in results if r.get('status') == 'error')
-    up_to_date_count = sum(1 for r in results if r.get('status') == 'up_to_date')
-    total_inserted = sum(r.get('inserted', 0) for r in results)
+    results = sync_result["results"]
+    metrics = sync_result["metrics"]
     
     return {
         "status": "completed",
         "summary": {
-            "total_symbols": total_symbols,
-            "success": success_count,
-            "errors": error_count,
-            "up_to_date": up_to_date_count,
-            "total_records_inserted": total_inserted,
+            "total_symbols": metrics["total_symbols"],
+            "success": metrics["success_count"],
+            "errors": metrics["error_count"],
+            "no_data": metrics["no_data_count"],
+            "up_to_date": metrics["up_to_date_count"],
+            "total_records_inserted": metrics["total_inserted"],
+            "success_rate": f"{metrics['success_rate']}%",
+            "error_rate": f"{metrics['error_rate']}%",
+            "avg_records_per_symbol": metrics["avg_records_per_symbol"],
             "date_range": {
                 "from": from_date.isoformat(),
                 "to": to_date.isoformat(),
@@ -150,6 +157,49 @@ async def backfill_historical_data(
     }
 
 
+@router.post("/validate-symbols")
+async def validate_symbols_endpoint(
+    request: ValidateSymbolsRequest = ValidateSymbolsRequest()
+):
+    """
+    🔍 Validate all active symbols by attempting to fetch recent data.
+    
+    This helps identify invalid or delisted symbols before full sync.
+    Invalid symbols will be automatically disabled (unless dry_run=True).
+    
+    Args:
+        request: Validation configuration
+        
+    Returns:
+        Validation results and summary
+    """
+    from app.services.symbol_validator import validate_all_symbols
+    
+    result = await validate_all_symbols(
+        max_symbols=request.max_symbols,
+        days_back=request.days_back,
+        dry_run=request.dry_run
+    )
+    
+    return {
+        "status": "completed",
+        "validation_summary": {
+            "total_checked": result["total_symbols"],
+            "valid_count": result["valid_count"],
+            "no_data_count": result["no_data_count"],
+            "error_count": result["error_count"],
+            "disabled_count": result.get("disabled_count", 0),
+            "dry_run": result["dry_run"]
+        },
+        "invalid_symbols": {
+            "no_data": result["no_data_symbols"],
+            "errors": result["error_symbols"]
+        },
+        "valid_symbols": result["valid_symbols"][:10],  # Show first 10
+        "note": "Run with dry_run=false to automatically disable invalid symbols"
+    }
+
+
 @router.get("/stats")
 async def get_database_stats(db: AsyncSession = Depends(get_db)):
     """
@@ -207,4 +257,30 @@ async def get_database_stats(db: AsyncSession = Depends(get_db)):
             "total_records": total_records
         },
         "top_symbols_by_coverage": coverage
+    }
+
+
+@router.get("/sync-metrics")
+async def get_sync_metrics():
+    """
+    📊 Get recent sync metrics and performance statistics.
+    
+    Returns aggregated metrics from recent sync operations.
+    Note: This is a simplified version. For production, consider storing metrics in database.
+    """
+    # For now, return placeholder. In production, you'd query from a metrics table
+    return {
+        "note": "Metrics tracking implemented in sync_all_symbols. Check sync results for detailed metrics.",
+        "available_metrics": [
+            "total_symbols",
+            "success_count",
+            "error_count",
+            "no_data_count",
+            "up_to_date_count",
+            "total_inserted",
+            "success_rate",
+            "error_rate",
+            "avg_records_per_symbol"
+        ],
+        "recommendation": "Use /admin/sync-all-missing endpoint to see live metrics"
     }

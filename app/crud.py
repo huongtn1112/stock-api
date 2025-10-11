@@ -326,3 +326,28 @@ async def get_realtime_price(
     stmt = select(StockRealtimePrice).where(StockRealtimePrice.symbol == symbol)
     result = await session.execute(stmt)
     return result.scalar_one_or_none()
+
+
+async def update_symbol_status(
+    session: AsyncSession,
+    symbol: str,
+    is_active: bool
+) -> None:
+    """
+    Update the active status of a symbol in stock_config.
+    
+    Args:
+        session: Database session
+        symbol: Stock symbol
+        is_active: New active status
+    """
+    from sqlalchemy import update
+    
+    stmt = (
+        update(StockConfig)
+        .where(StockConfig.symbol == symbol)
+        .values(is_active=is_active)
+    )
+    
+    await session.execute(stmt)
+    await session.commit()

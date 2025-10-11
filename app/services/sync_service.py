@@ -135,7 +135,7 @@ async def sync_all_symbols(
     to_date: Optional[date] = None,
     parallel: bool = False,
     max_workers: Optional[int] = None
-) -> List[Dict[str, Any]]:
+) -> Dict[str, Any]:
     """
     Synchronize data for all active symbols.
     
@@ -151,7 +151,7 @@ async def sync_all_symbols(
         max_workers: Max parallel workers (default: from settings, recommended 2-3 for free tier)
         
     Returns:
-        List of sync results for each symbol
+        Dictionary with sync results and metrics
     """
     # Get active symbols (use temporary session)
     async with async_session_maker() as temp_session:
@@ -159,7 +159,20 @@ async def sync_all_symbols(
     
     if not symbols:
         logger.warning("No active symbols found")
-        return []
+        return {
+            "results": [],
+            "metrics": {
+                "total_symbols": 0,
+                "success_count": 0,
+                "error_count": 0,
+                "no_data_count": 0,
+                "up_to_date_count": 0,
+                "total_inserted": 0,
+                "success_rate": 0.0,
+                "error_rate": 0.0,
+                "avg_records_per_symbol": 0.0
+            }
+        }
     
     logger.info(f"🚀 Starting sync for {len(symbols)} symbols")
     
@@ -206,14 +219,38 @@ async def sync_all_symbols(
             result = await sync_symbol(symbol, from_date, to_date, session=None)
             results.append(result)
     
-    # Summary logging
+    # Calculate metrics
     success_count = sum(1 for r in results if r.get('status') == 'success')
     error_count = sum(1 for r in results if r.get('status') == 'error')
+    no_data_count = sum(1 for r in results if r.get('status') == 'no_data')
+    up_to_date_count = sum(1 for r in results if r.get('status') == 'up_to_date')
     total_inserted = sum(r.get('inserted', 0) for r in results)
     
-    logger.info(f"✅ Sync completed: {success_count} success, {error_count} errors, {total_inserted} records inserted")
+    total_symbols = len(symbols)
+    success_rate = (success_count / total_symbols * 100) if total_symbols > 0 else 0.0
+    error_rate = (error_count / total_symbols * 100) if total_symbols > 0 else 0.0
+    avg_records_per_symbol = total_inserted / total_symbols if total_symbols > 0 else 0.0
     
-    return results
+    metrics = {
+        "total_symbols": total_symbols,
+        "success_count": success_count,
+        "error_count": error_count,
+        "no_data_count": no_data_count,
+        "up_to_date_count": up_to_date_count,
+        "total_inserted": total_inserted,
+        "success_rate": round(success_rate, 2),
+        "error_rate": round(error_rate, 2),
+        "avg_records_per_symbol": round(avg_records_per_symbol, 2)
+    }
+    
+    # Summary logging
+    logger.info(f"✅ Sync completed: {success_count} success, {error_count} errors, {total_inserted} records inserted")
+    logger.info(f"📊 Success rate: {metrics['success_rate']}%, Error rate: {metrics['error_rate']}%")
+    
+    return {
+        "results": results,
+        "metrics": metrics
+    }
 
 
 async def get_missing_dates(
