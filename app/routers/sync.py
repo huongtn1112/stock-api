@@ -1,6 +1,7 @@
 """Sync router for stock data synchronization."""
 from datetime import date, timedelta
 from typing import Optional
+import asyncio
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -15,6 +16,76 @@ from app.services.sync_service import (
 from app.services.telegram_notifier import get_telegram_notifier
 
 router = APIRouter(prefix="/v1/sync", tags=["sync"])
+
+
+async def run_batch_sync_background():
+    """
+    Background task to run daily batch sync and send notifications.
+    """
+    telegram = get_telegram_notifier()
+    
+    try:
+        # Calculate date range: past 1 year
+        to_date = date.today()
+        from_date = to_date - timedelta(days=365)
+        
+        # Send start notification
+        if telegram:
+            await telegram.send_message(
+                f"🚀 *Daily Batch Sync Started*\n\n"
+                f"📅 Date Range: {from_date} → {to_date}\n"
+                f"⚡ Mode: Parallel (3 workers)\n"
+                f"⏰ Started at: {date.today().isoformat()}\n\n"
+                f"_Sync will complete in background..._"
+            )
+        
+        # Call sync_all_symbols with optimized settings for daily batch
+        sync_result = await sync_all_symbols(
+            from_date=from_date,
+            to_date=to_date,
+            parallel=True,
+            max_workers=3
+        )
+        
+        results = sync_result["results"]
+        metrics = sync_result["metrics"]
+        
+        response_data = {
+            "status": "completed",
+            "summary": {
+                "total_symbols": metrics["total_symbols"],
+                "success": metrics["success_count"],
+                "errors": metrics["error_count"],
+                "no_data": metrics["no_data_count"],
+                "up_to_date": metrics["up_to_date_count"],
+                "skipped_old": metrics["skipped_old_count"],
+                "total_records_inserted": metrics["total_inserted"],
+                "success_rate": f"{metrics['success_rate']}%",
+                "error_rate": f"{metrics['error_rate']}%",
+                "avg_records_per_symbol": round(metrics["avg_records_per_symbol"], 1),
+                "date_range": {
+                    "from": from_date.isoformat(),
+                    "to": to_date.isoformat(),
+                    "years": 1
+                },
+                "optimization": {
+                    "parallel": True,
+                    "max_workers": 3,
+                    "note": "Daily batch optimized for cron jobs"
+                }
+            }
+        }
+        
+        # Send success notification to Telegram
+        if telegram:
+            await telegram.send_sync_success_notification(response_data["summary"])
+        
+    except Exception as e:
+        error_message = str(e)
+        
+        # Send error notification to Telegram
+        if telegram:
+            await telegram.send_sync_error_notification(error_message)
 
 
 class SyncRequest(BaseModel):
@@ -137,80 +208,40 @@ async def get_missing(
 @router.get("/batch-daily")
 async def sync_batch_daily():
     """
-    🚀 DAILY BATCH SYNC: Sync all missing data for the past 1 year.
+    🚀 DAILY BATCH SYNC: Start background sync for the past 1 year.
     
-    Optimized for daily cron jobs. Equivalent to:
-    POST /admin/sync-all-missing with {"years_back": 1, "parallel": true, "max_workers": 3}
+    Optimized for daily cron jobs with timeout protection.
     
     This endpoint:
-    - Syncs data for the past 1 year (365 days)
-    - Runs in parallel with 3 workers (optimized for free tier)
-    - Returns detailed metrics and results
-    - Perfect for daily cron job automation
-    - Sends Telegram notifications on success/failure
+    - Returns immediately with 200 status (avoids timeout)
+    - Starts sync in background task
+    - Sends Telegram notifications for start/completion/failure
+    - Perfect for cron jobs with 30s timeout limits
     
     Returns:
-        Detailed sync results with metrics
+        Immediate confirmation that background sync was started
+        
+    Background process will:
+    - Sync data for the past 1 year (365 days)
+    - Run in parallel with 3 workers
+    - Send completion notifications via Telegram
     """
-    telegram = get_telegram_notifier()
-    
     try:
-        # Calculate date range: past 1 year
-        to_date = date.today()
-        from_date = to_date - timedelta(days=365)
+        # Start background sync task
+        asyncio.create_task(run_batch_sync_background())
         
-        # Call sync_all_symbols with optimized settings for daily batch
-        sync_result = await sync_all_symbols(
-            from_date=from_date,
-            to_date=to_date,
-            parallel=True,
-            max_workers=3
-        )
-        
-        results = sync_result["results"]
-        metrics = sync_result["metrics"]
-        
-        response_data = {
-            "status": "completed",
-            "summary": {
-                "total_symbols": metrics["total_symbols"],
-                "success": metrics["success_count"],
-                "errors": metrics["error_count"],
-                "no_data": metrics["no_data_count"],
-                "up_to_date": metrics["up_to_date_count"],
-                "skipped_old": metrics["skipped_old_count"],
-                "total_records_inserted": metrics["total_inserted"],
-                "success_rate": f"{metrics['success_rate']}%",
-                "error_rate": f"{metrics['error_rate']}%",
-                "avg_records_per_symbol": metrics["avg_records_per_symbol"],
-                "date_range": {
-                    "from": from_date.isoformat(),
-                    "to": to_date.isoformat(),
-                    "years": 1
-                },
-                "optimization": {
-                    "parallel": True,
-                    "max_workers": 3,
-                    "note": "Daily batch optimized for cron jobs"
-                }
-            },
-            "details": results
+        return {
+            "status": "accepted",
+            "message": "Daily batch sync started in background",
+            "timestamp": date.today().isoformat(),
+            "note": "Check Telegram for completion notifications"
         }
         
-        # Send success notification to Telegram
-        if telegram:
-            await telegram.send_sync_success_notification(response_data["summary"])
-        
-        return response_data
-        
     except Exception as e:
-        error_message = str(e)
-        
-        # Send error notification to Telegram
-        if telegram:
-            await telegram.send_sync_error_notification(error_message)
-        
-        raise HTTPException(status_code=500, detail=f"Daily batch sync failed: {error_message}")
+        raise HTTPException(
+            status_code=500, 
+            detail=f"Failed to start background sync: {str(e)}"
+        )
 
 
 @router.post("/test-telegram")

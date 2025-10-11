@@ -1,7 +1,7 @@
 # Daily Batch Sync API
 
 ## Overview
-The `/v1/sync/batch-daily` endpoint provides a simple GET API for daily cron job automation to sync Vietnamese stock data for the past year.
+The `/v1/sync/batch-daily` endpoint provides a timeout-safe API for daily cron job automation to sync Vietnamese stock data.
 
 ## Endpoint
 ```
@@ -9,69 +9,47 @@ GET /v1/sync/batch-daily
 ```
 
 ## Description
-This endpoint automatically syncs all missing stock data for the past 1 year (365 days) with optimized settings for daily batch processing.
+This endpoint **immediately returns** with status 200 and starts the sync process in the background. This prevents timeout issues in cron jobs with 30-second limits.
 
-**Equivalent to:**
-```bash
-curl -X POST http://localhost:8000/admin/sync-all-missing \
-  -H "Content-Type: application/json" \
-  -d '{"years_back": 1, "parallel": true, "max_workers": 3}'
-```
-
-## Features
-- ✅ **Automatic Date Range**: Past 1 year (365 days)
-- ✅ **Parallel Processing**: 3 workers for optimal performance
-- ✅ **Optimized for Free Tier**: Resource-efficient settings
-- ✅ **Comprehensive Metrics**: Success rates, error counts, records inserted
-- ✅ **Cron Job Ready**: Simple GET request, no authentication required
-- ✅ **Telegram Notifications**: Automatic alerts on success/failure
+**Key Features:**
+- ✅ **Immediate Response**: Returns in <1 second (avoids timeouts)
+- ✅ **Background Processing**: Sync runs asynchronously
+- ✅ **Telegram Notifications**: Start, completion, and error alerts
+- ✅ **Timeout Safe**: Perfect for cron jobs with time limits
 
 ## Response Format
 ```json
 {
-  "status": "completed",
-  "summary": {
-    "total_symbols": 1500,
-    "success": 1450,
-    "errors": 25,
-    "no_data": 15,
-    "up_to_date": 10,
-    "skipped_old": 5,
-    "total_records_inserted": 25000,
-    "success_rate": "96.67%",
-    "error_rate": "1.67%",
-    "avg_records_per_symbol": 16.67,
-    "date_range": {
-      "from": "2024-10-11",
-      "to": "2025-10-11",
-      "years": 1
-    },
-    "optimization": {
-      "parallel": true,
-      "max_workers": 3,
-      "note": "Daily batch optimized for cron jobs"
-    }
-  },
-  "details": [...]
+  "status": "accepted",
+  "message": "Daily batch sync started in background",
+  "timestamp": "2025-10-11",
+  "note": "Check Telegram for completion notifications"
 }
 ```
 
+**Note**: This endpoint returns immediately. The actual sync runs in background and results are sent via Telegram notifications.
+
+## Background Processing
+
+The sync operation runs asynchronously in the background:
+
+1. **Immediate Response**: Endpoint returns in <1 second
+2. **Background Sync**: Data synchronization continues in background task
+3. **Telegram Alerts**: Notifications sent for start, completion, and errors
+4. **No Blocking**: Cron jobs won't timeout waiting for completion
+
 ## Usage Examples
 
-### Cron Job Setup
+### Cron Job Setup (Recommended)
 ```bash
-# Daily at 6 AM
+# Daily at 6 AM - won't timeout
 0 6 * * * curl -X GET http://your-server:8000/v1/sync/batch-daily
 ```
 
 ### Manual Testing
 ```bash
 curl -X GET http://localhost:8000/v1/sync/batch-daily
-```
-
-### With Logging
-```bash
-curl -X GET http://localhost:8000/v1/sync/batch-daily | jq '.summary'
+# Returns immediately, check Telegram for results
 ```
 
 ## Metrics Explained
@@ -87,10 +65,22 @@ curl -X GET http://localhost:8000/v1/sync/batch-daily | jq '.summary'
 
 ## Telegram Notifications
 
-The API automatically sends notifications to Telegram when sync operations complete:
+The API automatically sends notifications to Telegram at different stages:
+
+### Start Notification
+When sync begins in background, you'll receive:
+```
+🚀 Daily Batch Sync Started
+
+📅 Date Range: 2024-10-11 → 2025-10-11
+⚡ Mode: Parallel (3 workers)
+⏰ Started at: 2025-10-11
+
+Sync will complete in background...
+```
 
 ### Success Notification
-When sync completes successfully, you'll receive a detailed summary:
+When sync completes successfully, you'll receive detailed summary:
 
 ```
 🚀 Stock Sync Completed Successfully
