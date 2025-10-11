@@ -90,18 +90,28 @@ async def sync_symbol(
                 "updated": 0
             }
         
-        logger.info(f"📊 {symbol}: Found {len(missing_dates)} missing trading days")
+        # EARLY EXIT OPTIMIZATION: Skip if very few old missing dates
+        # If <= 20 missing dates AND all are older than 1 month, skip to save resources
+        one_month_ago = date.today() - timedelta(days=30)
+        old_missing_dates = {d for d in missing_dates if d <= one_month_ago}
         
-        # DEBUG: Log specific missing dates if few
-        if len(missing_dates) <= 20:
-            missing_list = sorted(list(missing_dates))
-            logger.info(f"📅 {symbol}: Missing dates: {[d.isoformat() for d in missing_list]}")
+        if len(missing_dates) <= 20 and len(old_missing_dates) == len(missing_dates):
+            logger.info(f"⏭️ {symbol}: Skipping {len(missing_dates)} old missing dates (all >1 month old)")
+            return {
+                "symbol": symbol,
+                "status": "skipped_old_data",
+                "missing_count": len(missing_dates),
+                "inserted": 0,
+                "updated": 0
+            }
         
-        # OPTIMIZATION: If many missing dates (>100), fetch in larger chunks to reduce API calls
+        # OPTIMIZATION: If many missing dates (>100) OR long time range (>2 years), fetch in larger chunks
+        years_back = (to_date - from_date).days // 365
         chunk_days = settings.CHUNK_DAYS
-        if len(missing_dates) > 100:
-            chunk_days = 3 * 365  # Fetch 3 years at once for symbols with many missing dates
-            logger.info(f"🔄 {symbol}: Using large chunks ({chunk_days} days) due to {len(missing_dates)} missing dates")
+        
+        if len(missing_dates) > 100 or years_back > 2:
+            chunk_days = 3 * 365  # Fetch 3 years at once for large ranges
+            logger.info(f"🔄 {symbol}: Using large chunks ({chunk_days} days) due to {len(missing_dates)} missing dates or {years_back} years back")
         
         # Fetch data from vnstock
         records = await fetch_ohlcv(symbol, from_date, to_date, chunk_days=chunk_days)
@@ -260,6 +270,7 @@ async def sync_all_symbols(
     error_count = sum(1 for r in results if r.get('status') == 'error')
     no_data_count = sum(1 for r in results if r.get('status') == 'no_data')
     up_to_date_count = sum(1 for r in results if r.get('status') == 'up_to_date')
+    skipped_old_count = sum(1 for r in results if r.get('status') == 'skipped_old_data')
     total_inserted = sum(r.get('inserted', 0) for r in results)
     
     total_symbols = len(symbols)
@@ -273,6 +284,7 @@ async def sync_all_symbols(
         "error_count": error_count,
         "no_data_count": no_data_count,
         "up_to_date_count": up_to_date_count,
+        "skipped_old_count": skipped_old_count,
         "total_inserted": total_inserted,
         "success_rate": round(success_rate, 2),
         "error_rate": round(error_rate, 2),
