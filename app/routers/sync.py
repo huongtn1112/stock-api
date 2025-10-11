@@ -1,5 +1,5 @@
 """Sync router for stock data synchronization."""
-from datetime import date
+from datetime import date, timedelta
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -13,7 +13,7 @@ from app.services.sync_service import (
     get_missing_dates
 )
 
-router = APIRouter(prefix="/sync", tags=["sync"])
+router = APIRouter(prefix="/v1/sync", tags=["sync"])
 
 
 class SyncRequest(BaseModel):
@@ -131,3 +131,67 @@ async def get_missing(
         raise HTTPException(status_code=400, detail=f"Invalid date format: {e}")
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/batch-daily")
+async def sync_batch_daily():
+    """
+    🚀 DAILY BATCH SYNC: Sync all missing data for the past 1 year.
+    
+    Optimized for daily cron jobs. Equivalent to:
+    POST /admin/sync-all-missing with {"years_back": 1, "parallel": true, "max_workers": 3}
+    
+    This endpoint:
+    - Syncs data for the past 1 year (365 days)
+    - Runs in parallel with 3 workers (optimized for free tier)
+    - Returns detailed metrics and results
+    - Perfect for daily cron job automation
+    
+    Returns:
+        Detailed sync results with metrics
+    """
+    try:
+        # Calculate date range: past 1 year
+        to_date = date.today()
+        from_date = to_date - timedelta(days=365)
+        
+        # Call sync_all_symbols with optimized settings for daily batch
+        sync_result = await sync_all_symbols(
+            from_date=from_date,
+            to_date=to_date,
+            parallel=True,
+            max_workers=3
+        )
+        
+        results = sync_result["results"]
+        metrics = sync_result["metrics"]
+        
+        return {
+            "status": "completed",
+            "summary": {
+                "total_symbols": metrics["total_symbols"],
+                "success": metrics["success_count"],
+                "errors": metrics["error_count"],
+                "no_data": metrics["no_data_count"],
+                "up_to_date": metrics["up_to_date_count"],
+                "skipped_old": metrics["skipped_old_count"],
+                "total_records_inserted": metrics["total_inserted"],
+                "success_rate": f"{metrics['success_rate']}%",
+                "error_rate": f"{metrics['error_rate']}%",
+                "avg_records_per_symbol": metrics["avg_records_per_symbol"],
+                "date_range": {
+                    "from": from_date.isoformat(),
+                    "to": to_date.isoformat(),
+                    "years": 1
+                },
+                "optimization": {
+                    "parallel": True,
+                    "max_workers": 3,
+                    "note": "Daily batch optimized for cron jobs"
+                }
+            },
+            "details": results
+        }
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Daily batch sync failed: {str(e)}")
