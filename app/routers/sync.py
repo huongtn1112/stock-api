@@ -1,0 +1,133 @@
+"""Sync router for stock data synchronization."""
+from datetime import date
+from typing import Optional
+
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.db import get_db
+from app.services.sync_service import (
+    sync_symbol,
+    sync_all_symbols,
+    get_missing_dates
+)
+
+router = APIRouter(prefix="/sync", tags=["sync"])
+
+
+class SyncRequest(BaseModel):
+    """Request model for sync operations."""
+    from_date: Optional[str] = Field(None, description="Start date in YYYY-MM-DD format")
+    to_date: Optional[str] = Field(None, description="End date in YYYY-MM-DD format")
+
+
+class SyncAllRequest(BaseModel):
+    """Request model for syncing all symbols."""
+    from_date: Optional[str] = Field(None, description="Start date in YYYY-MM-DD format")
+    to_date: Optional[str] = Field(None, description="End date in YYYY-MM-DD format")
+    parallel: bool = Field(False, description="Whether to run in parallel")
+
+
+@router.post("/symbol/{symbol}")
+async def sync_single_symbol(
+    symbol: str,
+    request: SyncRequest = SyncRequest(),
+    db: AsyncSession = Depends(get_db)
+):
+    """
+    Synchronize data for a single symbol.
+    
+    Args:
+        symbol: Stock symbol to sync
+        request: Optional date range
+        db: Database session
+        
+    Returns:
+        Sync result dictionary
+    """
+    try:
+        # Parse dates
+        from_date = date.fromisoformat(request.from_date) if request.from_date else None
+        to_date = date.fromisoformat(request.to_date) if request.to_date else None
+        
+        # Pass session to sync_symbol
+        result = await sync_symbol(symbol.upper(), from_date, to_date, session=db)
+        return result
+        
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=f"Invalid date format: {e}")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/all")
+async def sync_all(
+    request: SyncAllRequest = SyncAllRequest()
+):
+    """
+    Synchronize data for all active symbols.
+    
+    OPTIMIZED: No longer requires db session parameter.
+    Each worker creates its own session to avoid connection conflicts.
+    
+    Args:
+        request: Sync configuration
+        
+    Returns:
+        List of sync results
+    """
+    try:
+        # Parse dates
+        from_date = date.fromisoformat(request.from_date) if request.from_date else None
+        to_date = date.fromisoformat(request.to_date) if request.to_date else None
+        
+        # Call optimized sync function (creates own sessions)
+        results = await sync_all_symbols(
+            from_date,
+            to_date,
+            parallel=request.parallel
+        )
+        
+        return {
+            "total": len(results),
+            "results": results
+        }
+        
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=f"Invalid date format: {e}")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/missing/{symbol}")
+async def get_missing(
+    symbol: str,
+    from_date: Optional[str] = None,
+    to_date: Optional[str] = None,
+    db: AsyncSession = Depends(get_db)
+):
+    """
+    Get missing dates for a symbol without fetching data.
+    
+    Args:
+        symbol: Stock symbol
+        from_date: Optional start date (YYYY-MM-DD)
+        to_date: Optional end date (YYYY-MM-DD)
+        db: Database session
+        
+    Returns:
+        Missing dates information
+    """
+    try:
+        # Parse dates
+        from_dt = date.fromisoformat(from_date) if from_date else None
+        to_dt = date.fromisoformat(to_date) if to_date else None
+        
+        result = await get_missing_dates(db, symbol.upper(), from_dt, to_dt)
+        return result
+        
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=f"Invalid date format: {e}")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
