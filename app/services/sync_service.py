@@ -53,7 +53,32 @@ async def sync_symbol(
         existing_dates = await get_existing_dates(session, symbol, from_date, to_date)
         
         # Calculate missing TRADING days (excludes weekends + holidays)
-        missing_dates = get_missing_trading_days(from_date, to_date, existing_dates)
+        # OPTIMIZATION: Use earliest existing date as min_date to avoid counting pre-IPO dates
+        min_date = min(existing_dates) if existing_dates else None
+        all_missing_dates = get_missing_trading_days(from_date, to_date, existing_dates, min_date=min_date)
+        
+        # FILTER: Ignore recent dates that might not have data yet (vnstock delay)
+        # Ignore dates in current month and last month as data might be delayed
+        today = date.today()
+        current_month_start = today.replace(day=1)
+        last_month_end = current_month_start - timedelta(days=1)
+        last_month_start = last_month_end.replace(day=1)
+        
+        ignore_start = last_month_start
+        missing_dates = {d for d in all_missing_dates if d < ignore_start}
+        
+        # ADDITIONAL FILTER: Ignore very old dates that are persistently missing
+        # If a date is > 2 years old and still missing, likely data doesn't exist
+        two_years_ago = today - timedelta(days=730)
+        persistently_missing = {d for d in missing_dates if d < two_years_ago}
+        if persistently_missing:
+            missing_dates = missing_dates - persistently_missing
+            logger.info(f"🗂️ {symbol}: Ignored {len(persistently_missing)} very old missing dates (>2 years)")
+        
+        if len(all_missing_dates) != len(missing_dates):
+            ignored_count = len(all_missing_dates) - len(missing_dates)
+            ignored_dates = sorted([d for d in all_missing_dates if d >= ignore_start or d < two_years_ago])
+            logger.info(f"⏰ {symbol}: Ignored {ignored_count} dates (recent/old): {[d.isoformat() for d in ignored_dates[:5]]}...")
         
         if not missing_dates:
             logger.info(f"✅ {symbol}: Up to date")
@@ -66,6 +91,11 @@ async def sync_symbol(
             }
         
         logger.info(f"📊 {symbol}: Found {len(missing_dates)} missing trading days")
+        
+        # DEBUG: Log specific missing dates if few
+        if len(missing_dates) <= 20:
+            missing_list = sorted(list(missing_dates))
+            logger.info(f"📅 {symbol}: Missing dates: {[d.isoformat() for d in missing_list]}")
         
         # OPTIMIZATION: If many missing dates (>100), fetch in larger chunks to reduce API calls
         chunk_days = settings.CHUNK_DAYS
