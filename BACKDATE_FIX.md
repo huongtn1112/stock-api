@@ -134,7 +134,7 @@ Batch 3/31: BSI,BSR,C4G → ✅ 3/3 success (1.7s)
 
 ### Step 2: Verify Database
 ```bash
-psql "postgres://app:****@api-trade-huongtr1112.b.aivencloud.com:22198/app?sslmode=require" \
+psql "$DATABASE_URL" \
   -c "SELECT COUNT(*) as records, COUNT(DISTINCT symbol) as symbols FROM vni.indicator_values;"
 ```
 

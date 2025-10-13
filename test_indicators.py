@@ -8,6 +8,7 @@ Tests vertical format storage with all indicators.
 import asyncio
 import sys
 import httpx
+import os
 from datetime import date, timedelta
 
 
@@ -188,7 +189,7 @@ async def test_5_verify_database():
         import asyncpg
         
         conn = await asyncpg.connect(
-            "postgres://app:****@api-trade-huongtr1112.b.aivencloud.com:22198/app?sslmode=require"
+            os.environ.get('DATABASE_URL')
         )
         
         # Count total indicator values
