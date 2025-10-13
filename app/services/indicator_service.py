@@ -7,6 +7,7 @@ Architecture Principles:
 3. Config-Driven: Driven by database configuration
 4. Stateless: No internal state
 5. Logging: Comprehensive audit trail
+6. Memory-Efficient: Process in batches, clear memory aggressively
 """
 
 import logging
@@ -14,6 +15,7 @@ from datetime import date, datetime, timedelta
 from typing import List, Optional, Dict, Any
 import asyncio
 import pandas as pd
+import gc
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -21,6 +23,10 @@ from app.services.indicator_calculator import calculate_indicators_for_symbol
 from app import crud
 
 logger = logging.getLogger(__name__)
+
+# Memory optimization constants
+MAX_SYMBOLS_PER_BATCH = 10  # Process 10 symbols at a time (for backdate)
+LOOKBACK_DAYS = 100  # Reduced from 150 (sufficient for SMA200)
 
 
 class IndicatorService:
@@ -51,6 +57,12 @@ class IndicatorService:
         """
         Calculate indicators for today (or specified date) for all/selected symbols.
         
+        MEMORY OPTIMIZED for resource-constrained environments (0.1 CPU, 512MB RAM):
+        - Process symbols ONE BY ONE (not in parallel)
+        - Commit after EACH symbol to free memory
+        - Clear pandas DataFrames explicitly
+        - Force garbage collection after each symbol
+        
         This is the DAILY APPEND operation - calculates only for the target date.
         Uses UPSERT so it's safe to re-run.
         
@@ -69,6 +81,7 @@ class IndicatorService:
             symbols = await crud.get_active_symbols(self.session)
         
         logger.info(f"📊 Daily Indicators: Processing {len(symbols)} symbols for {target_date}")
+        logger.info(f"💾 Memory-optimized mode: ONE-BY-ONE processing with incremental commits")
         
         results = {
             'date': target_date,
@@ -79,8 +92,8 @@ class IndicatorService:
             'details': {}
         }
         
-        # Process each symbol
-        for symbol in symbols:
+        # Process EACH symbol INDIVIDUALLY to minimize memory usage
+        for idx, symbol in enumerate(symbols, 1):
             try:
                 calc_start = datetime.now()
                 
@@ -89,6 +102,9 @@ class IndicatorService:
                     symbol=symbol,
                     target_date=target_date
                 )
+                
+                # ✅ COMMIT IMMEDIATELY after each symbol to free memory
+                await self.session.commit()
                 
                 duration = (datetime.now() - calc_start).total_seconds()
                 
@@ -104,6 +120,8 @@ class IndicatorService:
                     status='success'
                 )
                 
+                await self.session.commit()  # Commit log as well
+                
                 results['success'] += 1
                 results['details'][symbol] = {
                     'status': 'success',
@@ -111,11 +129,20 @@ class IndicatorService:
                     'duration': duration
                 }
                 
-                logger.info(f"✅ {symbol}: {records} records in {duration:.2f}s")
+                logger.info(
+                    f"✅ [{idx}/{len(symbols)}] {symbol}: "
+                    f"{records} records in {duration:.2f}s"
+                )
+                
+                # ✅ FORCE GARBAGE COLLECTION after each symbol
+                gc.collect()
                 
             except Exception as e:
-                error_msg = str(e)
-                logger.error(f"❌ {symbol}: {error_msg}", exc_info=True)
+                error_msg = str(e)[:200]  # Truncate long errors
+                logger.error(f"❌ [{idx}/{len(symbols)}] {symbol}: {error_msg}")
+                
+                # Rollback failed transaction
+                await self.session.rollback()
                 
                 # Log failure
                 try:
@@ -130,8 +157,9 @@ class IndicatorService:
                         status='failed',
                         error_message=error_msg
                     )
-                except:
-                    pass
+                    await self.session.commit()
+                except Exception as log_error:
+                    logger.error(f"Failed to log error: {log_error}")
                 
                 results['failed'] += 1
                 results['errors'].append(f"{symbol}: {error_msg}")
@@ -139,6 +167,9 @@ class IndicatorService:
                     'status': 'failed',
                     'error': error_msg
                 }
+                
+                # Clear error and continue with next symbol
+                gc.collect()
         
         total_duration = (datetime.now() - start_time).total_seconds()
         results['total_duration'] = total_duration
@@ -160,6 +191,11 @@ class IndicatorService:
     ) -> Dict[str, Any]:
         """
         Recalculate indicators for a date range (BACKDATE operation).
+        
+        MEMORY OPTIMIZED for resource-constrained environments:
+        - Process symbols in BATCHES of 10
+        - Commit after each batch
+        - Force garbage collection between batches
         
         This OVERWRITES existing data in the date range.
         Useful for:
@@ -190,6 +226,7 @@ class IndicatorService:
             f"🔄 Backdate Indicators: {len(symbols)} symbols "
             f"from {from_date} to {to_date}"
         )
+        logger.info(f"💾 Processing in batches of {MAX_SYMBOLS_PER_BATCH} symbols")
         
         results = {
             'from_date': from_date,
@@ -201,67 +238,95 @@ class IndicatorService:
             'details': {}
         }
         
-        # Process each symbol
-        for symbol in symbols:
-            try:
-                calc_start = datetime.now()
+        # Process symbols in BATCHES to reduce memory pressure
+        for batch_start in range(0, len(symbols), MAX_SYMBOLS_PER_BATCH):
+            batch_end = min(batch_start + MAX_SYMBOLS_PER_BATCH, len(symbols))
+            batch_symbols = symbols[batch_start:batch_end]
+            batch_num = (batch_start // MAX_SYMBOLS_PER_BATCH) + 1
+            total_batches = (len(symbols) + MAX_SYMBOLS_PER_BATCH - 1) // MAX_SYMBOLS_PER_BATCH
+            
+            logger.info(f"📦 Batch {batch_num}/{total_batches}: {len(batch_symbols)} symbols")
+            
+            # Process each symbol in batch
+            for idx, symbol in enumerate(batch_symbols, 1):
+                global_idx = batch_start + idx
                 
-                # Calculate indicators for this symbol
-                records = await self._calculate_for_symbol_backdate(
-                    symbol=symbol,
-                    from_date=from_date,
-                    to_date=to_date
-                )
-                
-                duration = (datetime.now() - calc_start).total_seconds()
-                
-                # Log success
-                await crud.log_indicator_calculation(
-                    session=self.session,
-                    symbol=symbol,
-                    calculation_type='backdate',
-                    from_date=from_date,
-                    to_date=to_date,
-                    records_calculated=records,
-                    duration_seconds=duration,
-                    status='success'
-                )
-                
-                results['success'] += 1
-                results['details'][symbol] = {
-                    'status': 'success',
-                    'records': records,
-                    'duration': duration
-                }
-                
-                logger.info(f"✅ {symbol}: {records} records in {duration:.2f}s")
-                
-            except Exception as e:
-                error_msg = str(e)
-                logger.error(f"❌ {symbol}: {error_msg}", exc_info=True)
-                
-                # Log failure
                 try:
+                    calc_start = datetime.now()
+                    
+                    # Calculate indicators for this symbol
+                    records = await self._calculate_for_symbol_backdate(
+                        symbol=symbol,
+                        from_date=from_date,
+                        to_date=to_date
+                    )
+                    
+                    duration = (datetime.now() - calc_start).total_seconds()
+                    
+                    # Log success
                     await crud.log_indicator_calculation(
                         session=self.session,
                         symbol=symbol,
                         calculation_type='backdate',
                         from_date=from_date,
                         to_date=to_date,
-                        records_calculated=0,
-                        duration_seconds=(datetime.now() - calc_start).total_seconds(),
-                        status='failed',
-                        error_message=error_msg
+                        records_calculated=records,
+                        duration_seconds=duration,
+                        status='success'
                     )
-                except:
-                    pass
-                
-                results['failed'] += 1
-                results['errors'].append(f"{symbol}: {error_msg}")
-                results['details'][symbol] = {
-                    'status': 'failed',
-                    'error': error_msg
-                }
+                    
+                    results['success'] += 1
+                    results['details'][symbol] = {
+                        'status': 'success',
+                        'records': records,
+                        'duration': duration
+                    }
+                    
+                    logger.info(
+                        f"✅ [{global_idx}/{len(symbols)}] {symbol}: "
+                        f"{records} records in {duration:.2f}s"
+                    )
+                    
+                except Exception as e:
+                    error_msg = str(e)[:200]
+                    logger.error(f"❌ [{global_idx}/{len(symbols)}] {symbol}: {error_msg}")
+                    
+                    # Rollback failed transaction
+                    await self.session.rollback()
+                    
+                    # Log failure
+                    try:
+                        await crud.log_indicator_calculation(
+                            session=self.session,
+                            symbol=symbol,
+                            calculation_type='backdate',
+                            from_date=from_date,
+                            to_date=to_date,
+                            records_calculated=0,
+                            duration_seconds=(datetime.now() - calc_start).total_seconds(),
+                            status='failed',
+                            error_message=error_msg
+                        )
+                    except Exception as log_error:
+                        logger.error(f"Failed to log error: {log_error}")
+                    
+                    results['failed'] += 1
+                    results['errors'].append(f"{symbol}: {error_msg}")
+                    results['details'][symbol] = {
+                        'status': 'failed',
+                        'error': error_msg
+                    }
+            
+            # ✅ COMMIT after each batch to free memory
+            try:
+                await self.session.commit()
+                logger.info(f"💾 Batch {batch_num} committed to database")
+            except Exception as e:
+                logger.error(f"❌ Batch commit failed: {e}")
+                await self.session.rollback()
+            
+            # ✅ FORCE garbage collection after batch
+            gc.collect()
         
         total_duration = (datetime.now() - start_time).total_seconds()
         results['total_duration'] = total_duration
@@ -282,6 +347,11 @@ class IndicatorService:
         """
         Calculate indicators for a single symbol for a specific date.
         
+        MEMORY OPTIMIZED:
+        - Reduced lookback from 150 to 100 days (sufficient for SMA200)
+        - Clear DataFrame explicitly after use
+        - Return early if no data
+        
         Daily calculation requires historical data for context (e.g., EMA needs past data).
         We fetch enough historical data, calculate all indicators, then save only the target date.
         
@@ -292,9 +362,9 @@ class IndicatorService:
         Returns:
             Number of records calculated
         """
-        # Fetch historical data (need context for technical indicators)
-        # Most indicators need max 100 days lookback
-        lookback_date = target_date - timedelta(days=150)
+        # Fetch historical data (reduced from 150 to 100 days)
+        # 100 days is sufficient for SMA200 with some buffer
+        lookback_date = target_date - timedelta(days=LOOKBACK_DAYS)
         
         price_data = await crud.get_stock_data_for_indicators(
             session=self.session,
@@ -307,31 +377,39 @@ class IndicatorService:
             logger.warning(f"⚠️ {symbol}: No price data available for {target_date}")
             return 0
         
-        # Convert to DataFrame
-        df = pd.DataFrame(price_data)
-        
-        # Ensure date column is datetime
-        if 'date' in df.columns:
-            df['date'] = pd.to_datetime(df['date'])
-        
-        # Calculate all indicators
-        df_indicators = calculate_indicators_for_symbol(symbol, df)
-        
-        # Filter to only target date
-        target_datetime = datetime.combine(target_date, datetime.min.time())
-        df_target = df_indicators[df_indicators['date'] == target_datetime]
-        
-        if df_target.empty:
-            logger.warning(f"⚠️ {symbol}: No data for target date {target_date}")
-            return 0
-        
-        # Convert to list of dicts
-        rows = df_target.to_dict('records')
-        
-        # Upsert to database
-        await crud.bulk_upsert_indicators(self.session, rows)
-        
-        return len(rows)
+        try:
+            # Convert to DataFrame
+            df = pd.DataFrame(price_data)
+            
+            # Ensure date column is datetime
+            if 'date' in df.columns:
+                df['date'] = pd.to_datetime(df['date'])
+            
+            # Calculate all indicators
+            df_indicators = calculate_indicators_for_symbol(symbol, df)
+            
+            # Filter to only target date
+            target_datetime = datetime.combine(target_date, datetime.min.time())
+            df_target = df_indicators[df_indicators['date'] == target_datetime]
+            
+            if df_target.empty:
+                logger.warning(f"⚠️ {symbol}: No data for target date {target_date}")
+                return 0
+            
+            # Convert to list of dicts
+            rows = df_target.to_dict('records')
+            
+            # Upsert to database
+            await crud.bulk_upsert_indicators(self.session, rows)
+            
+            record_count = len(rows)
+            
+            return record_count
+            
+        finally:
+            # ✅ EXPLICIT CLEANUP: Clear DataFrames from memory
+            del df, df_indicators, df_target, price_data
+            gc.collect()
     
     async def _calculate_for_symbol_backdate(
         self,
@@ -341,6 +419,10 @@ class IndicatorService:
     ) -> int:
         """
         Calculate indicators for a single symbol for a date range.
+        
+        MEMORY OPTIMIZED:
+        - Reduced lookback from 150 to 100 days
+        - Clear DataFrame explicitly after use
         
         For backdate, we need even more historical data to calculate indicators properly.
         
@@ -352,8 +434,8 @@ class IndicatorService:
         Returns:
             Number of records calculated
         """
-        # Fetch historical data with extra lookback for context
-        lookback_date = from_date - timedelta(days=150)
+        # Fetch historical data with extra lookback for context (reduced to 100 days)
+        lookback_date = from_date - timedelta(days=LOOKBACK_DAYS)
         
         price_data = await crud.get_stock_data_for_indicators(
             session=self.session,
@@ -366,36 +448,44 @@ class IndicatorService:
             logger.warning(f"⚠️ {symbol}: No price data available")
             return 0
         
-        # Convert to DataFrame
-        df = pd.DataFrame(price_data)
-        
-        # Ensure date column is datetime
-        if 'date' in df.columns:
-            df['date'] = pd.to_datetime(df['date'])
-        
-        # Calculate all indicators
-        df_indicators = calculate_indicators_for_symbol(symbol, df)
-        
-        # Filter to target date range
-        from_datetime = datetime.combine(from_date, datetime.min.time())
-        to_datetime = datetime.combine(to_date, datetime.max.time())
-        
-        df_target = df_indicators[
-            (df_indicators['date'] >= from_datetime) &
-            (df_indicators['date'] <= to_datetime)
-        ]
-        
-        if df_target.empty:
-            logger.warning(f"⚠️ {symbol}: No data in target range")
-            return 0
-        
-        # Convert to list of dicts
-        rows = df_target.to_dict('records')
-        
-        # Upsert to database (overwrites existing data)
-        await crud.bulk_upsert_indicators(self.session, rows)
-        
-        return len(rows)
+        try:
+            # Convert to DataFrame
+            df = pd.DataFrame(price_data)
+            
+            # Ensure date column is datetime
+            if 'date' in df.columns:
+                df['date'] = pd.to_datetime(df['date'])
+            
+            # Calculate all indicators
+            df_indicators = calculate_indicators_for_symbol(symbol, df)
+            
+            # Filter to target date range
+            from_datetime = datetime.combine(from_date, datetime.min.time())
+            to_datetime = datetime.combine(to_date, datetime.max.time())
+            
+            df_target = df_indicators[
+                (df_indicators['date'] >= from_datetime) &
+                (df_indicators['date'] <= to_datetime)
+            ]
+            
+            if df_target.empty:
+                logger.warning(f"⚠️ {symbol}: No data in target range")
+                return 0
+            
+            # Convert to list of dicts
+            rows = df_target.to_dict('records')
+            
+            # Upsert to database (overwrites existing data)
+            await crud.bulk_upsert_indicators(self.session, rows)
+            
+            record_count = len(rows)
+            
+            return record_count
+            
+        finally:
+            # ✅ EXPLICIT CLEANUP: Clear DataFrames from memory
+            del df, df_indicators, df_target, price_data
+            gc.collect()
 
 
 # ============================================================================

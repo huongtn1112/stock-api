@@ -4,7 +4,13 @@ services:
     env: python
     plan: starter
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn -k uvicorn.workers.UvicornWorker app.main:app --bind 0.0.0.0:$PORT --workers 1
+    # ✅ OPTIMIZED for 0.1 CPU, 512MB RAM (Free Tier)
+    # - workers=1: Only 1 worker to minimize memory
+    # - timeout=300: 5 minutes (long enough for background tasks)
+    # - worker-class=uvicorn: Async worker
+    # - max-requests=100: Restart worker after 100 requests to prevent memory leaks
+    # - max-requests-jitter=20: Randomize restart to avoid all workers restarting at once
+    startCommand: gunicorn -k uvicorn.workers.UvicornWorker app.main:app --bind 0.0.0.0:$PORT --workers 1 --timeout 300 --max-requests 100 --max-requests-jitter 20 --graceful-timeout 30
     envVars:
       - key: DATABASE_URL
         sync: false
