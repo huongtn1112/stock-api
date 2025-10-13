@@ -21,7 +21,7 @@ import os
 
 # Configuration
 BASE_URL = "http://localhost:8000"
-DB_URL = "postgres://app:AVNS_jH9k03rs5ef6FzZG0Qc@api-trade-huongtr1112.b.aivencloud.com:22198/app?sslmode=require"
+DB_URL = "postgres://app:****@api-trade-huongtr1112.b.aivencloud.com:22198/app?sslmode=require"
 
 print("=" * 80)
 print("🧪 TECHNICAL INDICATORS OPTIMIZED TEST SUITE")

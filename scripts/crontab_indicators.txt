@@ -31,12 +31,12 @@
 ################################################################################
 
 # 5. Check database size every day at 23:00
-0 23 * * * psql "postgres://app:AVNS_jH9k03rs5ef6FzZG0Qc@api-trade-huongtr1112.b.aivencloud.com:22198/app?sslmode=require" \
+0 23 * * * psql "postgres://app:****@api-trade-huongtr1112.b.aivencloud.com:22198/app?sslmode=require" \
     -c "SELECT pg_size_pretty(pg_total_relation_size('vni.indicator_values')) as size, COUNT(*) as records FROM vni.indicator_values;" \
     >> /var/log/indicators/size.log 2>&1
 
 # 6. Check calculation success rate every day at 23:30
-30 23 * * * psql "postgres://app:AVNS_jH9k03rs5ef6FzZG0Qc@api-trade-huongtr1112.b.aivencloud.com:22198/app?sslmode=require" \
+30 23 * * * psql "postgres://app:****@api-trade-huongtr1112.b.aivencloud.com:22198/app?sslmode=require" \
     -c "SELECT calculation_type, status, COUNT(*) as count FROM vni.indicator_calculation_log WHERE created_at >= CURRENT_DATE GROUP BY calculation_type, status;" \
     >> /var/log/indicators/stats.log 2>&1
 

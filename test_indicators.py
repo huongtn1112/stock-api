@@ -188,7 +188,7 @@ async def test_5_verify_database():
         import asyncpg
         
         conn = await asyncpg.connect(
-            "postgres://app:AVNS_jH9k03rs5ef6FzZG0Qc@api-trade-huongtr1112.b.aivencloud.com:22198/app?sslmode=require"
+            "postgres://app:****@api-trade-huongtr1112.b.aivencloud.com:22198/app?sslmode=require"
         )
         
         # Count total indicator values

@@ -97,7 +97,7 @@ echo "📋 Step 1: Fetching active symbols from stock_config..."
 echo "================================================================================"
 
 # Get from database directly (FIXED SQL)
-SYMBOLS=$(psql "postgres://app:AVNS_jH9k03rs5ef6FzZG0Qc@api-trade-huongtr1112.b.aivencloud.com:22198/app?sslmode=require" \
+SYMBOLS=$(psql "postgres://app:****@api-trade-huongtr1112.b.aivencloud.com:22198/app?sslmode=require" \
     -t -c "SELECT STRING_AGG(symbol, ',' ORDER BY symbol) FROM vni.stock_config WHERE is_active = true;" \
     2>/dev/null | tr -d ' \n' || echo "")
 
@@ -243,7 +243,7 @@ echo "📈 Verify Results:"
 echo "================================================================================"
 echo "Run this command to check database:"
 echo ""
-echo "psql \"postgres://app:AVNS_jH9k03rs5ef6FzZG0Qc@api-trade-huongtr1112.b.aivencloud.com:22198/app?sslmode=require\" -c \\"
+echo "psql \"postgres://app:****@api-trade-huongtr1112.b.aivencloud.com:22198/app?sslmode=require\" -c \\"
 echo "  \"SELECT "
 echo "      COUNT(*) as total_records,"
 echo "      COUNT(DISTINCT symbol) as symbols,"

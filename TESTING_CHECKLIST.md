@@ -53,7 +53,7 @@ curl http://localhost:8000/v1/sync/batch-today
 
 **Verification:**
 ```bash
-psql "postgres://app:AVNS_jH9k03rs5ef6FzZG0Qc@api-trade-huongtr1112.b.aivencloud.com:22198/app?sslmode=require" \
+psql "postgres://app:****@api-trade-huongtr1112.b.aivencloud.com:22198/app?sslmode=require" \
   -c "SELECT COUNT(*), COUNT(DISTINCT symbol) FROM vni.stock_data WHERE date >= CURRENT_DATE;"
 ```
 
