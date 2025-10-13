@@ -16,15 +16,26 @@ Architecture:
 import logging
 from datetime import date, datetime, timedelta
 from typing import List, Optional
+import asyncio
 
-from fastapi import APIRouter, Depends, Query, BackgroundTasks, HTTPException
+from fastapi import APIRouter, Depends, Query, BackgroundTasks, HTTPException, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db import get_db
+from app.db import get_db, async_session_maker
 from app.services import indicator_service
+from app.services.telegram_notifier import TelegramNotifier
 from app import crud
+from app.settings import settings
 
 logger = logging.getLogger(__name__)
+
+# Initialize Telegram notifier
+telegram = None
+if hasattr(settings, 'TELEGRAM_BOT_TOKEN') and hasattr(settings, 'TELEGRAM_GROUP_CHAT_ID'):
+    telegram = TelegramNotifier(
+        bot_token=settings.TELEGRAM_BOT_TOKEN,
+        chat_id=settings.TELEGRAM_GROUP_CHAT_ID
+    )
 
 router = APIRouter(prefix="/indicators", tags=["Technical Indicators"])
 
@@ -34,9 +45,10 @@ router = APIRouter(prefix="/indicators", tags=["Technical Indicators"])
 # ============================================================================
 
 
-@router.get("/calculate-daily")
+@router.get("/calculate-daily", status_code=202)
 async def calculate_daily_indicators(
     background_tasks: BackgroundTasks,
+    response: Response,
     symbols: Optional[str] = Query(
         None,
         description="Comma-separated list of symbols (OPTIONAL, default: ALL symbols in stock_config with is_active=true)"
@@ -45,13 +57,18 @@ async def calculate_daily_indicators(
         None,
         description="Target date in YYYY-MM-DD format (optional, default: today)",
         regex=r"^\d{4}-\d{2}-\d{2}$"
-    ),
-    session: AsyncSession = Depends(get_db)
+    )
 ):
     """
-    Calculate technical indicators for today (or specified date).
+    Calculate technical indicators for today (or specified date) - ASYNC with 202 Response.
     
     **🎯 PRODUCTION DAILY JOB**: Run this DAILY via cron/scheduler to calculate indicators.
+    
+    **NEW BEHAVIOR (v2.0):**
+    - ✅ Returns 202 Accepted immediately (< 1 second)
+    - ✅ Runs calculation in background
+    - ✅ Sends Telegram notification when completed
+    - ✅ Safe to call multiple times (UPSERT)
     
     **Daily Append Mode**: Calculates indicators only for the target date.
     Uses UPSERT, so safe to re-run multiple times.
@@ -73,9 +90,9 @@ async def calculate_daily_indicators(
     - `target_date`: Optional date in YYYY-MM-DD format (default: today)
     
     **Returns**:
-    - Immediate response with results
-    - Per-symbol calculation statistics
-    - Success/failure counts
+    - HTTP 202 Accepted (immediately)
+    - Job status and tracking info
+    - Check Telegram for completion notification
     
     **Examples**:
     - ✅ All active stocks (RECOMMENDED): `/indicators/calculate-daily`
@@ -83,8 +100,9 @@ async def calculate_daily_indicators(
     - Specific date: `/indicators/calculate-daily?target_date=2025-10-13`
     
     **Performance**:
+    - Response time: < 1 second
+    - Background execution: ~5-10 seconds per symbol
     - 35 indicators per symbol
-    - ~5-10 seconds per symbol
     - Optimized vertical storage (only NOT NULL values)
     """
     # Parse symbols
@@ -103,38 +121,97 @@ async def calculate_daily_indicators(
                 detail=f"Invalid date format: {target_date}. Use YYYY-MM-DD"
             )
     
+    # Set response status
+    response.status_code = 202
+    
     # Log request
     logger.info(
-        f"📊 Daily Calculation Request: "
+        f"📊 Daily Calculation Request (Background): "
         f"symbols={symbol_list or 'ALL'}, "
         f"date={target_date_obj or 'TODAY'}"
     )
     
-    # Execute calculation (synchronously for now - can make async if needed)
-    try:
-        results = await indicator_service.calculate_daily_indicators(
-            session=session,
-            symbols=symbol_list,
-            target_date=target_date_obj
-        )
+    # Background task function
+    async def run_calculation_background():
+        """Run calculation in background with Telegram notification."""
+        start_time = datetime.now()
         
-        return {
-            "status": "success",
-            "message": "Daily indicator calculation completed",
-            "results": results
-        }
-        
-    except Exception as e:
-        logger.error(f"❌ Daily calculation failed: {e}", exc_info=True)
-        raise HTTPException(
-            status_code=500,
-            detail=f"Calculation failed: {str(e)}"
-        )
+        try:
+            # Send start notification
+            if telegram:
+                await telegram.send_message(
+                    f"🔄 *Indicator Calculation Started*\n"
+                    f"📊 Symbols: {symbol_list or 'ALL'}\n"
+                    f"📅 Date: {target_date_obj or 'TODAY'}\n"
+                    f"⏰ Started: {start_time.strftime('%H:%M:%S')}"
+                )
+            
+            # Create new session for background task
+            async with async_session_maker() as session:
+                results = await indicator_service.calculate_daily_indicators(
+                    session=session,
+                    symbols=symbol_list,
+                    target_date=target_date_obj
+                )
+            
+            # Calculate duration
+            duration = (datetime.now() - start_time).total_seconds()
+            
+            # Send success notification
+            if telegram:
+                success_count = results.get('success', 0)
+                failed_count = results.get('failed', 0)
+                total_count = results.get('total_symbols', 0)
+                
+                message = (
+                    f"✅ *Indicator Calculation Completed*\n"
+                    f"📊 Total: {total_count} symbols\n"
+                    f"✅ Success: {success_count}\n"
+                    f"❌ Failed: {failed_count}\n"
+                    f"⏱️ Duration: {duration:.2f}s\n"
+                    f"📅 Date: {results.get('date', 'N/A')}"
+                )
+                
+                if failed_count > 0:
+                    errors = results.get('errors', [])
+                    message += f"\n\n⚠️ Errors:\n" + "\n".join(f"• {e}" for e in errors[:5])
+                
+                await telegram.send_message(message)
+            
+            logger.info(f"✅ Background calculation completed in {duration:.2f}s")
+            
+        except Exception as e:
+            duration = (datetime.now() - start_time).total_seconds()
+            logger.error(f"❌ Background calculation failed: {e}", exc_info=True)
+            
+            # Send error notification
+            if telegram:
+                await telegram.send_message(
+                    f"❌ *Indicator Calculation Failed*\n"
+                    f"📊 Symbols: {symbol_list or 'ALL'}\n"
+                    f"📅 Date: {target_date_obj or 'TODAY'}\n"
+                    f"⏱️ Duration: {duration:.2f}s\n"
+                    f"❌ Error: {str(e)[:200]}"
+                )
+    
+    # Add to background tasks
+    background_tasks.add_task(run_calculation_background)
+    
+    # Return immediately
+    return {
+        "status": "accepted",
+        "message": "Indicator calculation started in background",
+        "symbols": symbol_list or "ALL",
+        "target_date": target_date_obj.isoformat() if target_date_obj else date.today().isoformat(),
+        "timestamp": datetime.now().isoformat(),
+        "note": "Check Telegram for completion notification"
+    }
 
 
-@router.get("/backdate")
+@router.get("/backdate", status_code=202)
 async def backdate_indicators(
     background_tasks: BackgroundTasks,
+    response: Response,
     symbols: Optional[str] = Query(
         None,
         description="Comma-separated list of symbols (OPTIONAL, default: ALL symbols in stock_config with is_active=true)"
@@ -154,11 +231,16 @@ async def backdate_indicators(
         ge=1,
         le=3650,  # Max 10 years
         description="Days to look back if from_date not specified (default: 1095 = 3 years)"
-    ),
-    session: AsyncSession = Depends(get_db)
+    )
 ):
     """
-    Recalculate technical indicators for a date range (BACKDATE mode).
+    Recalculate technical indicators for a date range (BACKDATE mode) - ASYNC with 202 Response.
+    
+    **NEW BEHAVIOR (v2.0):**
+    - ✅ Returns 202 Accepted immediately (< 1 second)
+    - ✅ Runs calculation in background
+    - ✅ Sends Telegram notification when completed
+    - ✅ Safe to call multiple times (UPSERT)
     
     **🎯 INITIAL SETUP**: Run this ONCE with 3 years of data.
     
@@ -182,9 +264,9 @@ async def backdate_indicators(
     - `lookback_days`: Days to look back if from_date not provided (default: 1095 = 3 years)
     
     **Returns**:
-    - Calculation results with statistics
-    - Success/failure counts
-    - Per-symbol details with timing
+    - HTTP 202 Accepted (immediately)
+    - Job status and tracking info
+    - Check Telegram for completion notification
     
     **Examples**:
     - ✅ 3 YEARS all stocks (RECOMMENDED for initial setup): `/indicators/backdate`
@@ -203,6 +285,7 @@ async def backdate_indicators(
     - 35 indicators per date per symbol
     - Only stores NOT NULL values (saves ~20-30% space)
     - Vertical format optimized for growth
+    - Batched inserts (1000 records per batch) to avoid memory issues
     """
     # Parse symbols
     symbol_list = None
@@ -237,36 +320,101 @@ async def backdate_indicators(
             detail="from_date must be before to_date"
         )
     
+    # Set response status
+    response.status_code = 202
+    
     # Log request
     logger.info(
-        f"🔄 Backdate Request: "
+        f"🔄 Backdate Request (Background): "
         f"symbols={symbol_list or 'ALL'}, "
         f"from={from_date_obj or f'AUTO(-{lookback_days}d)'}, "
         f"to={to_date_obj or 'TODAY'}"
     )
     
-    # Execute calculation
-    try:
-        results = await indicator_service.backdate_indicators(
-            session=session,
-            symbols=symbol_list,
-            from_date=from_date_obj,
-            to_date=to_date_obj,
-            lookback_days=lookback_days
-        )
+    # Background task function
+    async def run_backdate_background():
+        """Run backdate calculation in background with Telegram notification."""
+        start_time = datetime.now()
         
-        return {
-            "status": "success",
-            "message": "Backdate calculation completed",
-            "results": results
-        }
-        
-    except Exception as e:
-        logger.error(f"❌ Backdate calculation failed: {e}", exc_info=True)
-        raise HTTPException(
-            status_code=500,
-            detail=f"Calculation failed: {str(e)}"
-        )
+        try:
+            # Send start notification
+            if telegram:
+                date_range = f"{from_date_obj or f'AUTO(-{lookback_days}d)'} to {to_date_obj or 'TODAY'}"
+                await telegram.send_message(
+                    f"🔄 *Backdate Calculation Started*\n"
+                    f"📊 Symbols: {symbol_list or 'ALL'}\n"
+                    f"📅 Date Range: {date_range}\n"
+                    f"⏰ Started: {start_time.strftime('%H:%M:%S')}\n"
+                    f"⚠️ This may take 30-60 minutes for full backdate"
+                )
+            
+            # Create new session for background task
+            async with async_session_maker() as session:
+                results = await indicator_service.backdate_indicators(
+                    session=session,
+                    symbols=symbol_list,
+                    from_date=from_date_obj,
+                    to_date=to_date_obj,
+                    lookback_days=lookback_days
+                )
+            
+            # Calculate duration
+            duration = (datetime.now() - start_time).total_seconds()
+            duration_min = duration / 60
+            
+            # Send success notification
+            if telegram:
+                success_count = results.get('success', 0)
+                failed_count = results.get('failed', 0)
+                total_count = results.get('total_symbols', 0)
+                
+                message = (
+                    f"✅ *Backdate Calculation Completed*\n"
+                    f"📊 Total: {total_count} symbols\n"
+                    f"✅ Success: {success_count}\n"
+                    f"❌ Failed: {failed_count}\n"
+                    f"⏱️ Duration: {duration_min:.1f} minutes\n"
+                    f"📅 Range: {results.get('from_date')} to {results.get('to_date')}"
+                )
+                
+                if failed_count > 0:
+                    errors = results.get('errors', [])
+                    message += f"\n\n⚠️ Errors:\n" + "\n".join(f"• {e}" for e in errors[:5])
+                    if len(errors) > 5:
+                        message += f"\n• ... and {len(errors) - 5} more errors"
+                
+                await telegram.send_message(message)
+            
+            logger.info(f"✅ Background backdate completed in {duration_min:.1f} minutes")
+            
+        except Exception as e:
+            duration = (datetime.now() - start_time).total_seconds()
+            duration_min = duration / 60
+            logger.error(f"❌ Background backdate failed: {e}", exc_info=True)
+            
+            # Send error notification
+            if telegram:
+                await telegram.send_message(
+                    f"❌ *Backdate Calculation Failed*\n"
+                    f"📊 Symbols: {symbol_list or 'ALL'}\n"
+                    f"📅 Date Range: {from_date_obj or f'AUTO(-{lookback_days}d)'} to {to_date_obj or 'TODAY'}\n"
+                    f"⏱️ Duration: {duration_min:.1f} minutes\n"
+                    f"❌ Error: {str(e)[:300]}"
+                )
+    
+    # Add to background tasks
+    background_tasks.add_task(run_backdate_background)
+    
+    # Return immediately
+    return {
+        "status": "accepted",
+        "message": "Backdate calculation started in background",
+        "symbols": symbol_list or "ALL",
+        "from_date": from_date_obj.isoformat() if from_date_obj else f"AUTO(-{lookback_days} days)",
+        "to_date": to_date_obj.isoformat() if to_date_obj else date.today().isoformat(),
+        "timestamp": datetime.now().isoformat(),
+        "note": "This may take 30-60 minutes for full backdate. Check Telegram for completion notification."
+    }
 
 
 # ============================================================================

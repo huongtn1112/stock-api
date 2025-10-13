@@ -594,23 +594,33 @@ async def bulk_upsert_indicators(
     if not vertical_rows:
         return 0
     
-    # Batch insert with UPSERT
-    stmt = insert(IndicatorValue).values(vertical_rows)
+    # ✅ OPTIMIZATION: Batch inserts to avoid massive SQL queries
+    # Split into chunks of 1000 to avoid PostgreSQL parameter limits
+    BATCH_SIZE = 1000
+    total_inserted = 0
     
-    # Update on conflict
-    stmt = stmt.on_conflict_do_update(
-        constraint='uq_indicator_values',
-        set_={
-            'value_numeric': stmt.excluded.value_numeric,
-            'value_text': stmt.excluded.value_text,
-            'calculated_at': datetime.utcnow()
-        }
-    )
+    for i in range(0, len(vertical_rows), BATCH_SIZE):
+        batch = vertical_rows[i:i + BATCH_SIZE]
+        
+        # Batch insert with UPSERT
+        stmt = insert(IndicatorValue).values(batch)
+        
+        # Update on conflict
+        stmt = stmt.on_conflict_do_update(
+            constraint='uq_indicator_values',
+            set_={
+                'value_numeric': stmt.excluded.value_numeric,
+                'value_text': stmt.excluded.value_text,
+                'calculated_at': datetime.utcnow()
+            }
+        )
+        
+        await session.execute(stmt)
+        total_inserted += len(batch)
     
-    result = await session.execute(stmt)
     await session.commit()
     
-    return len(vertical_rows)
+    return total_inserted
 
 
 async def get_indicators(
