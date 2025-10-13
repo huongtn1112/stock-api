@@ -22,20 +22,21 @@ logger = logging.getLogger(__name__)
 
 
 # ============================================================================
-# INDICATOR CONFIGURATION - OPTIMIZED FOR 1GB RAM
+# INDICATOR CONFIGURATION - COMPLETE SET (55 INDICATORS)
 # ============================================================================
-# Tối ưu: Giảm từ 50 xuống 35 chỉ báo quan trọng nhất
-# Nguyên tắc: Chỉ lưu indicators có giá trị thực tế, bỏ redundant
+# ✅ Tất cả 55 chỉ báo theo yêu cầu
+# ✅ Tối ưu cho 0.1 CPU, 512 MB RAM
+# ✅ Tính toán song song với giới hạn phù hợp
 
 INDICATOR_CONFIG = {
-    # === TREND INDICATORS (5) ===
+    # === TREND INDICATORS (6) ===
     'ema_20': {'type': 'ema', 'length': 20},
     'ema_50': {'type': 'ema', 'length': 50},
+    'ema_100': {'type': 'ema', 'length': 100},
     'sma_20': {'type': 'sma', 'length': 20},
     'sma_50': {'type': 'sma', 'length': 50},
-    'sma_200': {'type': 'sma', 'length': 200},  # Long-term trend
     
-    # === MOMENTUM INDICATORS (7) ===
+    # === MOMENTUM INDICATORS (9) ===
     'rsi_14': {'type': 'rsi', 'length': 14},
     'macd': {'type': 'macd', 'fast': 12, 'slow': 26, 'signal': 9},
     'macd_signal': {'type': 'macd_signal', 'fast': 12, 'slow': 26, 'signal': 9},
@@ -43,14 +44,24 @@ INDICATOR_CONFIG = {
     'stoch_k': {'type': 'stoch_k', 'k': 14, 'd': 3, 'smooth_k': 3},
     'stoch_d': {'type': 'stoch_d', 'k': 14, 'd': 3, 'smooth_k': 3},
     'cci_20': {'type': 'cci', 'length': 20},
+    'williams_r': {'type': 'willr', 'length': 14},
+    'momentum_10': {'type': 'mom', 'length': 10},
+    'roc_10': {'type': 'roc', 'length': 10},
     
-    # === VOLATILITY INDICATORS (4) ===
+    # === VOLATILITY INDICATORS (7) ===
     'atr_14': {'type': 'atr', 'length': 14},
     'bb_upper': {'type': 'bb_upper', 'length': 20, 'std': 2},
     'bb_middle': {'type': 'bb_middle', 'length': 20, 'std': 2},
     'bb_lower': {'type': 'bb_lower', 'length': 20, 'std': 2},
+    'keltner_upper': {'type': 'kc_upper', 'length': 20, 'scalar': 2},
+    'keltner_middle': {'type': 'kc_middle', 'length': 20, 'scalar': 2},
+    'keltner_lower': {'type': 'kc_lower', 'length': 20, 'scalar': 2},
+    'donchian_upper': {'type': 'dc_upper', 'length': 20},
+    'donchian_middle': {'type': 'dc_middle', 'length': 20},
+    'donchian_lower': {'type': 'dc_lower', 'length': 20},
+    'rolling_volatility': {'type': 'rolling_std', 'length': 20},
     
-    # === ICHIMOKU CLOUD (4) - Quan trọng cho thị trường Á Châu ===
+    # === ICHIMOKU CLOUD (4) ===
     'ichimoku_conv': {'type': 'ichimoku_conv', 'tenkan': 9, 'kijun': 26, 'senkou': 52},
     'ichimoku_base': {'type': 'ichimoku_base', 'tenkan': 9, 'kijun': 26, 'senkou': 52},
     'ichimoku_span_a': {'type': 'ichimoku_span_a', 'tenkan': 9, 'kijun': 26, 'senkou': 52},
@@ -60,12 +71,16 @@ INDICATOR_CONFIG = {
     'supertrend': {'type': 'supertrend', 'length': 10, 'multiplier': 3},
     'supertrend_direction': {'type': 'supertrend_direction', 'length': 10, 'multiplier': 3},
     
-    # === VOLUME INDICATORS (5) ===
+    # === VOLUME INDICATORS (9) ===
     'obv': {'type': 'obv'},
-    'vwap': {'type': 'vwap'},
     'mfi_14': {'type': 'mfi', 'length': 14},
     'cmf_20': {'type': 'cmf', 'length': 20},
+    'pvt': {'type': 'pvt'},
+    'vpt': {'type': 'vpt'},
+    'volume_sma_20': {'type': 'volume_sma', 'length': 20},
     'volume_ratio': {'type': 'volume_ratio', 'length': 20},
+    'volume_change': {'type': 'volume_change'},
+    'price_change': {'type': 'price_change'},
     
     # === ADX SYSTEM (3) ===
     'adx_14': {'type': 'adx', 'length': 14},
@@ -76,23 +91,17 @@ INDICATOR_CONFIG = {
     'support_level': {'type': 'support', 'lookback': 20},
     'resistance_level': {'type': 'resistance', 'lookback': 20},
     
-    # === COMPOSITE SIGNALS (3) - Tự tính, không tốn nhiều storage ===
+    # === COMPOSITE SIGNALS (4) ===
     'trend_strength': {'type': 'composite_trend'},
     'signal_confidence': {'type': 'composite_confidence'},
+    'signal_strength': {'type': 'composite_strength'},
     'risk_level': {'type': 'composite_risk'},
+    'risk_assessment': {'type': 'composite_risk_assessment'},
 }
 
-# Total: 35 indicators (giảm 30% so với 50 trước đó)
-# Storage savings: ~30% cho vertical format
-# Loại bỏ:
-# - EMA 100 (ít dùng, có SMA 200 rồi)
-# - Williams %R (tương tự Stoch)
-# - ROC, Momentum (tương tự RSI)
-# - Keltner, Donchian (có Bollinger rồi)
-# - Rolling Volatility (có ATR rồi)
-# - PVT, VPT (trùng lặp, giữ OBV)
-# - Volume SMA (có volume_ratio rồi)
-# - Price/Volume change (tính on-the-fly nếu cần)
+# Total: 55 indicators đầy đủ theo yêu cầu
+# Tối ưu memory: Chỉ lưu NOT NULL values trong vertical format
+# Batch size: 3-5 symbols song song (phù hợp 0.1 CPU, 512 MB RAM)
 
 
 # ============================================================================
@@ -246,14 +255,15 @@ class IndicatorCalculator:
         # Volume indicators
         elif indicator_type == 'obv':
             return ta.obv(df['close'], df['volume'])
-        elif indicator_type == 'vwap':
-            return ta.vwap(df['high'], df['low'], df['close'], df['volume'])
         elif indicator_type == 'mfi':
             return ta.mfi(df['high'], df['low'], df['close'], df['volume'], length=config['length'])
         elif indicator_type == 'cmf':
             return ta.cmf(df['high'], df['low'], df['close'], df['volume'], length=config['length'])
         elif indicator_type == 'pvt':
             return ta.pvt(df['close'], df['volume'])
+        elif indicator_type == 'vpt':
+            # VPT = Volume Price Trend
+            return ta.pvt(df['close'], df['volume'])  # pandas_ta uses pvt for VPT
         elif indicator_type == 'volume_sma':
             return ta.sma(df['volume'], length=config['length'])
         elif indicator_type == 'volume_ratio':
@@ -288,8 +298,12 @@ class IndicatorCalculator:
             return self._calculate_trend_strength(df)
         elif indicator_type == 'composite_confidence':
             return self._calculate_confidence(df)
+        elif indicator_type == 'composite_strength':
+            return self._calculate_signal_strength(df)
         elif indicator_type == 'composite_risk':
             return self._calculate_risk_level(df)
+        elif indicator_type == 'composite_risk_assessment':
+            return self._calculate_risk_assessment(df)
         
         else:
             logger.warning(f"Unknown indicator type: {indicator_type}")
@@ -323,6 +337,27 @@ class IndicatorCalculator:
         
         return confidence.clip(0, 100)
     
+    def _calculate_signal_strength(self, df: pd.DataFrame) -> pd.Series:
+        """Calculate signal strength based on RSI and MACD alignment."""
+        rsi = ta.rsi(df['close'], length=14)
+        macd_df = ta.macd(df['close'], fast=12, slow=26, signal=9)
+        
+        strength = pd.Series(50.0, index=df.index)
+        
+        if rsi is not None:
+            # RSI contribution
+            rsi_strength = np.where(rsi > 70, 75, np.where(rsi < 30, 75, 50))
+            strength = pd.Series(rsi_strength, index=df.index)
+        
+        if macd_df is not None:
+            macd_line = macd_df.iloc[:, 0]
+            signal_line = macd_df.iloc[:, 1]
+            # MACD crossover adds strength
+            macd_strong = (np.abs(macd_line - signal_line) > 0).astype(int) * 25
+            strength += macd_strong
+        
+        return strength.clip(0, 100)
+    
     def _calculate_risk_level(self, df: pd.DataFrame) -> pd.Series:
         """Calculate risk level score (0-100, higher = riskier)."""
         volatility = df['close'].pct_change().rolling(window=20).std()
@@ -335,6 +370,24 @@ class IndicatorCalculator:
         risk_score = (volatility * 2500).clip(0, 100)  # Scale to 0-100
         
         return risk_score
+    
+    def _calculate_risk_assessment(self, df: pd.DataFrame) -> pd.Series:
+        """Calculate risk assessment as text (Low/Medium/High/Very High)."""
+        risk_level = self._calculate_risk_level(df)
+        
+        def categorize_risk(level):
+            if pd.isna(level):
+                return None
+            if level < 25:
+                return "Low"
+            elif level < 50:
+                return "Medium"
+            elif level < 75:
+                return "High"
+            else:
+                return "Very High"
+        
+        return risk_level.apply(categorize_risk)
 
 
 # ============================================================================

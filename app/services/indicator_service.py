@@ -21,12 +21,17 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.services.indicator_calculator import calculate_indicators_for_symbol
 from app import crud
+from app.db import async_session_maker
 
 logger = logging.getLogger(__name__)
 
 # Memory optimization constants
 MAX_SYMBOLS_PER_BATCH = 10  # Process 10 symbols at a time (for backdate)
 LOOKBACK_DAYS = 100  # Reduced from 150 (sufficient for SMA200)
+
+# ✅ PARALLEL PROCESSING CONFIG for 0.1 CPU, 512 MB RAM
+MAX_CONCURRENT_SYMBOLS = 3  # Song song 3 symbols (phù hợp 0.1 CPU)
+SEMAPHORE_LIMIT = 3  # Giới hạn concurrent tasks
 
 
 class IndicatorService:
@@ -57,11 +62,11 @@ class IndicatorService:
         """
         Calculate indicators for today (or specified date) for all/selected symbols.
         
-        MEMORY OPTIMIZED for resource-constrained environments (0.1 CPU, 512MB RAM):
-        - Process symbols ONE BY ONE (not in parallel)
+        ✅ OPTIMIZED WITH CONTROLLED PARALLELISM for 0.1 CPU, 512MB RAM:
+        - Process 3 symbols concurrently (phù hợp 0.1 CPU)
+        - Use asyncio.Semaphore to limit concurrent tasks
         - Commit after EACH symbol to free memory
-        - Clear pandas DataFrames explicitly
-        - Force garbage collection after each symbol
+        - Force garbage collection after each batch
         
         This is the DAILY APPEND operation - calculates only for the target date.
         Uses UPSERT so it's safe to re-run.
@@ -81,7 +86,7 @@ class IndicatorService:
             symbols = await crud.get_active_symbols(self.session)
         
         logger.info(f"📊 Daily Indicators: Processing {len(symbols)} symbols for {target_date}")
-        logger.info(f"💾 Memory-optimized mode: ONE-BY-ONE processing with incremental commits")
+        logger.info(f"⚡ Parallel mode: {MAX_CONCURRENT_SYMBOLS} concurrent symbols")
         
         results = {
             'date': target_date,
@@ -92,92 +97,148 @@ class IndicatorService:
             'details': {}
         }
         
-        # Process EACH symbol INDIVIDUALLY to minimize memory usage
-        for idx, symbol in enumerate(symbols, 1):
-            try:
+        # ✅ SEMAPHORE: Giới hạn số lượng tasks chạy đồng thời
+        semaphore = asyncio.Semaphore(SEMAPHORE_LIMIT)
+        
+        async def process_symbol_with_limit(symbol: str, idx: int):
+            """
+            Process one symbol with semaphore control.
+            ✅ Each symbol gets its OWN session to avoid concurrent operation conflicts.
+            """
+            async with semaphore:
                 calc_start = datetime.now()
+                records = 0
                 
-                # Calculate indicators for this symbol
-                records = await self._calculate_for_symbol_daily(
-                    symbol=symbol,
-                    target_date=target_date
-                )
-                
-                # ✅ COMMIT IMMEDIATELY after each symbol to free memory
-                await self.session.commit()
-                
-                duration = (datetime.now() - calc_start).total_seconds()
-                
-                # Log success
-                await crud.log_indicator_calculation(
-                    session=self.session,
-                    symbol=symbol,
-                    calculation_type='daily',
-                    from_date=target_date,
-                    to_date=target_date,
-                    records_calculated=records,
-                    duration_seconds=duration,
-                    status='success'
-                )
-                
-                await self.session.commit()  # Commit log as well
-                
-                results['success'] += 1
-                results['details'][symbol] = {
-                    'status': 'success',
-                    'records': records,
-                    'duration': duration
-                }
-                
-                logger.info(
-                    f"✅ [{idx}/{len(symbols)}] {symbol}: "
-                    f"{records} records in {duration:.2f}s"
-                )
-                
-                # ✅ FORCE GARBAGE COLLECTION after each symbol
-                gc.collect()
-                
-            except Exception as e:
-                error_msg = str(e)[:200]  # Truncate long errors
-                logger.error(f"❌ [{idx}/{len(symbols)}] {symbol}: {error_msg}")
-                
-                # Rollback failed transaction
-                await self.session.rollback()
-                
-                # Log failure
-                try:
-                    await crud.log_indicator_calculation(
-                        session=self.session,
-                        symbol=symbol,
-                        calculation_type='daily',
-                        from_date=target_date,
-                        to_date=target_date,
-                        records_calculated=0,
-                        duration_seconds=(datetime.now() - calc_start).total_seconds(),
-                        status='failed',
-                        error_message=error_msg
-                    )
-                    await self.session.commit()
-                except Exception as log_error:
-                    logger.error(f"Failed to log error: {log_error}")
-                
+                # ✅ CREATE NEW SESSION for this symbol (avoid concurrent operations)
+                async with async_session_maker() as symbol_session:
+                    try:
+                        # Calculate indicators
+                        service = IndicatorService(symbol_session)
+                        records = await service._calculate_for_symbol_daily(
+                            symbol=symbol,
+                            target_date=target_date
+                        )
+                        
+                        # ✅ COMMIT immediately
+                        try:
+                            await symbol_session.commit()
+                        except Exception as commit_error:
+                            logger.error(f"Commit failed for {symbol}: {commit_error}")
+                            try:
+                                await symbol_session.rollback()
+                            except:
+                                pass
+                            raise
+                        
+                        duration = (datetime.now() - calc_start).total_seconds()
+                        
+                        # Log success (in new transaction)
+                        try:
+                            await crud.log_indicator_calculation(
+                                session=symbol_session,
+                                symbol=symbol,
+                                calculation_type='daily',
+                                from_date=target_date,
+                                to_date=target_date,
+                                records_calculated=records,
+                                duration_seconds=duration,
+                                status='success'
+                            )
+                            await symbol_session.commit()
+                        except Exception as log_error:
+                            logger.warning(f"Failed to log success for {symbol}: {log_error}")
+                            try:
+                                await symbol_session.rollback()
+                            except:
+                                pass
+                        
+                        logger.info(
+                            f"✅ [{idx}/{len(symbols)}] {symbol}: "
+                            f"{records} records in {duration:.2f}s"
+                        )
+                        
+                        return {
+                            'symbol': symbol,
+                            'status': 'success',
+                            'records': records,
+                            'duration': duration
+                        }
+                        
+                    except Exception as e:
+                        error_msg = str(e)[:200]
+                        logger.error(f"❌ [{idx}/{len(symbols)}] {symbol}: {error_msg}")
+                        
+                        # ✅ Safe rollback: only if transaction is active
+                        try:
+                            await symbol_session.rollback()
+                        except Exception as rollback_error:
+                            logger.debug(f"Rollback note for {symbol}: {rollback_error}")
+                        
+                        # Log error (in new transaction)
+                        try:
+                            await crud.log_indicator_calculation(
+                                session=symbol_session,
+                                symbol=symbol,
+                                calculation_type='daily',
+                                from_date=target_date,
+                                to_date=target_date,
+                                records_calculated=0,
+                                duration_seconds=(datetime.now() - calc_start).total_seconds(),
+                                status='failed',
+                                error_message=error_msg
+                            )
+                            await symbol_session.commit()
+                        except Exception as log_error:
+                            logger.warning(f"Failed to log error for {symbol}: {log_error}")
+                            try:
+                                await symbol_session.rollback()
+                            except:
+                                pass
+                        
+                        return {
+                            'symbol': symbol,
+                            'status': 'failed',
+                            'error': error_msg
+                        }
+                    finally:
+                        # ✅ FORCE GC after each symbol
+                        gc.collect()
+        
+        # ✅ PARALLEL EXECUTION: Process all symbols concurrently (with semaphore limit)
+        tasks = [
+            process_symbol_with_limit(symbol, idx)
+            for idx, symbol in enumerate(symbols, 1)
+        ]
+        
+        # Wait for all tasks to complete
+        task_results = await asyncio.gather(*tasks, return_exceptions=True)
+        
+        # Aggregate results
+        for result in task_results:
+            if isinstance(result, Exception):
                 results['failed'] += 1
-                results['errors'].append(f"{symbol}: {error_msg}")
-                results['details'][symbol] = {
-                    'status': 'failed',
-                    'error': error_msg
-                }
+                results['errors'].append(str(result)[:200])
+            elif isinstance(result, dict):
+                symbol = result['symbol']
+                results['details'][symbol] = result
                 
-                # Clear error and continue with next symbol
-                gc.collect()
+                if result['status'] == 'success':
+                    results['success'] += 1
+                else:
+                    results['failed'] += 1
+                    if 'error' in result:
+                        results['errors'].append(f"{symbol}: {result['error']}")
         
         total_duration = (datetime.now() - start_time).total_seconds()
         results['total_duration'] = total_duration
         
+        # ✅ FINAL GC
+        gc.collect()
+        
         logger.info(
             f"🏁 Daily Indicators Complete: "
             f"{results['success']} success, {results['failed']} failed "
-            f"in {total_duration:.2f}s"
+            f"in {total_duration:.2f}s (avg {total_duration/len(symbols):.2f}s/symbol)"
         )
         
         return results
@@ -250,10 +311,9 @@ class IndicatorService:
             # Process each symbol in batch
             for idx, symbol in enumerate(batch_symbols, 1):
                 global_idx = batch_start + idx
+                calc_start = datetime.now()
                 
                 try:
-                    calc_start = datetime.now()
-                    
                     # Calculate indicators for this symbol
                     records = await self._calculate_for_symbol_backdate(
                         symbol=symbol,
@@ -264,16 +324,19 @@ class IndicatorService:
                     duration = (datetime.now() - calc_start).total_seconds()
                     
                     # Log success
-                    await crud.log_indicator_calculation(
-                        session=self.session,
-                        symbol=symbol,
-                        calculation_type='backdate',
-                        from_date=from_date,
-                        to_date=to_date,
-                        records_calculated=records,
-                        duration_seconds=duration,
-                        status='success'
-                    )
+                    try:
+                        await crud.log_indicator_calculation(
+                            session=self.session,
+                            symbol=symbol,
+                            calculation_type='backdate',
+                            from_date=from_date,
+                            to_date=to_date,
+                            records_calculated=records,
+                            duration_seconds=duration,
+                            status='success'
+                        )
+                    except Exception as log_error:
+                        logger.warning(f"Failed to log success for {symbol}: {log_error}")
                     
                     results['success'] += 1
                     results['details'][symbol] = {
@@ -291,8 +354,12 @@ class IndicatorService:
                     error_msg = str(e)[:200]
                     logger.error(f"❌ [{global_idx}/{len(symbols)}] {symbol}: {error_msg}")
                     
-                    # Rollback failed transaction
-                    await self.session.rollback()
+                    # ✅ Safe rollback: only if transaction is active
+                    try:
+                        await self.session.rollback()
+                    except Exception as rollback_error:
+                        logger.debug(f"Rollback note for {symbol}: {rollback_error}")
+
                     
                     # Log failure
                     try:
@@ -308,7 +375,7 @@ class IndicatorService:
                             error_message=error_msg
                         )
                     except Exception as log_error:
-                        logger.error(f"Failed to log error: {log_error}")
+                        logger.warning(f"Failed to log error for {symbol}: {log_error}")
                     
                     results['failed'] += 1
                     results['errors'].append(f"{symbol}: {error_msg}")
@@ -323,7 +390,10 @@ class IndicatorService:
                 logger.info(f"💾 Batch {batch_num} committed to database")
             except Exception as e:
                 logger.error(f"❌ Batch commit failed: {e}")
-                await self.session.rollback()
+                try:
+                    await self.session.rollback()
+                except:
+                    pass
             
             # ✅ FORCE garbage collection after batch
             gc.collect()
