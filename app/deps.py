@@ -1,4 +1,0 @@
-"""Dependency injection utilities."""
-from app.db import get_db
-
-__all__ = ["get_db"]

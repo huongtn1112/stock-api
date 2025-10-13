@@ -1,0 +1,1390 @@
+nohup: ignoring input
+INFO:     Started server process [386355]
+INFO:     Waiting for application startup.
+{"time": "2025-10-13 17:12:15,601", "level": "INFO", "message": "Starting VN Stock Sync API"}
+{"time": "2025-10-13 17:12:15,601", "level": "INFO", "message": "✅ Telegram notifier initialized"}
+{"time": "2025-10-13 17:12:15,601", "level": "INFO", "message": "✅ Telegram notifications enabled"}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:43474 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53460 - "GET /v1/sync/batch-today HTTP/1.1" 200 OK
+{"time": "2025-10-13 17:13:36,026", "level": "INFO", "message": "✅ Telegram notification sent successfully"}
+{"time": "2025-10-13 17:13:37,317", "level": "INFO", "message": "🚀 Starting sync for 92 symbols"}
+{"time": "2025-10-13 17:13:37,318", "level": "INFO", "message": "⚡ Running in parallel with 3 workers"}
+{"time": "2025-10-13 17:13:37,318", "level": "INFO", "message": "Syncing VCB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:13:37,320", "level": "INFO", "message": "Syncing BID from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:13:37,320", "level": "INFO", "message": "Syncing CTG from 2025-10-13 to 2025-10-13"}
+/home/huongtn/miniconda3/lib/python3.13/site-packages/vnai/scope/profile.py:562: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+{"time": "2025-10-13 17:13:40,608", "level": "INFO", "message": "Fetching data for VCB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:13:40,609", "level": "INFO", "message": "Fetching data for CTG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:13:41,756", "level": "INFO", "message": "Fetched 1 records for CTG"}
+{"time": "2025-10-13 17:13:41,756", "level": "INFO", "message": "✅ CTG: All fetched data already exists"}
+{"time": "2025-10-13 17:13:41,814", "level": "INFO", "message": "Fetched 1 records for VCB"}
+{"time": "2025-10-13 17:13:41,814", "level": "INFO", "message": "Syncing TCB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:13:41,815", "level": "INFO", "message": "✅ VCB: All fetched data already exists"}
+{"time": "2025-10-13 17:13:41,863", "level": "INFO", "message": "Syncing MBB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:13:43,531", "level": "INFO", "message": "Fetching data for BID from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:13:44,471", "level": "INFO", "message": "Fetched 1 records for BID"}
+{"time": "2025-10-13 17:13:44,471", "level": "INFO", "message": "✅ BID: All fetched data already exists"}
+{"time": "2025-10-13 17:13:44,534", "level": "INFO", "message": "Syncing VPB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:13:46,532", "level": "INFO", "message": "Fetching data for TCB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:13:47,742", "level": "INFO", "message": "Fetched 1 records for TCB"}
+{"time": "2025-10-13 17:13:47,743", "level": "INFO", "message": "✅ TCB: All fetched data already exists"}
+{"time": "2025-10-13 17:13:47,792", "level": "INFO", "message": "Syncing HDB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:13:49,534", "level": "INFO", "message": "Fetching data for MBB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:13:50,672", "level": "INFO", "message": "Fetched 1 records for MBB"}
+{"time": "2025-10-13 17:13:50,673", "level": "INFO", "message": "✅ MBB: All fetched data already exists"}
+{"time": "2025-10-13 17:13:50,732", "level": "INFO", "message": "Syncing STB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:13:52,540", "level": "INFO", "message": "Fetching data for VPB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:13:53,545", "level": "INFO", "message": "Fetched 1 records for VPB"}
+{"time": "2025-10-13 17:13:53,546", "level": "INFO", "message": "✅ VPB: All fetched data already exists"}
+{"time": "2025-10-13 17:13:53,612", "level": "INFO", "message": "Syncing VIB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:13:55,540", "level": "INFO", "message": "Fetching data for HDB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:13:56,571", "level": "INFO", "message": "Fetched 1 records for HDB"}
+{"time": "2025-10-13 17:13:56,572", "level": "INFO", "message": "✅ HDB: All fetched data already exists"}
+{"time": "2025-10-13 17:13:56,619", "level": "INFO", "message": "Syncing ACB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:13:58,541", "level": "INFO", "message": "Fetching data for STB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:13:59,426", "level": "INFO", "message": "Fetched 1 records for STB"}
+{"time": "2025-10-13 17:13:59,426", "level": "INFO", "message": "✅ STB: All fetched data already exists"}
+{"time": "2025-10-13 17:13:59,474", "level": "INFO", "message": "Syncing EIB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:01,543", "level": "INFO", "message": "Fetching data for VIB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:02,510", "level": "INFO", "message": "Fetched 1 records for VIB"}
+{"time": "2025-10-13 17:14:02,510", "level": "INFO", "message": "✅ VIB: All fetched data already exists"}
+{"time": "2025-10-13 17:14:02,571", "level": "INFO", "message": "Syncing SHB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:04,541", "level": "WARNING", "message": "⏱️  Rate limit reached for EIB. Waiting 33.0s..."}
+{"time": "2025-10-13 17:14:04,542", "level": "INFO", "message": "Fetching data for ACB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:08,506", "level": "INFO", "message": "Fetched 1 records for ACB"}
+{"time": "2025-10-13 17:14:08,506", "level": "INFO", "message": "✅ ACB: All fetched data already exists"}
+{"time": "2025-10-13 17:14:08,553", "level": "INFO", "message": "Syncing OCB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:36,947", "level": "WARNING", "message": "⏱️  Rate limit reached for SHB. Waiting 3.6s..."}
+{"time": "2025-10-13 17:14:36,947", "level": "INFO", "message": "Fetching data for EIB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:38,456", "level": "INFO", "message": "Fetched 1 records for EIB"}
+{"time": "2025-10-13 17:14:38,456", "level": "INFO", "message": "✅ EIB: All fetched data already exists"}
+{"time": "2025-10-13 17:14:38,532", "level": "INFO", "message": "Syncing MSB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:40,532", "level": "INFO", "message": "Fetching data for SHB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:40,532", "level": "WARNING", "message": "⏱️  Rate limit reached for OCB. Waiting 3.0s..."}
+{"time": "2025-10-13 17:14:41,926", "level": "INFO", "message": "Fetched 1 records for SHB"}
+{"time": "2025-10-13 17:14:41,927", "level": "INFO", "message": "✅ SHB: All fetched data already exists"}
+{"time": "2025-10-13 17:14:41,995", "level": "INFO", "message": "Syncing SSB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:43,533", "level": "WARNING", "message": "⏱️  Rate limit reached for MSB. Waiting 3.0s..."}
+{"time": "2025-10-13 17:14:43,534", "level": "INFO", "message": "Fetching data for OCB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:44,847", "level": "INFO", "message": "Fetched 1 records for OCB"}
+{"time": "2025-10-13 17:14:44,848", "level": "INFO", "message": "✅ OCB: All fetched data already exists"}
+{"time": "2025-10-13 17:14:44,898", "level": "INFO", "message": "Syncing LPB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:46,535", "level": "WARNING", "message": "⏱️  Rate limit reached for SSB. Waiting 3.0s..."}
+{"time": "2025-10-13 17:14:46,535", "level": "INFO", "message": "Fetching data for MSB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:48,367", "level": "INFO", "message": "Fetched 1 records for MSB"}
+{"time": "2025-10-13 17:14:48,368", "level": "INFO", "message": "✅ MSB: All fetched data already exists"}
+{"time": "2025-10-13 17:14:48,480", "level": "INFO", "message": "Syncing SSI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:49,538", "level": "INFO", "message": "Fetching data for SSB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:49,538", "level": "WARNING", "message": "⏱️  Rate limit reached for LPB. Waiting 3.0s..."}
+{"time": "2025-10-13 17:14:50,652", "level": "INFO", "message": "Fetched 1 records for SSB"}
+{"time": "2025-10-13 17:14:50,653", "level": "INFO", "message": "✅ SSB: All fetched data already exists"}
+{"time": "2025-10-13 17:14:50,726", "level": "INFO", "message": "Syncing VND from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:52,544", "level": "INFO", "message": "Fetching data for LPB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:52,544", "level": "WARNING", "message": "⏱️  Rate limit reached for SSI. Waiting 3.0s..."}
+{"time": "2025-10-13 17:14:53,513", "level": "INFO", "message": "Fetched 1 records for LPB"}
+{"time": "2025-10-13 17:14:53,514", "level": "INFO", "message": "✅ LPB: All fetched data already exists"}
+{"time": "2025-10-13 17:14:53,565", "level": "INFO", "message": "Syncing HCM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:55,544", "level": "WARNING", "message": "⏱️  Rate limit reached for VND. Waiting 3.0s..."}
+{"time": "2025-10-13 17:14:55,545", "level": "INFO", "message": "Fetching data for SSI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:56,657", "level": "INFO", "message": "Fetched 1 records for SSI"}
+{"time": "2025-10-13 17:14:56,658", "level": "INFO", "message": "✅ SSI: All fetched data already exists"}
+{"time": "2025-10-13 17:14:56,717", "level": "INFO", "message": "Syncing VCI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:58,544", "level": "INFO", "message": "Fetching data for VND from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:14:58,545", "level": "WARNING", "message": "⏱️  Rate limit reached for HCM. Waiting 3.0s..."}
+{"time": "2025-10-13 17:14:59,978", "level": "INFO", "message": "Fetched 1 records for VND"}
+{"time": "2025-10-13 17:14:59,979", "level": "INFO", "message": "✅ VND: All fetched data already exists"}
+{"time": "2025-10-13 17:15:00,111", "level": "INFO", "message": "Syncing SHS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:01,546", "level": "WARNING", "message": "⏱️  Rate limit reached for VCI. Waiting 3.0s..."}
+{"time": "2025-10-13 17:15:01,547", "level": "INFO", "message": "Fetching data for HCM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:02,798", "level": "INFO", "message": "Fetched 1 records for HCM"}
+{"time": "2025-10-13 17:15:02,798", "level": "INFO", "message": "✅ HCM: All fetched data already exists"}
+{"time": "2025-10-13 17:15:02,859", "level": "INFO", "message": "Syncing FTS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:04,548", "level": "WARNING", "message": "⏱️  Rate limit reached for SHS. Waiting 32.4s..."}
+{"time": "2025-10-13 17:15:04,549", "level": "INFO", "message": "Fetching data for VCI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:05,798", "level": "INFO", "message": "Fetched 1 records for VCI"}
+{"time": "2025-10-13 17:15:05,799", "level": "INFO", "message": "✅ VCI: All fetched data already exists"}
+{"time": "2025-10-13 17:15:05,857", "level": "INFO", "message": "Syncing MBS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:36,268", "level": "WARNING", "message": "⏱️  Rate limit reached for FTS. Waiting 4.3s..."}
+{"time": "2025-10-13 17:15:36,269", "level": "INFO", "message": "Fetching data for SHS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:37,811", "level": "INFO", "message": "Fetched 1 records for SHS"}
+{"time": "2025-10-13 17:15:37,812", "level": "INFO", "message": "✅ SHS: All fetched data already exists"}
+{"time": "2025-10-13 17:15:37,882", "level": "INFO", "message": "Syncing ORS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:40,535", "level": "WARNING", "message": "⏱️  Rate limit reached for MBS. Waiting 3.0s..."}
+{"time": "2025-10-13 17:15:40,535", "level": "INFO", "message": "Fetching data for FTS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:41,893", "level": "INFO", "message": "Fetched 1 records for FTS"}
+{"time": "2025-10-13 17:15:41,894", "level": "INFO", "message": "✅ FTS: All fetched data already exists"}
+{"time": "2025-10-13 17:15:41,951", "level": "INFO", "message": "Syncing CTS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:43,536", "level": "WARNING", "message": "⏱️  Rate limit reached for ORS. Waiting 3.0s..."}
+{"time": "2025-10-13 17:15:43,536", "level": "INFO", "message": "Fetching data for MBS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:44,899", "level": "INFO", "message": "Fetched 1 records for MBS"}
+{"time": "2025-10-13 17:15:44,899", "level": "INFO", "message": "✅ MBS: All fetched data already exists"}
+{"time": "2025-10-13 17:15:44,984", "level": "INFO", "message": "Syncing BSI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:46,538", "level": "INFO", "message": "Fetching data for ORS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:46,538", "level": "WARNING", "message": "⏱️  Rate limit reached for CTS. Waiting 3.0s..."}
+{"time": "2025-10-13 17:15:47,708", "level": "INFO", "message": "Fetched 1 records for ORS"}
+{"time": "2025-10-13 17:15:47,708", "level": "INFO", "message": "✅ ORS: All fetched data already exists"}
+{"time": "2025-10-13 17:15:47,769", "level": "INFO", "message": "Syncing VHM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:49,540", "level": "WARNING", "message": "⏱️  Rate limit reached for BSI. Waiting 3.0s..."}
+{"time": "2025-10-13 17:15:49,541", "level": "INFO", "message": "Fetching data for CTS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:50,547", "level": "INFO", "message": "Fetched 1 records for CTS"}
+{"time": "2025-10-13 17:15:50,548", "level": "INFO", "message": "✅ CTS: All fetched data already exists"}
+{"time": "2025-10-13 17:15:50,603", "level": "INFO", "message": "Syncing VIC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:52,546", "level": "WARNING", "message": "⏱️  Rate limit reached for VHM. Waiting 3.0s..."}
+{"time": "2025-10-13 17:15:52,547", "level": "INFO", "message": "Fetching data for BSI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:53,689", "level": "INFO", "message": "Fetched 1 records for BSI"}
+{"time": "2025-10-13 17:15:53,689", "level": "INFO", "message": "✅ BSI: All fetched data already exists"}
+{"time": "2025-10-13 17:15:53,744", "level": "INFO", "message": "Syncing VRE from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:55,547", "level": "WARNING", "message": "⏱️  Rate limit reached for VIC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:15:55,547", "level": "INFO", "message": "Fetching data for VHM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:56,576", "level": "INFO", "message": "Fetched 1 records for VHM"}
+{"time": "2025-10-13 17:15:56,576", "level": "INFO", "message": "✅ VHM: All fetched data already exists"}
+{"time": "2025-10-13 17:15:56,638", "level": "INFO", "message": "Syncing NVL from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:15:58,547", "level": "WARNING", "message": "⏱️  Rate limit reached for VRE. Waiting 3.0s..."}
+{"time": "2025-10-13 17:15:58,547", "level": "INFO", "message": "Fetching data for VIC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:00,957", "level": "INFO", "message": "Fetched 1 records for VIC"}
+{"time": "2025-10-13 17:16:00,957", "level": "INFO", "message": "✅ VIC: All fetched data already exists"}
+{"time": "2025-10-13 17:16:01,045", "level": "INFO", "message": "Syncing PDR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:01,548", "level": "INFO", "message": "Fetching data for VRE from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:01,548", "level": "WARNING", "message": "⏱️  Rate limit reached for NVL. Waiting 3.0s..."}
+{"time": "2025-10-13 17:16:03,339", "level": "INFO", "message": "Fetched 1 records for VRE"}
+{"time": "2025-10-13 17:16:03,340", "level": "INFO", "message": "✅ VRE: All fetched data already exists"}
+{"time": "2025-10-13 17:16:03,480", "level": "INFO", "message": "Syncing KDH from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:04,550", "level": "INFO", "message": "Fetching data for NVL from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:04,550", "level": "WARNING", "message": "⏱️  Rate limit reached for PDR. Waiting 31.7s..."}
+{"time": "2025-10-13 17:16:07,595", "level": "INFO", "message": "Fetched 1 records for NVL"}
+{"time": "2025-10-13 17:16:07,595", "level": "INFO", "message": "✅ NVL: All fetched data already exists"}
+{"time": "2025-10-13 17:16:07,660", "level": "INFO", "message": "Syncing NLG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:35,811", "level": "WARNING", "message": "⏱️  Rate limit reached for KDH. Waiting 4.7s..."}
+{"time": "2025-10-13 17:16:35,812", "level": "INFO", "message": "Fetching data for PDR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:37,161", "level": "INFO", "message": "Fetched 1 records for PDR"}
+{"time": "2025-10-13 17:16:37,162", "level": "INFO", "message": "✅ PDR: All fetched data already exists"}
+{"time": "2025-10-13 17:16:37,216", "level": "INFO", "message": "Syncing DXG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:39,915", "level": "WARNING", "message": "⏱️  Rate limit reached for NLG. Waiting 3.6s..."}
+{"time": "2025-10-13 17:16:39,915", "level": "INFO", "message": "Fetching data for KDH from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:43,538", "level": "WARNING", "message": "⏱️  Rate limit reached for DXG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:16:43,538", "level": "INFO", "message": "Fetching data for NLG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:44,360", "level": "INFO", "message": "Fetched 1 records for KDH"}
+{"time": "2025-10-13 17:16:44,361", "level": "INFO", "message": "✅ KDH: All fetched data already exists"}
+{"time": "2025-10-13 17:16:44,460", "level": "INFO", "message": "Syncing HDG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:46,539", "level": "WARNING", "message": "⏱️  Rate limit reached for HDG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:16:46,540", "level": "INFO", "message": "Fetching data for DXG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:46,549", "level": "INFO", "message": "Fetched 1 records for NLG"}
+{"time": "2025-10-13 17:16:46,549", "level": "INFO", "message": "✅ NLG: All fetched data already exists"}
+{"time": "2025-10-13 17:16:46,664", "level": "INFO", "message": "Syncing KBC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:48,211", "level": "INFO", "message": "Fetched 1 records for DXG"}
+{"time": "2025-10-13 17:16:48,211", "level": "INFO", "message": "✅ DXG: All fetched data already exists"}
+{"time": "2025-10-13 17:16:48,307", "level": "INFO", "message": "Syncing BCM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:49,542", "level": "WARNING", "message": "⏱️  Rate limit reached for KBC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:16:49,543", "level": "INFO", "message": "Fetching data for HDG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:51,088", "level": "INFO", "message": "Fetched 1 records for HDG"}
+{"time": "2025-10-13 17:16:51,088", "level": "INFO", "message": "✅ HDG: All fetched data already exists"}
+{"time": "2025-10-13 17:16:51,242", "level": "INFO", "message": "Syncing DIG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:52,548", "level": "INFO", "message": "Fetching data for KBC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:52,549", "level": "WARNING", "message": "⏱️  Rate limit reached for BCM. Waiting 3.0s..."}
+{"time": "2025-10-13 17:16:53,968", "level": "INFO", "message": "Fetched 1 records for KBC"}
+{"time": "2025-10-13 17:16:53,968", "level": "INFO", "message": "✅ KBC: All fetched data already exists"}
+{"time": "2025-10-13 17:16:54,038", "level": "INFO", "message": "Syncing MSN from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:55,552", "level": "WARNING", "message": "⏱️  Rate limit reached for DIG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:16:55,553", "level": "INFO", "message": "Fetching data for BCM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:56,686", "level": "INFO", "message": "Fetched 1 records for BCM"}
+{"time": "2025-10-13 17:16:56,687", "level": "INFO", "message": "✅ BCM: All fetched data already exists"}
+{"time": "2025-10-13 17:16:56,738", "level": "INFO", "message": "Syncing MWG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:16:58,553", "level": "WARNING", "message": "⏱️  Rate limit reached for MSN. Waiting 3.0s..."}
+{"time": "2025-10-13 17:16:58,553", "level": "INFO", "message": "Fetching data for DIG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:00,244", "level": "INFO", "message": "Fetched 1 records for DIG"}
+{"time": "2025-10-13 17:17:00,244", "level": "INFO", "message": "✅ DIG: All fetched data already exists"}
+{"time": "2025-10-13 17:17:00,360", "level": "INFO", "message": "Syncing PNJ from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:01,553", "level": "WARNING", "message": "⏱️  Rate limit reached for MWG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:17:01,553", "level": "INFO", "message": "Fetching data for MSN from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:02,777", "level": "INFO", "message": "Fetched 1 records for MSN"}
+{"time": "2025-10-13 17:17:02,777", "level": "INFO", "message": "✅ MSN: All fetched data already exists"}
+{"time": "2025-10-13 17:17:02,885", "level": "INFO", "message": "Syncing VNM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:04,553", "level": "WARNING", "message": "⏱️  Rate limit reached for PNJ. Waiting 31.3s..."}
+{"time": "2025-10-13 17:17:04,553", "level": "INFO", "message": "Fetching data for MWG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:06,134", "level": "INFO", "message": "Fetched 1 records for MWG"}
+{"time": "2025-10-13 17:17:06,135", "level": "INFO", "message": "✅ MWG: All fetched data already exists"}
+{"time": "2025-10-13 17:17:06,190", "level": "INFO", "message": "Syncing SAB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:35,341", "level": "WARNING", "message": "⏱️  Rate limit reached for VNM. Waiting 4.6s..."}
+{"time": "2025-10-13 17:17:35,341", "level": "INFO", "message": "Fetching data for PNJ from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:37,243", "level": "INFO", "message": "Fetched 1 records for PNJ"}
+{"time": "2025-10-13 17:17:37,243", "level": "INFO", "message": "✅ PNJ: All fetched data already exists"}
+{"time": "2025-10-13 17:17:37,301", "level": "INFO", "message": "Syncing DGW from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:39,916", "level": "INFO", "message": "Fetching data for VNM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:39,917", "level": "WARNING", "message": "⏱️  Rate limit reached for SAB. Waiting 3.6s..."}
+{"time": "2025-10-13 17:17:40,942", "level": "INFO", "message": "Fetched 1 records for VNM"}
+{"time": "2025-10-13 17:17:40,943", "level": "INFO", "message": "✅ VNM: All fetched data already exists"}
+{"time": "2025-10-13 17:17:41,009", "level": "INFO", "message": "Syncing KDC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:43,540", "level": "WARNING", "message": "⏱️  Rate limit reached for DGW. Waiting 3.0s..."}
+{"time": "2025-10-13 17:17:43,541", "level": "INFO", "message": "Fetching data for SAB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:44,276", "level": "INFO", "message": "Fetched 1 records for SAB"}
+{"time": "2025-10-13 17:17:44,276", "level": "INFO", "message": "✅ SAB: All fetched data already exists"}
+{"time": "2025-10-13 17:17:44,325", "level": "INFO", "message": "Syncing GAS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:46,541", "level": "WARNING", "message": "⏱️  Rate limit reached for KDC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:17:46,541", "level": "INFO", "message": "Fetching data for DGW from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:47,854", "level": "INFO", "message": "Fetched 1 records for DGW"}
+{"time": "2025-10-13 17:17:47,855", "level": "INFO", "message": "✅ DGW: All fetched data already exists"}
+{"time": "2025-10-13 17:17:47,910", "level": "INFO", "message": "Syncing PLX from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:49,543", "level": "WARNING", "message": "⏱️  Rate limit reached for GAS. Waiting 3.0s..."}
+{"time": "2025-10-13 17:17:49,544", "level": "INFO", "message": "Fetching data for KDC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:50,550", "level": "INFO", "message": "Fetched 1 records for KDC"}
+{"time": "2025-10-13 17:17:50,551", "level": "INFO", "message": "✅ KDC: All fetched data already exists"}
+{"time": "2025-10-13 17:17:50,620", "level": "INFO", "message": "Syncing POW from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:52,551", "level": "WARNING", "message": "⏱️  Rate limit reached for PLX. Waiting 3.0s..."}
+{"time": "2025-10-13 17:17:52,552", "level": "INFO", "message": "Fetching data for GAS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:53,624", "level": "INFO", "message": "Fetched 1 records for GAS"}
+{"time": "2025-10-13 17:17:53,624", "level": "INFO", "message": "✅ GAS: All fetched data already exists"}
+{"time": "2025-10-13 17:17:53,673", "level": "INFO", "message": "Syncing NT2 from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:55,553", "level": "WARNING", "message": "⏱️  Rate limit reached for POW. Waiting 3.0s..."}
+{"time": "2025-10-13 17:17:55,553", "level": "INFO", "message": "Fetching data for PLX from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:57,562", "level": "INFO", "message": "Fetched 1 records for PLX"}
+{"time": "2025-10-13 17:17:57,562", "level": "INFO", "message": "✅ PLX: All fetched data already exists"}
+{"time": "2025-10-13 17:17:57,659", "level": "INFO", "message": "Syncing PVD from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:58,556", "level": "INFO", "message": "Fetching data for POW from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:17:58,556", "level": "WARNING", "message": "⏱️  Rate limit reached for NT2. Waiting 3.0s..."}
+{"time": "2025-10-13 17:18:01,555", "level": "WARNING", "message": "⏱️  Rate limit reached for PVD. Waiting 3.0s..."}
+{"time": "2025-10-13 17:18:01,555", "level": "INFO", "message": "Fetching data for NT2 from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:02,686", "level": "INFO", "message": "Fetched 1 records for POW"}
+{"time": "2025-10-13 17:18:02,687", "level": "INFO", "message": "✅ POW: All fetched data already exists"}
+{"time": "2025-10-13 17:18:02,766", "level": "INFO", "message": "Syncing PVS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:02,867", "level": "INFO", "message": "Fetched 1 records for NT2"}
+{"time": "2025-10-13 17:18:02,867", "level": "INFO", "message": "✅ NT2: All fetched data already exists"}
+{"time": "2025-10-13 17:18:02,944", "level": "INFO", "message": "Syncing PVT from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:04,556", "level": "INFO", "message": "Fetching data for PVD from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:04,556", "level": "WARNING", "message": "⏱️  Rate limit reached for PVS. Waiting 30.8s..."}
+{"time": "2025-10-13 17:18:05,530", "level": "INFO", "message": "Fetched 1 records for PVD"}
+{"time": "2025-10-13 17:18:05,531", "level": "INFO", "message": "✅ PVD: All fetched data already exists"}
+{"time": "2025-10-13 17:18:05,583", "level": "INFO", "message": "Syncing BSR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:34,791", "level": "INFO", "message": "Fetching data for PVS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:34,791", "level": "WARNING", "message": "⏱️  Rate limit reached for PVT. Waiting 5.1s..."}
+{"time": "2025-10-13 17:18:36,127", "level": "INFO", "message": "Fetched 1 records for PVS"}
+{"time": "2025-10-13 17:18:36,128", "level": "INFO", "message": "✅ PVS: All fetched data already exists"}
+{"time": "2025-10-13 17:18:36,189", "level": "INFO", "message": "Syncing OIL from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:39,918", "level": "WARNING", "message": "⏱️  Rate limit reached for BSR. Waiting 3.6s..."}
+{"time": "2025-10-13 17:18:39,918", "level": "INFO", "message": "Fetching data for PVT from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:41,097", "level": "INFO", "message": "Fetched 1 records for PVT"}
+{"time": "2025-10-13 17:18:41,098", "level": "INFO", "message": "✅ PVT: All fetched data already exists"}
+{"time": "2025-10-13 17:18:41,151", "level": "INFO", "message": "Syncing PVB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:43,543", "level": "WARNING", "message": "⏱️  Rate limit reached for OIL. Waiting 3.0s..."}
+{"time": "2025-10-13 17:18:43,544", "level": "INFO", "message": "Fetching data for BSR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:44,643", "level": "INFO", "message": "Fetched 1 records for BSR"}
+{"time": "2025-10-13 17:18:44,644", "level": "INFO", "message": "✅ BSR: All fetched data already exists"}
+{"time": "2025-10-13 17:18:44,702", "level": "INFO", "message": "Syncing HPG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:46,543", "level": "WARNING", "message": "⏱️  Rate limit reached for PVB. Waiting 3.0s..."}
+{"time": "2025-10-13 17:18:46,544", "level": "INFO", "message": "Fetching data for OIL from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:46,987", "level": "INFO", "message": "Fetched 1 records for OIL"}
+{"time": "2025-10-13 17:18:46,988", "level": "INFO", "message": "✅ OIL: All fetched data already exists"}
+{"time": "2025-10-13 17:18:47,050", "level": "INFO", "message": "Syncing HSG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:49,544", "level": "WARNING", "message": "⏱️  Rate limit reached for HPG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:18:49,544", "level": "INFO", "message": "Fetching data for PVB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:50,499", "level": "INFO", "message": "Fetched 1 records for PVB"}
+{"time": "2025-10-13 17:18:50,500", "level": "INFO", "message": "✅ PVB: All fetched data already exists"}
+{"time": "2025-10-13 17:18:50,549", "level": "INFO", "message": "Syncing NKG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:52,553", "level": "INFO", "message": "Fetching data for HPG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:52,553", "level": "WARNING", "message": "⏱️  Rate limit reached for HSG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:18:53,658", "level": "INFO", "message": "Fetched 1 records for HPG"}
+{"time": "2025-10-13 17:18:53,659", "level": "INFO", "message": "✅ HPG: All fetched data already exists"}
+{"time": "2025-10-13 17:18:53,711", "level": "INFO", "message": "Syncing DGC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:55,554", "level": "WARNING", "message": "⏱️  Rate limit reached for NKG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:18:55,554", "level": "INFO", "message": "Fetching data for HSG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:56,686", "level": "INFO", "message": "Fetched 1 records for HSG"}
+{"time": "2025-10-13 17:18:56,686", "level": "INFO", "message": "✅ HSG: All fetched data already exists"}
+{"time": "2025-10-13 17:18:56,753", "level": "INFO", "message": "Syncing DPM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:58,557", "level": "WARNING", "message": "⏱️  Rate limit reached for DGC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:18:58,558", "level": "INFO", "message": "Fetching data for NKG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:18:59,672", "level": "INFO", "message": "Fetched 1 records for NKG"}
+{"time": "2025-10-13 17:18:59,673", "level": "INFO", "message": "✅ NKG: All fetched data already exists"}
+{"time": "2025-10-13 17:18:59,722", "level": "INFO", "message": "Syncing DCM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:01,558", "level": "WARNING", "message": "⏱️  Rate limit reached for DPM. Waiting 3.0s..."}
+{"time": "2025-10-13 17:19:01,558", "level": "INFO", "message": "Fetching data for DGC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:02,522", "level": "INFO", "message": "Fetched 1 records for DGC"}
+{"time": "2025-10-13 17:19:02,523", "level": "INFO", "message": "✅ DGC: All fetched data already exists"}
+{"time": "2025-10-13 17:19:02,579", "level": "INFO", "message": "Syncing BMP from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:04,559", "level": "WARNING", "message": "⏱️  Rate limit reached for DCM. Waiting 30.2s..."}
+{"time": "2025-10-13 17:19:04,559", "level": "INFO", "message": "Fetching data for DPM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:05,592", "level": "INFO", "message": "Fetched 1 records for DPM"}
+{"time": "2025-10-13 17:19:05,593", "level": "INFO", "message": "✅ DPM: All fetched data already exists"}
+{"time": "2025-10-13 17:19:05,659", "level": "INFO", "message": "Syncing PHR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:34,210", "level": "INFO", "message": "Fetching data for DCM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:34,210", "level": "WARNING", "message": "⏱️  Rate limit reached for BMP. Waiting 5.7s..."}
+{"time": "2025-10-13 17:19:35,235", "level": "INFO", "message": "Fetched 1 records for DCM"}
+{"time": "2025-10-13 17:19:35,236", "level": "INFO", "message": "✅ DCM: All fetched data already exists"}
+{"time": "2025-10-13 17:19:35,286", "level": "INFO", "message": "Syncing GVR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:39,920", "level": "INFO", "message": "Fetching data for BMP from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:39,920", "level": "WARNING", "message": "⏱️  Rate limit reached for PHR. Waiting 3.6s..."}
+{"time": "2025-10-13 17:19:40,803", "level": "INFO", "message": "Fetched 1 records for BMP"}
+{"time": "2025-10-13 17:19:40,804", "level": "INFO", "message": "✅ BMP: All fetched data already exists"}
+{"time": "2025-10-13 17:19:40,859", "level": "INFO", "message": "Syncing CSV from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:43,548", "level": "INFO", "message": "Fetching data for PHR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:43,548", "level": "WARNING", "message": "⏱️  Rate limit reached for GVR. Waiting 3.0s..."}
+{"time": "2025-10-13 17:19:44,446", "level": "INFO", "message": "Fetched 1 records for PHR"}
+{"time": "2025-10-13 17:19:44,446", "level": "INFO", "message": "✅ PHR: All fetched data already exists"}
+{"time": "2025-10-13 17:19:44,515", "level": "INFO", "message": "Syncing REE from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:46,548", "level": "INFO", "message": "Fetching data for GVR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:46,548", "level": "WARNING", "message": "⏱️  Rate limit reached for CSV. Waiting 3.0s..."}
+{"time": "2025-10-13 17:19:47,483", "level": "INFO", "message": "Fetched 1 records for GVR"}
+{"time": "2025-10-13 17:19:47,484", "level": "INFO", "message": "✅ GVR: All fetched data already exists"}
+{"time": "2025-10-13 17:19:47,532", "level": "INFO", "message": "Syncing GEX from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:49,548", "level": "WARNING", "message": "⏱️  Rate limit reached for REE. Waiting 3.0s..."}
+{"time": "2025-10-13 17:19:49,549", "level": "INFO", "message": "Fetching data for CSV from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:50,438", "level": "INFO", "message": "Fetched 1 records for CSV"}
+{"time": "2025-10-13 17:19:50,438", "level": "INFO", "message": "✅ CSV: All fetched data already exists"}
+{"time": "2025-10-13 17:19:50,486", "level": "INFO", "message": "Syncing GEG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:52,550", "level": "INFO", "message": "Fetching data for REE from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:52,550", "level": "WARNING", "message": "⏱️  Rate limit reached for GEX. Waiting 3.0s..."}
+{"time": "2025-10-13 17:19:53,507", "level": "INFO", "message": "Fetched 1 records for REE"}
+{"time": "2025-10-13 17:19:53,508", "level": "INFO", "message": "✅ REE: All fetched data already exists"}
+{"time": "2025-10-13 17:19:53,571", "level": "INFO", "message": "Syncing PC1 from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:55,556", "level": "INFO", "message": "Fetching data for GEX from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:55,557", "level": "WARNING", "message": "⏱️  Rate limit reached for GEG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:19:56,559", "level": "INFO", "message": "Fetched 1 records for GEX"}
+{"time": "2025-10-13 17:19:56,560", "level": "INFO", "message": "✅ GEX: All fetched data already exists"}
+{"time": "2025-10-13 17:19:56,621", "level": "INFO", "message": "Syncing HT1 from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:58,559", "level": "INFO", "message": "Fetching data for GEG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:19:58,560", "level": "WARNING", "message": "⏱️  Rate limit reached for PC1. Waiting 3.0s..."}
+{"time": "2025-10-13 17:19:59,401", "level": "INFO", "message": "Fetched 1 records for GEG"}
+{"time": "2025-10-13 17:19:59,402", "level": "INFO", "message": "✅ GEG: All fetched data already exists"}
+{"time": "2025-10-13 17:19:59,456", "level": "INFO", "message": "Syncing C4G from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:01,562", "level": "WARNING", "message": "⏱️  Rate limit reached for HT1. Waiting 3.0s..."}
+{"time": "2025-10-13 17:20:01,562", "level": "INFO", "message": "Fetching data for PC1 from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:04,033", "level": "INFO", "message": "Fetched 1 records for PC1"}
+{"time": "2025-10-13 17:20:04,033", "level": "INFO", "message": "✅ PC1: All fetched data already exists"}
+{"time": "2025-10-13 17:20:04,098", "level": "INFO", "message": "Syncing CII from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:04,562", "level": "WARNING", "message": "⏱️  Rate limit reached for C4G. Waiting 29.6s..."}
+{"time": "2025-10-13 17:20:04,562", "level": "INFO", "message": "Fetching data for HT1 from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:05,435", "level": "INFO", "message": "Fetched 1 records for HT1"}
+{"time": "2025-10-13 17:20:05,436", "level": "INFO", "message": "✅ HT1: All fetched data already exists"}
+{"time": "2025-10-13 17:20:05,483", "level": "INFO", "message": "Syncing CTD from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:33,459", "level": "WARNING", "message": "⏱️  Rate limit reached for CII. Waiting 6.5s..."}
+{"time": "2025-10-13 17:20:33,459", "level": "INFO", "message": "Fetching data for C4G from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:34,592", "level": "INFO", "message": "Fetched 1 records for C4G"}
+{"time": "2025-10-13 17:20:34,593", "level": "INFO", "message": "✅ C4G: All fetched data already exists"}
+{"time": "2025-10-13 17:20:34,706", "level": "INFO", "message": "Syncing VCG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:39,922", "level": "INFO", "message": "Fetching data for CII from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:39,922", "level": "WARNING", "message": "⏱️  Rate limit reached for CTD. Waiting 3.6s..."}
+{"time": "2025-10-13 17:20:40,895", "level": "INFO", "message": "Fetched 1 records for CII"}
+{"time": "2025-10-13 17:20:40,895", "level": "INFO", "message": "✅ CII: All fetched data already exists"}
+{"time": "2025-10-13 17:20:40,960", "level": "INFO", "message": "Syncing VGC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:43,552", "level": "INFO", "message": "Fetching data for CTD from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:43,553", "level": "WARNING", "message": "⏱️  Rate limit reached for VCG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:20:45,068", "level": "INFO", "message": "Fetched 1 records for CTD"}
+{"time": "2025-10-13 17:20:45,069", "level": "INFO", "message": "✅ CTD: All fetched data already exists"}
+{"time": "2025-10-13 17:20:45,123", "level": "INFO", "message": "Syncing HVN from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:46,552", "level": "WARNING", "message": "⏱️  Rate limit reached for VGC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:20:46,553", "level": "INFO", "message": "Fetching data for VCG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:47,373", "level": "INFO", "message": "Fetched 1 records for VCG"}
+{"time": "2025-10-13 17:20:47,374", "level": "INFO", "message": "✅ VCG: All fetched data already exists"}
+{"time": "2025-10-13 17:20:47,431", "level": "INFO", "message": "Syncing VJC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:49,552", "level": "WARNING", "message": "⏱️  Rate limit reached for HVN. Waiting 3.0s..."}
+{"time": "2025-10-13 17:20:49,553", "level": "INFO", "message": "Fetching data for VGC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:50,539", "level": "INFO", "message": "Fetched 1 records for VGC"}
+{"time": "2025-10-13 17:20:50,540", "level": "INFO", "message": "✅ VGC: All fetched data already exists"}
+{"time": "2025-10-13 17:20:50,602", "level": "INFO", "message": "Syncing GMD from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:52,552", "level": "WARNING", "message": "⏱️  Rate limit reached for VJC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:20:52,553", "level": "INFO", "message": "Fetching data for HVN from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:53,400", "level": "INFO", "message": "Fetched 1 records for HVN"}
+{"time": "2025-10-13 17:20:53,400", "level": "INFO", "message": "✅ HVN: All fetched data already exists"}
+{"time": "2025-10-13 17:20:53,448", "level": "INFO", "message": "Syncing HAH from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:55,554", "level": "WARNING", "message": "⏱️  Rate limit reached for GMD. Waiting 3.0s..."}
+{"time": "2025-10-13 17:20:55,554", "level": "INFO", "message": "Fetching data for VJC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:56,594", "level": "INFO", "message": "Fetched 1 records for VJC"}
+{"time": "2025-10-13 17:20:56,594", "level": "INFO", "message": "✅ VJC: All fetched data already exists"}
+{"time": "2025-10-13 17:20:56,644", "level": "INFO", "message": "Syncing VSC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:58,561", "level": "WARNING", "message": "⏱️  Rate limit reached for HAH. Waiting 3.0s..."}
+{"time": "2025-10-13 17:20:58,561", "level": "INFO", "message": "Fetching data for GMD from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:20:59,557", "level": "INFO", "message": "Fetched 1 records for GMD"}
+{"time": "2025-10-13 17:20:59,557", "level": "INFO", "message": "✅ GMD: All fetched data already exists"}
+{"time": "2025-10-13 17:20:59,652", "level": "INFO", "message": "Syncing PHP from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:01,562", "level": "WARNING", "message": "⏱️  Rate limit reached for VSC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:21:01,562", "level": "INFO", "message": "Fetching data for HAH from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:02,323", "level": "INFO", "message": "Fetched 1 records for HAH"}
+{"time": "2025-10-13 17:21:02,323", "level": "INFO", "message": "✅ HAH: All fetched data already exists"}
+{"time": "2025-10-13 17:21:02,371", "level": "INFO", "message": "Syncing ACV from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:04,565", "level": "WARNING", "message": "⏱️  Rate limit reached for PHP. Waiting 28.9s..."}
+{"time": "2025-10-13 17:21:04,565", "level": "INFO", "message": "Fetching data for VSC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:05,656", "level": "INFO", "message": "Fetched 1 records for VSC"}
+{"time": "2025-10-13 17:21:05,656", "level": "INFO", "message": "✅ VSC: All fetched data already exists"}
+{"time": "2025-10-13 17:21:05,711", "level": "INFO", "message": "Syncing VOS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:32,605", "level": "WARNING", "message": "⏱️  Rate limit reached for ACV. Waiting 7.3s..."}
+{"time": "2025-10-13 17:21:32,605", "level": "INFO", "message": "Fetching data for PHP from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:33,715", "level": "INFO", "message": "Fetched 1 records for PHP"}
+{"time": "2025-10-13 17:21:33,716", "level": "INFO", "message": "✅ PHP: All fetched data already exists"}
+{"time": "2025-10-13 17:21:33,779", "level": "INFO", "message": "Syncing SCS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:39,925", "level": "WARNING", "message": "⏱️  Rate limit reached for VOS. Waiting 3.6s..."}
+{"time": "2025-10-13 17:21:39,925", "level": "INFO", "message": "Fetching data for ACV from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:40,818", "level": "INFO", "message": "Fetched 1 records for ACV"}
+{"time": "2025-10-13 17:21:40,818", "level": "INFO", "message": "✅ ACV: All fetched data already exists"}
+{"time": "2025-10-13 17:21:40,869", "level": "INFO", "message": "Syncing VTO from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:43,554", "level": "WARNING", "message": "⏱️  Rate limit reached for SCS. Waiting 3.0s..."}
+{"time": "2025-10-13 17:21:43,555", "level": "INFO", "message": "Fetching data for VOS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:44,411", "level": "INFO", "message": "Fetched 1 records for VOS"}
+{"time": "2025-10-13 17:21:44,412", "level": "INFO", "message": "✅ VOS: All fetched data already exists"}
+{"time": "2025-10-13 17:21:44,468", "level": "INFO", "message": "Syncing VHC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:46,555", "level": "WARNING", "message": "⏱️  Rate limit reached for VTO. Waiting 3.0s..."}
+{"time": "2025-10-13 17:21:46,555", "level": "INFO", "message": "Fetching data for SCS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:47,433", "level": "INFO", "message": "Fetched 1 records for SCS"}
+{"time": "2025-10-13 17:21:47,433", "level": "INFO", "message": "✅ SCS: All fetched data already exists"}
+{"time": "2025-10-13 17:21:47,496", "level": "INFO", "message": "Syncing ANV from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:49,555", "level": "WARNING", "message": "⏱️  Rate limit reached for VHC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:21:49,555", "level": "INFO", "message": "Fetching data for VTO from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:50,538", "level": "INFO", "message": "Fetched 1 records for VTO"}
+{"time": "2025-10-13 17:21:50,539", "level": "INFO", "message": "✅ VTO: All fetched data already exists"}
+{"time": "2025-10-13 17:21:50,585", "level": "INFO", "message": "Syncing FMC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:52,556", "level": "WARNING", "message": "⏱️  Rate limit reached for ANV. Waiting 3.0s..."}
+{"time": "2025-10-13 17:21:52,556", "level": "INFO", "message": "Fetching data for VHC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:53,463", "level": "INFO", "message": "Fetched 1 records for VHC"}
+{"time": "2025-10-13 17:21:53,464", "level": "INFO", "message": "✅ VHC: All fetched data already exists"}
+{"time": "2025-10-13 17:21:53,521", "level": "INFO", "message": "Syncing IDI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:55,556", "level": "WARNING", "message": "⏱️  Rate limit reached for FMC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:21:55,557", "level": "INFO", "message": "Fetching data for ANV from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:56,489", "level": "INFO", "message": "Fetched 1 records for ANV"}
+{"time": "2025-10-13 17:21:56,489", "level": "INFO", "message": "✅ ANV: All fetched data already exists"}
+{"time": "2025-10-13 17:21:56,551", "level": "INFO", "message": "Syncing HAG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:58,557", "level": "WARNING", "message": "⏱️  Rate limit reached for IDI. Waiting 3.0s..."}
+{"time": "2025-10-13 17:21:58,558", "level": "INFO", "message": "Fetching data for FMC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:21:59,590", "level": "INFO", "message": "Fetched 1 records for FMC"}
+{"time": "2025-10-13 17:21:59,591", "level": "INFO", "message": "✅ FMC: All fetched data already exists"}
+{"time": "2025-10-13 17:21:59,637", "level": "INFO", "message": "Syncing FPT from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:22:01,562", "level": "WARNING", "message": "⏱️  Rate limit reached for HAG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:22:01,563", "level": "INFO", "message": "Fetching data for IDI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:22:02,517", "level": "INFO", "message": "Fetched 1 records for IDI"}
+{"time": "2025-10-13 17:22:02,517", "level": "INFO", "message": "✅ IDI: All fetched data already exists"}
+{"time": "2025-10-13 17:22:02,575", "level": "INFO", "message": "Syncing ELC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:22:04,566", "level": "INFO", "message": "Fetching data for HAG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:22:04,567", "level": "WARNING", "message": "⏱️  Rate limit reached for FPT. Waiting 28.0s..."}
+{"time": "2025-10-13 17:22:05,811", "level": "INFO", "message": "Fetched 1 records for HAG"}
+{"time": "2025-10-13 17:22:05,812", "level": "INFO", "message": "✅ HAG: All fetched data already exists"}
+{"time": "2025-10-13 17:22:31,878", "level": "WARNING", "message": "⏱️  Rate limit reached for ELC. Waiting 8.0s..."}
+{"time": "2025-10-13 17:22:31,878", "level": "INFO", "message": "Fetching data for FPT from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:22:33,069", "level": "INFO", "message": "Fetched 1 records for FPT"}
+{"time": "2025-10-13 17:22:33,069", "level": "INFO", "message": "✅ FPT: All fetched data already exists"}
+{"time": "2025-10-13 17:22:39,927", "level": "INFO", "message": "Fetching data for ELC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:22:40,712", "level": "INFO", "message": "Fetched 1 records for ELC"}
+{"time": "2025-10-13 17:22:40,713", "level": "INFO", "message": "✅ ELC: All fetched data already exists"}
+{"time": "2025-10-13 17:22:40,762", "level": "INFO", "message": "✅ Sync completed: 0 success, 0 errors, 0 records inserted"}
+{"time": "2025-10-13 17:22:40,762", "level": "INFO", "message": "📊 Success rate: 0.0%, Error rate: 0.0%"}
+{"time": "2025-10-13 17:22:41,805", "level": "INFO", "message": "✅ Telegram notification sent successfully"}
+INFO:     127.0.0.1:34374 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34380 - "GET /v1/sync/batch-today HTTP/1.1" 200 OK
+{"time": "2025-10-13 17:23:54,349", "level": "INFO", "message": "✅ Telegram notification sent successfully"}
+{"time": "2025-10-13 17:23:54,602", "level": "INFO", "message": "🚀 Starting sync for 92 symbols"}
+{"time": "2025-10-13 17:23:54,602", "level": "INFO", "message": "⚡ Running in parallel with 3 workers"}
+{"time": "2025-10-13 17:23:54,603", "level": "INFO", "message": "Syncing VCB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:23:54,604", "level": "INFO", "message": "Syncing BID from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:23:54,604", "level": "INFO", "message": "Syncing CTG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:23:54,783", "level": "INFO", "message": "Fetching data for VCB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:23:55,753", "level": "INFO", "message": "Fetched 1 records for VCB"}
+{"time": "2025-10-13 17:23:55,754", "level": "INFO", "message": "✅ VCB: All fetched data already exists"}
+{"time": "2025-10-13 17:23:55,802", "level": "INFO", "message": "Syncing TCB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:23:57,786", "level": "INFO", "message": "Fetching data for BID from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:23:58,807", "level": "INFO", "message": "Fetched 1 records for BID"}
+{"time": "2025-10-13 17:23:58,807", "level": "INFO", "message": "✅ BID: All fetched data already exists"}
+{"time": "2025-10-13 17:23:58,863", "level": "INFO", "message": "Syncing MBB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:00,787", "level": "INFO", "message": "Fetching data for CTG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:01,690", "level": "INFO", "message": "Fetched 1 records for CTG"}
+{"time": "2025-10-13 17:24:01,691", "level": "INFO", "message": "✅ CTG: All fetched data already exists"}
+{"time": "2025-10-13 17:24:01,756", "level": "INFO", "message": "Syncing VPB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:03,790", "level": "INFO", "message": "Fetching data for TCB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:05,993", "level": "INFO", "message": "Fetching data for MBB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:06,220", "level": "INFO", "message": "Fetched 1 records for TCB"}
+{"time": "2025-10-13 17:24:06,224", "level": "INFO", "message": "✅ TCB: All fetched data already exists"}
+{"time": "2025-10-13 17:24:06,271", "level": "INFO", "message": "Syncing HDB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:06,915", "level": "INFO", "message": "Fetched 1 records for MBB"}
+{"time": "2025-10-13 17:24:06,916", "level": "INFO", "message": "✅ MBB: All fetched data already exists"}
+{"time": "2025-10-13 17:24:06,967", "level": "INFO", "message": "Syncing STB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:08,995", "level": "INFO", "message": "Fetching data for VPB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:09,948", "level": "INFO", "message": "Fetched 1 records for VPB"}
+{"time": "2025-10-13 17:24:09,948", "level": "INFO", "message": "✅ VPB: All fetched data already exists"}
+{"time": "2025-10-13 17:24:10,015", "level": "INFO", "message": "Syncing VIB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:11,996", "level": "INFO", "message": "Fetching data for HDB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:12,940", "level": "INFO", "message": "Fetched 1 records for HDB"}
+{"time": "2025-10-13 17:24:12,941", "level": "INFO", "message": "✅ HDB: All fetched data already exists"}
+{"time": "2025-10-13 17:24:13,000", "level": "INFO", "message": "Syncing ACB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:14,996", "level": "INFO", "message": "Fetching data for STB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:16,079", "level": "INFO", "message": "Fetched 1 records for STB"}
+{"time": "2025-10-13 17:24:16,079", "level": "INFO", "message": "✅ STB: All fetched data already exists"}
+{"time": "2025-10-13 17:24:16,130", "level": "INFO", "message": "Syncing EIB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:17,998", "level": "INFO", "message": "Fetching data for VIB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:19,111", "level": "INFO", "message": "Fetched 1 records for VIB"}
+{"time": "2025-10-13 17:24:19,112", "level": "INFO", "message": "✅ VIB: All fetched data already exists"}
+{"time": "2025-10-13 17:24:19,175", "level": "INFO", "message": "Syncing SHB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:20,999", "level": "WARNING", "message": "⏱️  Rate limit reached for EIB. Waiting 33.8s..."}
+{"time": "2025-10-13 17:24:20,999", "level": "INFO", "message": "Fetching data for ACB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:21,961", "level": "INFO", "message": "Fetched 1 records for ACB"}
+{"time": "2025-10-13 17:24:21,961", "level": "INFO", "message": "✅ ACB: All fetched data already exists"}
+{"time": "2025-10-13 17:24:22,015", "level": "INFO", "message": "Syncing OCB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:53,980", "level": "WARNING", "message": "⏱️  Rate limit reached for SHB. Waiting 3.8s..."}
+{"time": "2025-10-13 17:24:53,981", "level": "INFO", "message": "Fetching data for EIB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:54,951", "level": "INFO", "message": "Fetched 1 records for EIB"}
+{"time": "2025-10-13 17:24:54,952", "level": "INFO", "message": "✅ EIB: All fetched data already exists"}
+{"time": "2025-10-13 17:24:55,001", "level": "INFO", "message": "Syncing MSB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:57,788", "level": "INFO", "message": "Fetching data for SHB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:24:57,788", "level": "WARNING", "message": "⏱️  Rate limit reached for OCB. Waiting 3.0s..."}
+{"time": "2025-10-13 17:24:58,791", "level": "INFO", "message": "Fetched 1 records for SHB"}
+{"time": "2025-10-13 17:24:58,791", "level": "INFO", "message": "✅ SHB: All fetched data already exists"}
+{"time": "2025-10-13 17:24:58,854", "level": "INFO", "message": "Syncing SSB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:00,790", "level": "WARNING", "message": "⏱️  Rate limit reached for MSB. Waiting 3.0s..."}
+{"time": "2025-10-13 17:25:00,790", "level": "INFO", "message": "Fetching data for OCB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:01,715", "level": "INFO", "message": "Fetched 1 records for OCB"}
+{"time": "2025-10-13 17:25:01,715", "level": "INFO", "message": "✅ OCB: All fetched data already exists"}
+{"time": "2025-10-13 17:25:01,767", "level": "INFO", "message": "Syncing LPB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:03,793", "level": "INFO", "message": "Fetching data for MSB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:03,793", "level": "WARNING", "message": "⏱️  Rate limit reached for SSB. Waiting 2.2s..."}
+{"time": "2025-10-13 17:25:04,787", "level": "INFO", "message": "Fetched 1 records for MSB"}
+{"time": "2025-10-13 17:25:04,787", "level": "INFO", "message": "✅ MSB: All fetched data already exists"}
+{"time": "2025-10-13 17:25:04,835", "level": "INFO", "message": "Syncing SSI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:06,793", "level": "WARNING", "message": "⏱️  Rate limit reached for LPB. Waiting 2.2s..."}
+{"time": "2025-10-13 17:25:06,794", "level": "INFO", "message": "Fetching data for SSB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:07,597", "level": "INFO", "message": "Fetched 1 records for SSB"}
+{"time": "2025-10-13 17:25:07,598", "level": "INFO", "message": "✅ SSB: All fetched data already exists"}
+{"time": "2025-10-13 17:25:07,660", "level": "INFO", "message": "Syncing VND from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:09,793", "level": "WARNING", "message": "⏱️  Rate limit reached for SSI. Waiting 2.2s..."}
+{"time": "2025-10-13 17:25:09,794", "level": "INFO", "message": "Fetching data for LPB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:12,794", "level": "WARNING", "message": "⏱️  Rate limit reached for VND. Waiting 2.2s..."}
+{"time": "2025-10-13 17:25:12,795", "level": "INFO", "message": "Fetching data for SSI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:13,007", "level": "INFO", "message": "Fetched 1 records for LPB"}
+{"time": "2025-10-13 17:25:13,008", "level": "INFO", "message": "✅ LPB: All fetched data already exists"}
+{"time": "2025-10-13 17:25:13,058", "level": "INFO", "message": "Syncing HCM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:14,856", "level": "INFO", "message": "Fetched 1 records for SSI"}
+{"time": "2025-10-13 17:25:14,856", "level": "INFO", "message": "✅ SSI: All fetched data already exists"}
+{"time": "2025-10-13 17:25:14,911", "level": "INFO", "message": "Syncing VCI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:15,797", "level": "INFO", "message": "Fetching data for VND from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:15,797", "level": "WARNING", "message": "⏱️  Rate limit reached for HCM. Waiting 2.2s..."}
+{"time": "2025-10-13 17:25:16,910", "level": "INFO", "message": "Fetched 1 records for VND"}
+{"time": "2025-10-13 17:25:16,911", "level": "INFO", "message": "✅ VND: All fetched data already exists"}
+{"time": "2025-10-13 17:25:16,974", "level": "INFO", "message": "Syncing SHS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:18,799", "level": "WARNING", "message": "⏱️  Rate limit reached for VCI. Waiting 2.2s..."}
+{"time": "2025-10-13 17:25:18,800", "level": "INFO", "message": "Fetching data for HCM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:19,712", "level": "INFO", "message": "Fetched 1 records for HCM"}
+{"time": "2025-10-13 17:25:19,713", "level": "INFO", "message": "✅ HCM: All fetched data already exists"}
+{"time": "2025-10-13 17:25:19,763", "level": "INFO", "message": "Syncing FTS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:21,800", "level": "WARNING", "message": "⏱️  Rate limit reached for SHS. Waiting 32.2s..."}
+{"time": "2025-10-13 17:25:21,801", "level": "INFO", "message": "Fetching data for VCI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:22,701", "level": "INFO", "message": "Fetched 1 records for VCI"}
+{"time": "2025-10-13 17:25:22,701", "level": "INFO", "message": "✅ VCI: All fetched data already exists"}
+{"time": "2025-10-13 17:25:22,755", "level": "INFO", "message": "Syncing MBS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:53,201", "level": "WARNING", "message": "⏱️  Rate limit reached for FTS. Waiting 4.6s..."}
+{"time": "2025-10-13 17:25:53,201", "level": "INFO", "message": "Fetching data for SHS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:54,176", "level": "INFO", "message": "Fetched 1 records for SHS"}
+{"time": "2025-10-13 17:25:54,177", "level": "INFO", "message": "✅ SHS: All fetched data already exists"}
+{"time": "2025-10-13 17:25:54,239", "level": "INFO", "message": "Syncing ORS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:57,790", "level": "WARNING", "message": "⏱️  Rate limit reached for MBS. Waiting 3.0s..."}
+{"time": "2025-10-13 17:25:57,791", "level": "INFO", "message": "Fetching data for FTS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:25:58,835", "level": "INFO", "message": "Fetched 1 records for FTS"}
+{"time": "2025-10-13 17:25:58,836", "level": "INFO", "message": "✅ FTS: All fetched data already exists"}
+{"time": "2025-10-13 17:25:58,888", "level": "INFO", "message": "Syncing CTS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:00,790", "level": "INFO", "message": "Fetching data for MBS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:00,791", "level": "WARNING", "message": "⏱️  Rate limit reached for ORS. Waiting 3.0s..."}
+{"time": "2025-10-13 17:26:03,217", "level": "INFO", "message": "Fetched 1 records for MBS"}
+{"time": "2025-10-13 17:26:03,218", "level": "INFO", "message": "✅ MBS: All fetched data already exists"}
+{"time": "2025-10-13 17:26:03,268", "level": "INFO", "message": "Syncing BSI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:03,795", "level": "INFO", "message": "Fetching data for ORS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:03,795", "level": "WARNING", "message": "⏱️  Rate limit reached for CTS. Waiting 3.0s..."}
+{"time": "2025-10-13 17:26:05,185", "level": "INFO", "message": "Fetched 1 records for ORS"}
+{"time": "2025-10-13 17:26:05,186", "level": "INFO", "message": "✅ ORS: All fetched data already exists"}
+{"time": "2025-10-13 17:26:05,258", "level": "INFO", "message": "Syncing VHM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:06,795", "level": "WARNING", "message": "⏱️  Rate limit reached for BSI. Waiting 3.0s..."}
+{"time": "2025-10-13 17:26:06,796", "level": "INFO", "message": "Fetching data for CTS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:07,676", "level": "INFO", "message": "Fetched 1 records for CTS"}
+{"time": "2025-10-13 17:26:07,676", "level": "INFO", "message": "✅ CTS: All fetched data already exists"}
+{"time": "2025-10-13 17:26:07,726", "level": "INFO", "message": "Syncing VIC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:09,796", "level": "INFO", "message": "Fetching data for BSI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:09,796", "level": "WARNING", "message": "⏱️  Rate limit reached for VHM. Waiting 3.0s..."}
+{"time": "2025-10-13 17:26:10,738", "level": "INFO", "message": "Fetched 1 records for BSI"}
+{"time": "2025-10-13 17:26:10,738", "level": "INFO", "message": "✅ BSI: All fetched data already exists"}
+{"time": "2025-10-13 17:26:10,790", "level": "INFO", "message": "Syncing VRE from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:12,796", "level": "WARNING", "message": "⏱️  Rate limit reached for VIC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:26:12,796", "level": "INFO", "message": "Fetching data for VHM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:14,000", "level": "INFO", "message": "Fetched 1 records for VHM"}
+{"time": "2025-10-13 17:26:14,000", "level": "INFO", "message": "✅ VHM: All fetched data already exists"}
+{"time": "2025-10-13 17:26:14,066", "level": "INFO", "message": "Syncing NVL from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:15,797", "level": "INFO", "message": "Fetching data for VIC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:15,798", "level": "WARNING", "message": "⏱️  Rate limit reached for VRE. Waiting 3.0s..."}
+{"time": "2025-10-13 17:26:17,387", "level": "INFO", "message": "Fetched 1 records for VIC"}
+{"time": "2025-10-13 17:26:17,388", "level": "INFO", "message": "✅ VIC: All fetched data already exists"}
+{"time": "2025-10-13 17:26:17,451", "level": "INFO", "message": "Syncing PDR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:18,802", "level": "INFO", "message": "Fetching data for VRE from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:18,802", "level": "WARNING", "message": "⏱️  Rate limit reached for NVL. Waiting 3.0s..."}
+{"time": "2025-10-13 17:26:19,997", "level": "INFO", "message": "Fetched 1 records for VRE"}
+{"time": "2025-10-13 17:26:19,998", "level": "INFO", "message": "✅ VRE: All fetched data already exists"}
+{"time": "2025-10-13 17:26:20,054", "level": "INFO", "message": "Syncing KDH from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:21,802", "level": "WARNING", "message": "⏱️  Rate limit reached for PDR. Waiting 31.4s..."}
+{"time": "2025-10-13 17:26:21,803", "level": "INFO", "message": "Fetching data for NVL from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:22,749", "level": "INFO", "message": "Fetched 1 records for NVL"}
+{"time": "2025-10-13 17:26:22,750", "level": "INFO", "message": "✅ NVL: All fetched data already exists"}
+{"time": "2025-10-13 17:26:22,817", "level": "INFO", "message": "Syncing NLG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:52,339", "level": "WARNING", "message": "⏱️  Rate limit reached for KDH. Waiting 5.5s..."}
+{"time": "2025-10-13 17:26:52,340", "level": "INFO", "message": "Fetching data for PDR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:53,279", "level": "INFO", "message": "Fetched 1 records for PDR"}
+{"time": "2025-10-13 17:26:53,280", "level": "INFO", "message": "✅ PDR: All fetched data already exists"}
+{"time": "2025-10-13 17:26:53,349", "level": "INFO", "message": "Syncing DXG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:57,793", "level": "WARNING", "message": "⏱️  Rate limit reached for NLG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:26:57,793", "level": "INFO", "message": "Fetching data for KDH from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:26:58,820", "level": "INFO", "message": "Fetched 1 records for KDH"}
+{"time": "2025-10-13 17:26:58,821", "level": "INFO", "message": "✅ KDH: All fetched data already exists"}
+{"time": "2025-10-13 17:26:58,873", "level": "INFO", "message": "Syncing HDG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:00,795", "level": "INFO", "message": "Fetching data for NLG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:00,796", "level": "WARNING", "message": "⏱️  Rate limit reached for DXG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:27:01,865", "level": "INFO", "message": "Fetched 1 records for NLG"}
+{"time": "2025-10-13 17:27:01,866", "level": "INFO", "message": "✅ NLG: All fetched data already exists"}
+{"time": "2025-10-13 17:27:01,930", "level": "INFO", "message": "Syncing KBC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:03,798", "level": "WARNING", "message": "⏱️  Rate limit reached for HDG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:27:03,799", "level": "INFO", "message": "Fetching data for DXG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:05,036", "level": "INFO", "message": "Fetched 1 records for DXG"}
+{"time": "2025-10-13 17:27:05,036", "level": "INFO", "message": "✅ DXG: All fetched data already exists"}
+{"time": "2025-10-13 17:27:05,085", "level": "INFO", "message": "Syncing BCM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:06,798", "level": "INFO", "message": "Fetching data for HDG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:06,799", "level": "WARNING", "message": "⏱️  Rate limit reached for KBC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:27:08,698", "level": "INFO", "message": "Fetched 1 records for HDG"}
+{"time": "2025-10-13 17:27:08,699", "level": "INFO", "message": "✅ HDG: All fetched data already exists"}
+{"time": "2025-10-13 17:27:08,753", "level": "INFO", "message": "Syncing DIG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:09,802", "level": "WARNING", "message": "⏱️  Rate limit reached for BCM. Waiting 3.0s..."}
+{"time": "2025-10-13 17:27:09,803", "level": "INFO", "message": "Fetching data for KBC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:10,723", "level": "INFO", "message": "Fetched 1 records for KBC"}
+{"time": "2025-10-13 17:27:10,724", "level": "INFO", "message": "✅ KBC: All fetched data already exists"}
+{"time": "2025-10-13 17:27:10,790", "level": "INFO", "message": "Syncing MSN from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:12,802", "level": "WARNING", "message": "⏱️  Rate limit reached for DIG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:27:12,802", "level": "INFO", "message": "Fetching data for BCM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:13,740", "level": "INFO", "message": "Fetched 1 records for BCM"}
+{"time": "2025-10-13 17:27:13,741", "level": "INFO", "message": "✅ BCM: All fetched data already exists"}
+{"time": "2025-10-13 17:27:13,790", "level": "INFO", "message": "Syncing MWG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:15,803", "level": "WARNING", "message": "⏱️  Rate limit reached for MSN. Waiting 3.0s..."}
+{"time": "2025-10-13 17:27:15,804", "level": "INFO", "message": "Fetching data for DIG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:17,006", "level": "INFO", "message": "Fetched 1 records for DIG"}
+{"time": "2025-10-13 17:27:17,007", "level": "INFO", "message": "✅ DIG: All fetched data already exists"}
+{"time": "2025-10-13 17:27:17,056", "level": "INFO", "message": "Syncing PNJ from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:18,804", "level": "INFO", "message": "Fetching data for MSN from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:18,804", "level": "WARNING", "message": "⏱️  Rate limit reached for MWG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:27:19,886", "level": "INFO", "message": "Fetched 1 records for MSN"}
+{"time": "2025-10-13 17:27:19,887", "level": "INFO", "message": "✅ MSN: All fetched data already exists"}
+{"time": "2025-10-13 17:27:19,964", "level": "INFO", "message": "Syncing VNM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:21,806", "level": "INFO", "message": "Fetching data for MWG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:21,806", "level": "WARNING", "message": "⏱️  Rate limit reached for PNJ. Waiting 30.5s..."}
+{"time": "2025-10-13 17:27:22,960", "level": "INFO", "message": "Fetched 1 records for MWG"}
+{"time": "2025-10-13 17:27:22,960", "level": "INFO", "message": "✅ MWG: All fetched data already exists"}
+{"time": "2025-10-13 17:27:23,008", "level": "INFO", "message": "Syncing SAB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:51,460", "level": "INFO", "message": "Fetching data for PNJ from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:51,460", "level": "WARNING", "message": "⏱️  Rate limit reached for VNM. Waiting 6.3s..."}
+{"time": "2025-10-13 17:27:52,553", "level": "INFO", "message": "Fetched 1 records for PNJ"}
+{"time": "2025-10-13 17:27:52,554", "level": "INFO", "message": "✅ PNJ: All fetched data already exists"}
+{"time": "2025-10-13 17:27:52,609", "level": "INFO", "message": "Syncing DGW from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:57,797", "level": "INFO", "message": "Fetching data for VNM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:27:57,798", "level": "WARNING", "message": "⏱️  Rate limit reached for SAB. Waiting 3.0s..."}
+{"time": "2025-10-13 17:27:58,801", "level": "INFO", "message": "Fetched 1 records for VNM"}
+{"time": "2025-10-13 17:27:58,801", "level": "INFO", "message": "✅ VNM: All fetched data already exists"}
+{"time": "2025-10-13 17:27:58,867", "level": "INFO", "message": "Syncing KDC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:00,797", "level": "WARNING", "message": "⏱️  Rate limit reached for DGW. Waiting 3.0s..."}
+{"time": "2025-10-13 17:28:00,797", "level": "INFO", "message": "Fetching data for SAB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:01,865", "level": "INFO", "message": "Fetched 1 records for SAB"}
+{"time": "2025-10-13 17:28:01,866", "level": "INFO", "message": "✅ SAB: All fetched data already exists"}
+{"time": "2025-10-13 17:28:01,912", "level": "INFO", "message": "Syncing GAS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:03,801", "level": "INFO", "message": "Fetching data for DGW from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:03,801", "level": "WARNING", "message": "⏱️  Rate limit reached for KDC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:28:05,639", "level": "INFO", "message": "Fetched 1 records for DGW"}
+{"time": "2025-10-13 17:28:05,640", "level": "INFO", "message": "✅ DGW: All fetched data already exists"}
+{"time": "2025-10-13 17:28:05,691", "level": "INFO", "message": "Syncing PLX from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:06,802", "level": "WARNING", "message": "⏱️  Rate limit reached for GAS. Waiting 3.0s..."}
+{"time": "2025-10-13 17:28:06,802", "level": "INFO", "message": "Fetching data for KDC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:08,126", "level": "INFO", "message": "Fetched 1 records for KDC"}
+{"time": "2025-10-13 17:28:08,127", "level": "INFO", "message": "✅ KDC: All fetched data already exists"}
+{"time": "2025-10-13 17:28:08,195", "level": "INFO", "message": "Syncing POW from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:09,803", "level": "INFO", "message": "Fetching data for GAS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:09,804", "level": "WARNING", "message": "⏱️  Rate limit reached for PLX. Waiting 3.0s..."}
+{"time": "2025-10-13 17:28:10,969", "level": "INFO", "message": "Fetched 1 records for GAS"}
+{"time": "2025-10-13 17:28:10,970", "level": "INFO", "message": "✅ GAS: All fetched data already exists"}
+{"time": "2025-10-13 17:28:11,022", "level": "INFO", "message": "Syncing NT2 from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:12,806", "level": "INFO", "message": "Fetching data for PLX from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:12,806", "level": "WARNING", "message": "⏱️  Rate limit reached for POW. Waiting 3.0s..."}
+{"time": "2025-10-13 17:28:13,738", "level": "INFO", "message": "Fetched 1 records for PLX"}
+{"time": "2025-10-13 17:28:13,738", "level": "INFO", "message": "✅ PLX: All fetched data already exists"}
+{"time": "2025-10-13 17:28:13,819", "level": "INFO", "message": "Syncing PVD from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:15,807", "level": "WARNING", "message": "⏱️  Rate limit reached for NT2. Waiting 3.0s..."}
+{"time": "2025-10-13 17:28:15,808", "level": "INFO", "message": "Fetching data for POW from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:16,859", "level": "INFO", "message": "Fetched 1 records for POW"}
+{"time": "2025-10-13 17:28:16,859", "level": "INFO", "message": "✅ POW: All fetched data already exists"}
+{"time": "2025-10-13 17:28:16,938", "level": "INFO", "message": "Syncing PVS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:18,808", "level": "INFO", "message": "Fetching data for NT2 from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:18,808", "level": "WARNING", "message": "⏱️  Rate limit reached for PVD. Waiting 3.0s..."}
+{"time": "2025-10-13 17:28:19,800", "level": "INFO", "message": "Fetched 1 records for NT2"}
+{"time": "2025-10-13 17:28:19,800", "level": "INFO", "message": "✅ NT2: All fetched data already exists"}
+{"time": "2025-10-13 17:28:19,847", "level": "INFO", "message": "Syncing PVT from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:21,807", "level": "WARNING", "message": "⏱️  Rate limit reached for PVS. Waiting 29.7s..."}
+{"time": "2025-10-13 17:28:21,807", "level": "INFO", "message": "Fetching data for PVD from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:23,539", "level": "INFO", "message": "Fetched 1 records for PVD"}
+{"time": "2025-10-13 17:28:23,540", "level": "INFO", "message": "✅ PVD: All fetched data already exists"}
+{"time": "2025-10-13 17:28:23,597", "level": "INFO", "message": "Syncing BSR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:50,645", "level": "INFO", "message": "Fetching data for PVS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:50,645", "level": "WARNING", "message": "⏱️  Rate limit reached for PVT. Waiting 7.2s..."}
+{"time": "2025-10-13 17:28:52,272", "level": "INFO", "message": "Fetched 1 records for PVS"}
+{"time": "2025-10-13 17:28:52,273", "level": "INFO", "message": "✅ PVS: All fetched data already exists"}
+{"time": "2025-10-13 17:28:52,358", "level": "INFO", "message": "Syncing OIL from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:57,800", "level": "WARNING", "message": "⏱️  Rate limit reached for BSR. Waiting 3.0s..."}
+{"time": "2025-10-13 17:28:57,801", "level": "INFO", "message": "Fetching data for PVT from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:28:58,770", "level": "INFO", "message": "Fetched 1 records for PVT"}
+{"time": "2025-10-13 17:28:58,771", "level": "INFO", "message": "✅ PVT: All fetched data already exists"}
+{"time": "2025-10-13 17:28:58,825", "level": "INFO", "message": "Syncing PVB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:00,801", "level": "WARNING", "message": "⏱️  Rate limit reached for OIL. Waiting 3.0s..."}
+{"time": "2025-10-13 17:29:00,802", "level": "INFO", "message": "Fetching data for BSR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:02,666", "level": "INFO", "message": "Fetched 1 records for BSR"}
+{"time": "2025-10-13 17:29:02,668", "level": "INFO", "message": "✅ BSR: All fetched data already exists"}
+{"time": "2025-10-13 17:29:02,723", "level": "INFO", "message": "Syncing HPG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:03,805", "level": "WARNING", "message": "⏱️  Rate limit reached for PVB. Waiting 3.0s..."}
+{"time": "2025-10-13 17:29:03,806", "level": "INFO", "message": "Fetching data for OIL from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:04,871", "level": "INFO", "message": "Fetched 1 records for OIL"}
+{"time": "2025-10-13 17:29:04,872", "level": "INFO", "message": "✅ OIL: All fetched data already exists"}
+{"time": "2025-10-13 17:29:04,938", "level": "INFO", "message": "Syncing HSG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:06,806", "level": "INFO", "message": "Fetching data for PVB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:06,807", "level": "WARNING", "message": "⏱️  Rate limit reached for HPG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:29:07,713", "level": "INFO", "message": "Fetched 1 records for PVB"}
+{"time": "2025-10-13 17:29:07,714", "level": "INFO", "message": "✅ PVB: All fetched data already exists"}
+{"time": "2025-10-13 17:29:07,772", "level": "INFO", "message": "Syncing NKG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:09,807", "level": "INFO", "message": "Fetching data for HPG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:09,808", "level": "WARNING", "message": "⏱️  Rate limit reached for HSG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:29:10,753", "level": "INFO", "message": "Fetched 1 records for HPG"}
+{"time": "2025-10-13 17:29:10,754", "level": "INFO", "message": "✅ HPG: All fetched data already exists"}
+{"time": "2025-10-13 17:29:10,807", "level": "INFO", "message": "Syncing DGC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:12,808", "level": "INFO", "message": "Fetching data for HSG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:12,808", "level": "WARNING", "message": "⏱️  Rate limit reached for NKG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:29:13,889", "level": "INFO", "message": "Fetched 1 records for HSG"}
+{"time": "2025-10-13 17:29:13,890", "level": "INFO", "message": "✅ HSG: All fetched data already exists"}
+{"time": "2025-10-13 17:29:13,952", "level": "INFO", "message": "Syncing DPM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:15,811", "level": "INFO", "message": "Fetching data for NKG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:15,811", "level": "WARNING", "message": "⏱️  Rate limit reached for DGC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:29:16,919", "level": "INFO", "message": "Fetched 1 records for NKG"}
+{"time": "2025-10-13 17:29:16,920", "level": "INFO", "message": "✅ NKG: All fetched data already exists"}
+{"time": "2025-10-13 17:29:16,968", "level": "INFO", "message": "Syncing DCM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:18,811", "level": "WARNING", "message": "⏱️  Rate limit reached for DPM. Waiting 3.0s..."}
+{"time": "2025-10-13 17:29:18,811", "level": "INFO", "message": "Fetching data for DGC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:19,784", "level": "INFO", "message": "Fetched 1 records for DGC"}
+{"time": "2025-10-13 17:29:19,784", "level": "INFO", "message": "✅ DGC: All fetched data already exists"}
+{"time": "2025-10-13 17:29:19,838", "level": "INFO", "message": "Syncing BMP from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:21,812", "level": "INFO", "message": "Fetching data for DPM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:21,812", "level": "WARNING", "message": "⏱️  Rate limit reached for DCM. Waiting 28.8s..."}
+{"time": "2025-10-13 17:29:22,845", "level": "INFO", "message": "Fetched 1 records for DPM"}
+{"time": "2025-10-13 17:29:22,846", "level": "INFO", "message": "✅ DPM: All fetched data already exists"}
+{"time": "2025-10-13 17:29:22,912", "level": "INFO", "message": "Syncing PHR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:50,647", "level": "WARNING", "message": "⏱️  Rate limit reached for BMP. Waiting 7.2s..."}
+{"time": "2025-10-13 17:29:50,648", "level": "INFO", "message": "Fetching data for DCM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:51,844", "level": "INFO", "message": "Fetched 1 records for DCM"}
+{"time": "2025-10-13 17:29:51,845", "level": "INFO", "message": "✅ DCM: All fetched data already exists"}
+{"time": "2025-10-13 17:29:51,980", "level": "INFO", "message": "Syncing GVR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:56,971", "level": "INFO", "message": "Fetching data for BMP from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:29:56,973", "level": "WARNING", "message": "⏱️  Rate limit reached for PHR. Waiting 3.8s..."}
+{"time": "2025-10-13 17:29:58,609", "level": "INFO", "message": "Fetched 1 records for BMP"}
+{"time": "2025-10-13 17:29:58,610", "level": "INFO", "message": "✅ BMP: All fetched data already exists"}
+{"time": "2025-10-13 17:29:58,675", "level": "INFO", "message": "Syncing CSV from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:00,802", "level": "WARNING", "message": "⏱️  Rate limit reached for GVR. Waiting 3.0s..."}
+{"time": "2025-10-13 17:30:00,803", "level": "INFO", "message": "Fetching data for PHR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:02,107", "level": "INFO", "message": "Fetched 1 records for PHR"}
+{"time": "2025-10-13 17:30:02,107", "level": "INFO", "message": "✅ PHR: All fetched data already exists"}
+{"time": "2025-10-13 17:30:02,189", "level": "INFO", "message": "Syncing REE from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:03,807", "level": "INFO", "message": "Fetching data for GVR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:03,807", "level": "WARNING", "message": "⏱️  Rate limit reached for CSV. Waiting 3.0s..."}
+{"time": "2025-10-13 17:30:04,863", "level": "INFO", "message": "Fetched 1 records for GVR"}
+{"time": "2025-10-13 17:30:04,864", "level": "INFO", "message": "✅ GVR: All fetched data already exists"}
+{"time": "2025-10-13 17:30:04,940", "level": "INFO", "message": "Syncing GEX from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:06,809", "level": "WARNING", "message": "⏱️  Rate limit reached for REE. Waiting 3.0s..."}
+{"time": "2025-10-13 17:30:06,809", "level": "INFO", "message": "Fetching data for CSV from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:08,271", "level": "INFO", "message": "Fetched 1 records for CSV"}
+{"time": "2025-10-13 17:30:08,272", "level": "INFO", "message": "✅ CSV: All fetched data already exists"}
+{"time": "2025-10-13 17:30:08,394", "level": "INFO", "message": "Syncing GEG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:09,809", "level": "WARNING", "message": "⏱️  Rate limit reached for GEX. Waiting 3.0s..."}
+{"time": "2025-10-13 17:30:09,810", "level": "INFO", "message": "Fetching data for REE from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:10,995", "level": "INFO", "message": "Fetched 1 records for REE"}
+{"time": "2025-10-13 17:30:10,996", "level": "INFO", "message": "✅ REE: All fetched data already exists"}
+{"time": "2025-10-13 17:30:11,063", "level": "INFO", "message": "Syncing PC1 from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:12,809", "level": "WARNING", "message": "⏱️  Rate limit reached for GEG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:30:12,809", "level": "INFO", "message": "Fetching data for GEX from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:13,839", "level": "INFO", "message": "Fetched 1 records for GEX"}
+{"time": "2025-10-13 17:30:13,840", "level": "INFO", "message": "✅ GEX: All fetched data already exists"}
+{"time": "2025-10-13 17:30:13,911", "level": "INFO", "message": "Syncing HT1 from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:15,813", "level": "WARNING", "message": "⏱️  Rate limit reached for PC1. Waiting 3.0s..."}
+{"time": "2025-10-13 17:30:15,814", "level": "INFO", "message": "Fetching data for GEG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:16,836", "level": "INFO", "message": "Fetched 1 records for GEG"}
+{"time": "2025-10-13 17:30:16,836", "level": "INFO", "message": "✅ GEG: All fetched data already exists"}
+{"time": "2025-10-13 17:30:16,887", "level": "INFO", "message": "Syncing C4G from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:18,814", "level": "WARNING", "message": "⏱️  Rate limit reached for HT1. Waiting 3.0s..."}
+{"time": "2025-10-13 17:30:18,814", "level": "INFO", "message": "Fetching data for PC1 from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:19,626", "level": "INFO", "message": "Fetched 1 records for PC1"}
+{"time": "2025-10-13 17:30:19,627", "level": "INFO", "message": "✅ PC1: All fetched data already exists"}
+{"time": "2025-10-13 17:30:19,693", "level": "INFO", "message": "Syncing CII from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:21,815", "level": "WARNING", "message": "⏱️  Rate limit reached for C4G. Waiting 28.8s..."}
+{"time": "2025-10-13 17:30:21,815", "level": "INFO", "message": "Fetching data for HT1 from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:23,261", "level": "INFO", "message": "Fetched 1 records for HT1"}
+{"time": "2025-10-13 17:30:23,261", "level": "INFO", "message": "✅ HT1: All fetched data already exists"}
+{"time": "2025-10-13 17:30:23,333", "level": "INFO", "message": "Syncing CTD from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:49,801", "level": "WARNING", "message": "⏱️  Rate limit reached for CII. Waiting 7.2s..."}
+{"time": "2025-10-13 17:30:49,801", "level": "INFO", "message": "Fetching data for C4G from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:52,406", "level": "INFO", "message": "Fetched 1 records for C4G"}
+{"time": "2025-10-13 17:30:52,407", "level": "INFO", "message": "✅ C4G: All fetched data already exists"}
+{"time": "2025-10-13 17:30:52,498", "level": "INFO", "message": "Syncing VCG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:56,041", "level": "INFO", "message": "Fetching data for CII from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:30:56,041", "level": "WARNING", "message": "⏱️  Rate limit reached for CTD. Waiting 4.8s..."}
+{"time": "2025-10-13 17:30:57,850", "level": "INFO", "message": "Fetched 1 records for CII"}
+{"time": "2025-10-13 17:30:57,851", "level": "INFO", "message": "✅ CII: All fetched data already exists"}
+{"time": "2025-10-13 17:30:57,930", "level": "INFO", "message": "Syncing VGC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:00,805", "level": "WARNING", "message": "⏱️  Rate limit reached for VCG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:31:00,805", "level": "INFO", "message": "Fetching data for CTD from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:02,540", "level": "INFO", "message": "Fetched 1 records for CTD"}
+{"time": "2025-10-13 17:31:02,541", "level": "INFO", "message": "✅ CTD: All fetched data already exists"}
+{"time": "2025-10-13 17:31:02,618", "level": "INFO", "message": "Syncing HVN from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:03,808", "level": "WARNING", "message": "⏱️  Rate limit reached for VGC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:31:03,809", "level": "INFO", "message": "Fetching data for VCG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:04,849", "level": "INFO", "message": "Fetched 1 records for VCG"}
+{"time": "2025-10-13 17:31:04,849", "level": "INFO", "message": "✅ VCG: All fetched data already exists"}
+{"time": "2025-10-13 17:31:04,995", "level": "INFO", "message": "Syncing VJC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:06,812", "level": "WARNING", "message": "⏱️  Rate limit reached for HVN. Waiting 3.0s..."}
+{"time": "2025-10-13 17:31:06,812", "level": "INFO", "message": "Fetching data for VGC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:07,685", "level": "INFO", "message": "Fetched 1 records for VGC"}
+{"time": "2025-10-13 17:31:07,685", "level": "INFO", "message": "✅ VGC: All fetched data already exists"}
+{"time": "2025-10-13 17:31:07,757", "level": "INFO", "message": "Syncing GMD from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:09,813", "level": "INFO", "message": "Fetching data for HVN from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:09,813", "level": "WARNING", "message": "⏱️  Rate limit reached for VJC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:31:11,139", "level": "INFO", "message": "Fetched 1 records for HVN"}
+{"time": "2025-10-13 17:31:11,140", "level": "INFO", "message": "✅ HVN: All fetched data already exists"}
+{"time": "2025-10-13 17:31:11,188", "level": "INFO", "message": "Syncing HAH from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:12,814", "level": "WARNING", "message": "⏱️  Rate limit reached for GMD. Waiting 3.0s..."}
+{"time": "2025-10-13 17:31:12,814", "level": "INFO", "message": "Fetching data for VJC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:13,983", "level": "INFO", "message": "Fetched 1 records for VJC"}
+{"time": "2025-10-13 17:31:13,984", "level": "INFO", "message": "✅ VJC: All fetched data already exists"}
+{"time": "2025-10-13 17:31:14,033", "level": "INFO", "message": "Syncing VSC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:15,815", "level": "WARNING", "message": "⏱️  Rate limit reached for HAH. Waiting 3.0s..."}
+{"time": "2025-10-13 17:31:15,815", "level": "INFO", "message": "Fetching data for GMD from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:18,817", "level": "INFO", "message": "Fetching data for HAH from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:18,817", "level": "WARNING", "message": "⏱️  Rate limit reached for VSC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:31:19,318", "level": "INFO", "message": "Fetched 1 records for GMD"}
+{"time": "2025-10-13 17:31:19,318", "level": "INFO", "message": "✅ GMD: All fetched data already exists"}
+{"time": "2025-10-13 17:31:19,381", "level": "INFO", "message": "Syncing PHP from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:20,001", "level": "INFO", "message": "Fetched 1 records for HAH"}
+{"time": "2025-10-13 17:31:20,001", "level": "INFO", "message": "✅ HAH: All fetched data already exists"}
+{"time": "2025-10-13 17:31:20,062", "level": "INFO", "message": "Syncing ACV from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:21,818", "level": "WARNING", "message": "⏱️  Rate limit reached for PHP. Waiting 28.0s..."}
+{"time": "2025-10-13 17:31:21,818", "level": "INFO", "message": "Fetching data for VSC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:22,919", "level": "INFO", "message": "Fetched 1 records for VSC"}
+{"time": "2025-10-13 17:31:22,920", "level": "INFO", "message": "✅ VSC: All fetched data already exists"}
+{"time": "2025-10-13 17:31:22,972", "level": "INFO", "message": "Syncing VOS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:48,938", "level": "INFO", "message": "Fetching data for PHP from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:48,938", "level": "WARNING", "message": "⏱️  Rate limit reached for ACV. Waiting 7.1s..."}
+{"time": "2025-10-13 17:31:50,300", "level": "INFO", "message": "Fetched 1 records for PHP"}
+{"time": "2025-10-13 17:31:50,301", "level": "INFO", "message": "✅ PHP: All fetched data already exists"}
+{"time": "2025-10-13 17:31:50,368", "level": "INFO", "message": "Syncing SCS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:56,045", "level": "WARNING", "message": "⏱️  Rate limit reached for VOS. Waiting 4.8s..."}
+{"time": "2025-10-13 17:31:56,045", "level": "INFO", "message": "Fetching data for ACV from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:57,233", "level": "INFO", "message": "Fetched 1 records for ACV"}
+{"time": "2025-10-13 17:31:57,234", "level": "INFO", "message": "✅ ACV: All fetched data already exists"}
+{"time": "2025-10-13 17:31:57,285", "level": "INFO", "message": "Syncing VTO from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:31:59,943", "level": "WARNING", "message": "⏱️  Rate limit reached for SCS. Waiting 3.9s..."}
+{"time": "2025-10-13 17:31:59,943", "level": "INFO", "message": "Fetching data for VOS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:32:01,074", "level": "INFO", "message": "Fetched 1 records for VOS"}
+{"time": "2025-10-13 17:32:01,075", "level": "INFO", "message": "✅ VOS: All fetched data already exists"}
+{"time": "2025-10-13 17:32:01,133", "level": "INFO", "message": "Syncing VHC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:32:03,809", "level": "WARNING", "message": "⏱️  Rate limit reached for VTO. Waiting 3.0s..."}
+{"time": "2025-10-13 17:32:03,810", "level": "INFO", "message": "Fetching data for SCS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:32:05,345", "level": "INFO", "message": "Fetched 1 records for SCS"}
+{"time": "2025-10-13 17:32:05,346", "level": "INFO", "message": "✅ SCS: All fetched data already exists"}
+{"time": "2025-10-13 17:32:05,424", "level": "INFO", "message": "Syncing ANV from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:32:06,813", "level": "INFO", "message": "Fetching data for VTO from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:32:06,814", "level": "WARNING", "message": "⏱️  Rate limit reached for VHC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:32:08,028", "level": "INFO", "message": "Fetched 1 records for VTO"}
+{"time": "2025-10-13 17:32:08,029", "level": "INFO", "message": "✅ VTO: All fetched data already exists"}
+{"time": "2025-10-13 17:32:08,077", "level": "INFO", "message": "Syncing FMC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:32:09,815", "level": "WARNING", "message": "⏱️  Rate limit reached for ANV. Waiting 3.0s..."}
+{"time": "2025-10-13 17:32:09,815", "level": "INFO", "message": "Fetching data for VHC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:32:11,053", "level": "INFO", "message": "Fetched 1 records for VHC"}
+{"time": "2025-10-13 17:32:11,054", "level": "INFO", "message": "✅ VHC: All fetched data already exists"}
+{"time": "2025-10-13 17:32:11,110", "level": "INFO", "message": "Syncing IDI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:32:12,815", "level": "WARNING", "message": "⏱️  Rate limit reached for FMC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:32:12,816", "level": "INFO", "message": "Fetching data for ANV from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:32:14,327", "level": "INFO", "message": "Fetched 1 records for ANV"}
+{"time": "2025-10-13 17:32:14,328", "level": "INFO", "message": "✅ ANV: All fetched data already exists"}
+{"time": "2025-10-13 17:32:14,423", "level": "INFO", "message": "Syncing HAG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:32:15,816", "level": "WARNING", "message": "⏱️  Rate limit reached for IDI. Waiting 3.0s..."}
+{"time": "2025-10-13 17:32:15,816", "level": "INFO", "message": "Fetching data for FMC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:32:16,951", "level": "INFO", "message": "Fetched 1 records for FMC"}
+{"time": "2025-10-13 17:32:16,952", "level": "INFO", "message": "✅ FMC: All fetched data already exists"}
+{"time": "2025-10-13 17:32:16,999", "level": "INFO", "message": "Syncing FPT from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:32:18,818", "level": "INFO", "message": "Fetching data for IDI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:32:18,818", "level": "WARNING", "message": "⏱️  Rate limit reached for HAG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:32:19,804", "level": "INFO", "message": "Fetched 1 records for IDI"}
+{"time": "2025-10-13 17:32:19,805", "level": "INFO", "message": "✅ IDI: All fetched data already exists"}
+{"time": "2025-10-13 17:32:19,874", "level": "INFO", "message": "Syncing ELC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:32:21,821", "level": "WARNING", "message": "⏱️  Rate limit reached for FPT. Waiting 27.1s..."}
+{"time": "2025-10-13 17:32:21,821", "level": "INFO", "message": "Fetching data for HAG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:32:22,762", "level": "INFO", "message": "Fetched 1 records for HAG"}
+{"time": "2025-10-13 17:32:22,763", "level": "INFO", "message": "✅ HAG: All fetched data already exists"}
+{"time": "2025-10-13 17:32:48,055", "level": "WARNING", "message": "⏱️  Rate limit reached for ELC. Waiting 8.0s..."}
+{"time": "2025-10-13 17:32:48,055", "level": "INFO", "message": "Fetching data for FPT from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:32:49,244", "level": "INFO", "message": "Fetched 1 records for FPT"}
+{"time": "2025-10-13 17:32:49,244", "level": "INFO", "message": "✅ FPT: All fetched data already exists"}
+{"time": "2025-10-13 17:32:56,047", "level": "INFO", "message": "Fetching data for ELC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:32:57,144", "level": "INFO", "message": "Fetched 1 records for ELC"}
+{"time": "2025-10-13 17:32:57,144", "level": "INFO", "message": "✅ ELC: All fetched data already exists"}
+{"time": "2025-10-13 17:32:57,200", "level": "INFO", "message": "✅ Sync completed: 0 success, 0 errors, 0 records inserted"}
+{"time": "2025-10-13 17:32:57,201", "level": "INFO", "message": "📊 Success rate: 0.0%, Error rate: 0.0%"}
+{"time": "2025-10-13 17:32:58,238", "level": "INFO", "message": "✅ Telegram notification sent successfully"}
+INFO:     127.0.0.1:60642 - "GET /v1/sync/batch-today HTTP/1.1" 200 OK
+{"time": "2025-10-13 17:45:51,462", "level": "INFO", "message": "✅ Telegram notification sent successfully"}
+{"time": "2025-10-13 17:45:51,713", "level": "INFO", "message": "🚀 Starting sync for 92 symbols"}
+{"time": "2025-10-13 17:45:51,714", "level": "INFO", "message": "⚡ Running in parallel with 3 workers"}
+{"time": "2025-10-13 17:45:51,714", "level": "INFO", "message": "Syncing VCB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:45:51,715", "level": "INFO", "message": "Syncing BID from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:45:51,716", "level": "INFO", "message": "Syncing CTG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:45:51,857", "level": "INFO", "message": "Fetching data for VCB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:45:52,621", "level": "INFO", "message": "Fetched 1 records for VCB"}
+{"time": "2025-10-13 17:45:52,621", "level": "INFO", "message": "✅ VCB: All fetched data already exists"}
+{"time": "2025-10-13 17:45:52,669", "level": "INFO", "message": "Syncing TCB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:45:54,860", "level": "INFO", "message": "Fetching data for BID from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:45:56,012", "level": "INFO", "message": "Fetched 1 records for BID"}
+{"time": "2025-10-13 17:45:56,013", "level": "INFO", "message": "✅ BID: All fetched data already exists"}
+{"time": "2025-10-13 17:45:56,065", "level": "INFO", "message": "Syncing MBB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:45:57,860", "level": "INFO", "message": "Fetching data for CTG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:45:58,939", "level": "INFO", "message": "Fetched 1 records for CTG"}
+{"time": "2025-10-13 17:45:58,940", "level": "INFO", "message": "✅ CTG: All fetched data already exists"}
+{"time": "2025-10-13 17:45:59,004", "level": "INFO", "message": "Syncing VPB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:00,862", "level": "INFO", "message": "Fetching data for TCB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:01,798", "level": "INFO", "message": "Fetched 1 records for TCB"}
+{"time": "2025-10-13 17:46:01,798", "level": "INFO", "message": "✅ TCB: All fetched data already exists"}
+{"time": "2025-10-13 17:46:01,845", "level": "INFO", "message": "Syncing HDB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:03,865", "level": "INFO", "message": "Fetching data for MBB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:04,922", "level": "INFO", "message": "Fetched 1 records for MBB"}
+{"time": "2025-10-13 17:46:04,922", "level": "INFO", "message": "✅ MBB: All fetched data already exists"}
+{"time": "2025-10-13 17:46:04,975", "level": "INFO", "message": "Syncing STB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:06,867", "level": "INFO", "message": "Fetching data for VPB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:07,869", "level": "INFO", "message": "Fetched 1 records for VPB"}
+{"time": "2025-10-13 17:46:07,870", "level": "INFO", "message": "✅ VPB: All fetched data already exists"}
+{"time": "2025-10-13 17:46:07,933", "level": "INFO", "message": "Syncing VIB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:09,868", "level": "INFO", "message": "Fetching data for HDB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:10,715", "level": "INFO", "message": "Fetched 1 records for HDB"}
+{"time": "2025-10-13 17:46:10,715", "level": "INFO", "message": "✅ HDB: All fetched data already exists"}
+{"time": "2025-10-13 17:46:10,762", "level": "INFO", "message": "Syncing ACB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:11,926", "level": "INFO", "message": "Fetching data for STB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:12,828", "level": "INFO", "message": "Fetched 1 records for STB"}
+{"time": "2025-10-13 17:46:12,828", "level": "INFO", "message": "✅ STB: All fetched data already exists"}
+{"time": "2025-10-13 17:46:12,878", "level": "INFO", "message": "Syncing EIB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:14,927", "level": "INFO", "message": "Fetching data for VIB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:15,923", "level": "INFO", "message": "Fetched 1 records for VIB"}
+{"time": "2025-10-13 17:46:15,924", "level": "INFO", "message": "✅ VIB: All fetched data already exists"}
+{"time": "2025-10-13 17:46:15,986", "level": "INFO", "message": "Syncing SHB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:17,928", "level": "WARNING", "message": "⏱️  Rate limit reached for EIB. Waiting 33.9s..."}
+{"time": "2025-10-13 17:46:17,929", "level": "INFO", "message": "Fetching data for ACB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:19,203", "level": "INFO", "message": "Fetched 1 records for ACB"}
+{"time": "2025-10-13 17:46:19,204", "level": "INFO", "message": "✅ ACB: All fetched data already exists"}
+{"time": "2025-10-13 17:46:19,250", "level": "INFO", "message": "Syncing OCB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:50,914", "level": "WARNING", "message": "⏱️  Rate limit reached for SHB. Waiting 3.9s..."}
+{"time": "2025-10-13 17:46:50,914", "level": "INFO", "message": "Fetching data for EIB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:51,861", "level": "INFO", "message": "Fetched 1 records for EIB"}
+{"time": "2025-10-13 17:46:51,861", "level": "INFO", "message": "✅ EIB: All fetched data already exists"}
+{"time": "2025-10-13 17:46:51,912", "level": "INFO", "message": "Syncing MSB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:54,863", "level": "INFO", "message": "Fetching data for SHB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:54,863", "level": "WARNING", "message": "⏱️  Rate limit reached for OCB. Waiting 3.0s..."}
+{"time": "2025-10-13 17:46:55,693", "level": "ERROR", "message": "Error fetching data for SHB: ConnectionError: Failed to fetch data: 502 - Bad Gateway"}
+{"time": "2025-10-13 17:46:57,694", "level": "INFO", "message": "Fetching data for SHB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:57,863", "level": "WARNING", "message": "⏱️  Rate limit reached for MSB. Waiting 3.0s..."}
+{"time": "2025-10-13 17:46:57,863", "level": "INFO", "message": "Fetching data for OCB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:58,506", "level": "INFO", "message": "Fetched 1 records for SHB"}
+{"time": "2025-10-13 17:46:58,506", "level": "INFO", "message": "✅ SHB: All fetched data already exists"}
+{"time": "2025-10-13 17:46:58,578", "level": "INFO", "message": "Syncing SSB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:46:58,684", "level": "INFO", "message": "Fetched 1 records for OCB"}
+{"time": "2025-10-13 17:46:58,685", "level": "INFO", "message": "✅ OCB: All fetched data already exists"}
+{"time": "2025-10-13 17:46:58,732", "level": "INFO", "message": "Syncing LPB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:00,863", "level": "INFO", "message": "Fetching data for MSB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:00,864", "level": "WARNING", "message": "⏱️  Rate limit reached for SSB. Waiting 3.0s..."}
+{"time": "2025-10-13 17:47:01,889", "level": "INFO", "message": "Fetched 1 records for MSB"}
+{"time": "2025-10-13 17:47:01,889", "level": "INFO", "message": "✅ MSB: All fetched data already exists"}
+{"time": "2025-10-13 17:47:01,939", "level": "INFO", "message": "Syncing SSI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:03,869", "level": "WARNING", "message": "⏱️  Rate limit reached for LPB. Waiting 3.0s..."}
+{"time": "2025-10-13 17:47:03,870", "level": "INFO", "message": "Fetching data for SSB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:04,865", "level": "INFO", "message": "Fetched 1 records for SSB"}
+{"time": "2025-10-13 17:47:04,866", "level": "INFO", "message": "✅ SSB: All fetched data already exists"}
+{"time": "2025-10-13 17:47:04,929", "level": "INFO", "message": "Syncing VND from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:06,871", "level": "WARNING", "message": "⏱️  Rate limit reached for SSI. Waiting 3.0s..."}
+{"time": "2025-10-13 17:47:06,871", "level": "INFO", "message": "Fetching data for LPB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:07,775", "level": "INFO", "message": "Fetched 1 records for LPB"}
+{"time": "2025-10-13 17:47:07,776", "level": "INFO", "message": "✅ LPB: All fetched data already exists"}
+{"time": "2025-10-13 17:47:07,823", "level": "INFO", "message": "Syncing HCM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:09,872", "level": "WARNING", "message": "⏱️  Rate limit reached for VND. Waiting 2.1s..."}
+{"time": "2025-10-13 17:47:09,872", "level": "INFO", "message": "Fetching data for SSI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:11,048", "level": "INFO", "message": "Fetched 1 records for SSI"}
+{"time": "2025-10-13 17:47:11,049", "level": "INFO", "message": "✅ SSI: All fetched data already exists"}
+{"time": "2025-10-13 17:47:11,099", "level": "INFO", "message": "Syncing VCI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:12,873", "level": "INFO", "message": "Fetching data for VND from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:12,874", "level": "WARNING", "message": "⏱️  Rate limit reached for HCM. Waiting 2.1s..."}
+{"time": "2025-10-13 17:47:13,651", "level": "INFO", "message": "Fetched 1 records for VND"}
+{"time": "2025-10-13 17:47:13,652", "level": "INFO", "message": "✅ VND: All fetched data already exists"}
+{"time": "2025-10-13 17:47:13,716", "level": "INFO", "message": "Syncing SHS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:14,829", "level": "WARNING", "message": "⏱️  Rate limit reached for VCI. Waiting 3.1s..."}
+{"time": "2025-10-13 17:47:14,829", "level": "INFO", "message": "Fetching data for HCM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:15,591", "level": "INFO", "message": "Fetched 1 records for HCM"}
+{"time": "2025-10-13 17:47:15,591", "level": "INFO", "message": "✅ HCM: All fetched data already exists"}
+{"time": "2025-10-13 17:47:15,640", "level": "INFO", "message": "Syncing FTS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:17,930", "level": "WARNING", "message": "⏱️  Rate limit reached for SHS. Waiting 33.0s..."}
+{"time": "2025-10-13 17:47:17,931", "level": "INFO", "message": "Fetching data for VCI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:19,474", "level": "INFO", "message": "Fetched 1 records for VCI"}
+{"time": "2025-10-13 17:47:19,474", "level": "INFO", "message": "✅ VCI: All fetched data already exists"}
+{"time": "2025-10-13 17:47:19,559", "level": "INFO", "message": "Syncing MBS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:49,871", "level": "WARNING", "message": "⏱️  Rate limit reached for FTS. Waiting 5.0s..."}
+{"time": "2025-10-13 17:47:49,872", "level": "INFO", "message": "Fetching data for SHS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:51,886", "level": "INFO", "message": "Fetched 1 records for SHS"}
+{"time": "2025-10-13 17:47:51,887", "level": "INFO", "message": "✅ SHS: All fetched data already exists"}
+{"time": "2025-10-13 17:47:51,980", "level": "INFO", "message": "Syncing ORS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:54,863", "level": "INFO", "message": "Fetching data for FTS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:54,864", "level": "WARNING", "message": "⏱️  Rate limit reached for MBS. Waiting 3.0s..."}
+{"time": "2025-10-13 17:47:55,788", "level": "INFO", "message": "Fetched 1 records for FTS"}
+{"time": "2025-10-13 17:47:55,789", "level": "INFO", "message": "✅ FTS: All fetched data already exists"}
+{"time": "2025-10-13 17:47:55,837", "level": "INFO", "message": "Syncing CTS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:57,870", "level": "WARNING", "message": "⏱️  Rate limit reached for ORS. Waiting 3.0s..."}
+{"time": "2025-10-13 17:47:57,871", "level": "INFO", "message": "Fetching data for MBS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:47:58,678", "level": "INFO", "message": "Fetched 1 records for MBS"}
+{"time": "2025-10-13 17:47:58,678", "level": "INFO", "message": "✅ MBS: All fetched data already exists"}
+{"time": "2025-10-13 17:47:58,729", "level": "INFO", "message": "Syncing BSI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:00,871", "level": "WARNING", "message": "⏱️  Rate limit reached for CTS. Waiting 3.0s..."}
+{"time": "2025-10-13 17:48:00,871", "level": "INFO", "message": "Fetching data for ORS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:01,764", "level": "INFO", "message": "Fetched 1 records for ORS"}
+{"time": "2025-10-13 17:48:01,764", "level": "INFO", "message": "✅ ORS: All fetched data already exists"}
+{"time": "2025-10-13 17:48:01,834", "level": "INFO", "message": "Syncing VHM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:03,873", "level": "WARNING", "message": "⏱️  Rate limit reached for BSI. Waiting 3.0s..."}
+{"time": "2025-10-13 17:48:03,873", "level": "INFO", "message": "Fetching data for CTS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:04,789", "level": "INFO", "message": "Fetched 1 records for CTS"}
+{"time": "2025-10-13 17:48:04,790", "level": "INFO", "message": "✅ CTS: All fetched data already exists"}
+{"time": "2025-10-13 17:48:04,839", "level": "INFO", "message": "Syncing VIC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:06,873", "level": "INFO", "message": "Fetching data for BSI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:06,873", "level": "WARNING", "message": "⏱️  Rate limit reached for VHM. Waiting 3.0s..."}
+{"time": "2025-10-13 17:48:07,719", "level": "INFO", "message": "Fetched 1 records for BSI"}
+{"time": "2025-10-13 17:48:07,719", "level": "INFO", "message": "✅ BSI: All fetched data already exists"}
+{"time": "2025-10-13 17:48:07,770", "level": "INFO", "message": "Syncing VRE from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:09,876", "level": "WARNING", "message": "⏱️  Rate limit reached for VIC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:48:09,876", "level": "INFO", "message": "Fetching data for VHM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:10,815", "level": "INFO", "message": "Fetched 1 records for VHM"}
+{"time": "2025-10-13 17:48:10,816", "level": "INFO", "message": "✅ VHM: All fetched data already exists"}
+{"time": "2025-10-13 17:48:10,880", "level": "INFO", "message": "Syncing NVL from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:12,878", "level": "INFO", "message": "Fetching data for VIC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:12,878", "level": "WARNING", "message": "⏱️  Rate limit reached for VRE. Waiting 2.0s..."}
+{"time": "2025-10-13 17:48:13,932", "level": "INFO", "message": "Fetched 1 records for VIC"}
+{"time": "2025-10-13 17:48:13,932", "level": "INFO", "message": "✅ VIC: All fetched data already exists"}
+{"time": "2025-10-13 17:48:13,980", "level": "INFO", "message": "Syncing PDR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:15,879", "level": "WARNING", "message": "⏱️  Rate limit reached for NVL. Waiting 2.1s..."}
+{"time": "2025-10-13 17:48:15,879", "level": "INFO", "message": "Fetching data for VRE from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:16,795", "level": "INFO", "message": "Fetched 1 records for VRE"}
+{"time": "2025-10-13 17:48:16,796", "level": "INFO", "message": "✅ VRE: All fetched data already exists"}
+{"time": "2025-10-13 17:48:16,847", "level": "INFO", "message": "Syncing KDH from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:17,855", "level": "WARNING", "message": "⏱️  Rate limit reached for PDR. Waiting 32.0s..."}
+{"time": "2025-10-13 17:48:17,855", "level": "INFO", "message": "Fetching data for NVL from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:18,853", "level": "INFO", "message": "Fetched 1 records for NVL"}
+{"time": "2025-10-13 17:48:18,853", "level": "INFO", "message": "✅ NVL: All fetched data already exists"}
+{"time": "2025-10-13 17:48:18,916", "level": "INFO", "message": "Syncing NLG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:48,920", "level": "INFO", "message": "Fetching data for PDR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:48,920", "level": "WARNING", "message": "⏱️  Rate limit reached for KDH. Waiting 5.9s..."}
+{"time": "2025-10-13 17:48:49,949", "level": "INFO", "message": "Fetched 1 records for PDR"}
+{"time": "2025-10-13 17:48:49,949", "level": "INFO", "message": "✅ PDR: All fetched data already exists"}
+{"time": "2025-10-13 17:48:49,999", "level": "INFO", "message": "Syncing DXG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:54,868", "level": "INFO", "message": "Fetching data for KDH from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:54,868", "level": "WARNING", "message": "⏱️  Rate limit reached for NLG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:48:55,997", "level": "INFO", "message": "Fetched 1 records for KDH"}
+{"time": "2025-10-13 17:48:55,997", "level": "INFO", "message": "✅ KDH: All fetched data already exists"}
+{"time": "2025-10-13 17:48:56,047", "level": "INFO", "message": "Syncing HDG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:57,875", "level": "INFO", "message": "Fetching data for NLG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:48:57,875", "level": "WARNING", "message": "⏱️  Rate limit reached for DXG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:48:58,937", "level": "INFO", "message": "Fetched 1 records for NLG"}
+{"time": "2025-10-13 17:48:58,938", "level": "INFO", "message": "✅ NLG: All fetched data already exists"}
+{"time": "2025-10-13 17:48:59,000", "level": "INFO", "message": "Syncing KBC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:00,876", "level": "INFO", "message": "Fetching data for DXG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:00,876", "level": "WARNING", "message": "⏱️  Rate limit reached for HDG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:49:02,130", "level": "INFO", "message": "Fetched 1 records for DXG"}
+{"time": "2025-10-13 17:49:02,131", "level": "INFO", "message": "✅ DXG: All fetched data already exists"}
+{"time": "2025-10-13 17:49:02,179", "level": "INFO", "message": "Syncing BCM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:03,878", "level": "INFO", "message": "Fetching data for HDG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:03,879", "level": "WARNING", "message": "⏱️  Rate limit reached for KBC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:49:04,814", "level": "INFO", "message": "Fetched 1 records for HDG"}
+{"time": "2025-10-13 17:49:04,815", "level": "INFO", "message": "✅ HDG: All fetched data already exists"}
+{"time": "2025-10-13 17:49:04,871", "level": "INFO", "message": "Syncing DIG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:06,878", "level": "WARNING", "message": "⏱️  Rate limit reached for BCM. Waiting 3.0s..."}
+{"time": "2025-10-13 17:49:06,879", "level": "INFO", "message": "Fetching data for KBC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:07,820", "level": "INFO", "message": "Fetched 1 records for KBC"}
+{"time": "2025-10-13 17:49:07,820", "level": "INFO", "message": "✅ KBC: All fetched data already exists"}
+{"time": "2025-10-13 17:49:07,883", "level": "INFO", "message": "Syncing MSN from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:09,878", "level": "WARNING", "message": "⏱️  Rate limit reached for DIG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:49:09,878", "level": "INFO", "message": "Fetching data for BCM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:10,869", "level": "INFO", "message": "Fetched 1 records for BCM"}
+{"time": "2025-10-13 17:49:10,869", "level": "INFO", "message": "✅ BCM: All fetched data already exists"}
+{"time": "2025-10-13 17:49:10,918", "level": "INFO", "message": "Syncing MWG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:12,879", "level": "INFO", "message": "Fetching data for DIG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:12,880", "level": "WARNING", "message": "⏱️  Rate limit reached for MSN. Waiting 3.0s..."}
+{"time": "2025-10-13 17:49:13,744", "level": "INFO", "message": "Fetched 1 records for DIG"}
+{"time": "2025-10-13 17:49:13,744", "level": "INFO", "message": "✅ DIG: All fetched data already exists"}
+{"time": "2025-10-13 17:49:13,794", "level": "INFO", "message": "Syncing PNJ from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:15,884", "level": "WARNING", "message": "⏱️  Rate limit reached for MWG. Waiting 2.0s..."}
+{"time": "2025-10-13 17:49:15,885", "level": "INFO", "message": "Fetching data for MSN from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:17,023", "level": "INFO", "message": "Fetched 1 records for MSN"}
+{"time": "2025-10-13 17:49:17,024", "level": "INFO", "message": "✅ MSN: All fetched data already exists"}
+{"time": "2025-10-13 17:49:17,089", "level": "INFO", "message": "Syncing VNM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:18,885", "level": "INFO", "message": "Fetching data for MWG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:18,885", "level": "WARNING", "message": "⏱️  Rate limit reached for PNJ. Waiting 30.0s..."}
+{"time": "2025-10-13 17:49:20,091", "level": "INFO", "message": "Fetched 1 records for MWG"}
+{"time": "2025-10-13 17:49:20,092", "level": "INFO", "message": "✅ MWG: All fetched data already exists"}
+{"time": "2025-10-13 17:49:20,139", "level": "INFO", "message": "Syncing SAB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:47,945", "level": "INFO", "message": "Fetching data for PNJ from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:47,946", "level": "WARNING", "message": "⏱️  Rate limit reached for VNM. Waiting 6.9s..."}
+{"time": "2025-10-13 17:49:49,010", "level": "INFO", "message": "Fetched 1 records for PNJ"}
+{"time": "2025-10-13 17:49:49,011", "level": "INFO", "message": "✅ PNJ: All fetched data already exists"}
+{"time": "2025-10-13 17:49:49,061", "level": "INFO", "message": "Syncing DGW from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:53,885", "level": "WARNING", "message": "⏱️  Rate limit reached for SAB. Waiting 4.0s..."}
+{"time": "2025-10-13 17:49:53,885", "level": "INFO", "message": "Fetching data for VNM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:54,996", "level": "INFO", "message": "Fetched 1 records for VNM"}
+{"time": "2025-10-13 17:49:54,996", "level": "INFO", "message": "✅ VNM: All fetched data already exists"}
+{"time": "2025-10-13 17:49:55,061", "level": "INFO", "message": "Syncing KDC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:57,879", "level": "WARNING", "message": "⏱️  Rate limit reached for DGW. Waiting 3.0s..."}
+{"time": "2025-10-13 17:49:57,880", "level": "INFO", "message": "Fetching data for SAB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:49:59,831", "level": "INFO", "message": "Fetched 1 records for SAB"}
+{"time": "2025-10-13 17:49:59,832", "level": "INFO", "message": "✅ SAB: All fetched data already exists"}
+{"time": "2025-10-13 17:49:59,886", "level": "INFO", "message": "Syncing GAS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:00,879", "level": "WARNING", "message": "⏱️  Rate limit reached for KDC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:50:00,879", "level": "INFO", "message": "Fetching data for DGW from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:01,716", "level": "INFO", "message": "Fetched 1 records for DGW"}
+{"time": "2025-10-13 17:50:01,716", "level": "INFO", "message": "✅ DGW: All fetched data already exists"}
+{"time": "2025-10-13 17:50:01,767", "level": "INFO", "message": "Syncing PLX from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:03,880", "level": "WARNING", "message": "⏱️  Rate limit reached for GAS. Waiting 3.0s..."}
+{"time": "2025-10-13 17:50:03,881", "level": "INFO", "message": "Fetching data for KDC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:04,873", "level": "INFO", "message": "Fetched 1 records for KDC"}
+{"time": "2025-10-13 17:50:04,873", "level": "INFO", "message": "✅ KDC: All fetched data already exists"}
+{"time": "2025-10-13 17:50:04,937", "level": "INFO", "message": "Syncing POW from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:06,882", "level": "INFO", "message": "Fetching data for GAS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:06,883", "level": "WARNING", "message": "⏱️  Rate limit reached for PLX. Waiting 3.0s..."}
+{"time": "2025-10-13 17:50:08,299", "level": "INFO", "message": "Fetched 1 records for GAS"}
+{"time": "2025-10-13 17:50:08,300", "level": "INFO", "message": "✅ GAS: All fetched data already exists"}
+{"time": "2025-10-13 17:50:08,348", "level": "INFO", "message": "Syncing NT2 from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:09,883", "level": "INFO", "message": "Fetching data for PLX from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:09,884", "level": "WARNING", "message": "⏱️  Rate limit reached for POW. Waiting 3.0s..."}
+{"time": "2025-10-13 17:50:10,866", "level": "INFO", "message": "Fetched 1 records for PLX"}
+{"time": "2025-10-13 17:50:10,867", "level": "INFO", "message": "✅ PLX: All fetched data already exists"}
+{"time": "2025-10-13 17:50:10,917", "level": "INFO", "message": "Syncing PVD from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:12,884", "level": "WARNING", "message": "⏱️  Rate limit reached for NT2. Waiting 3.0s..."}
+{"time": "2025-10-13 17:50:12,884", "level": "INFO", "message": "Fetching data for POW from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:14,163", "level": "INFO", "message": "Fetched 1 records for POW"}
+{"time": "2025-10-13 17:50:14,164", "level": "INFO", "message": "✅ POW: All fetched data already exists"}
+{"time": "2025-10-13 17:50:14,241", "level": "INFO", "message": "Syncing PVS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:15,885", "level": "WARNING", "message": "⏱️  Rate limit reached for PVD. Waiting 3.0s..."}
+{"time": "2025-10-13 17:50:15,886", "level": "INFO", "message": "Fetching data for NT2 from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:16,764", "level": "INFO", "message": "Fetched 1 records for NT2"}
+{"time": "2025-10-13 17:50:16,765", "level": "INFO", "message": "✅ NT2: All fetched data already exists"}
+{"time": "2025-10-13 17:50:16,814", "level": "INFO", "message": "Syncing PVT from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:18,886", "level": "WARNING", "message": "⏱️  Rate limit reached for PVS. Waiting 29.1s..."}
+{"time": "2025-10-13 17:50:18,886", "level": "INFO", "message": "Fetching data for PVD from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:19,860", "level": "INFO", "message": "Fetched 1 records for PVD"}
+{"time": "2025-10-13 17:50:19,861", "level": "INFO", "message": "✅ PVD: All fetched data already exists"}
+{"time": "2025-10-13 17:50:19,911", "level": "INFO", "message": "Syncing BSR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:46,968", "level": "WARNING", "message": "⏱️  Rate limit reached for PVT. Waiting 6.9s..."}
+{"time": "2025-10-13 17:50:46,968", "level": "INFO", "message": "Fetching data for PVS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:47,827", "level": "INFO", "message": "Fetched 1 records for PVS"}
+{"time": "2025-10-13 17:50:47,827", "level": "INFO", "message": "✅ PVS: All fetched data already exists"}
+{"time": "2025-10-13 17:50:47,893", "level": "INFO", "message": "Syncing OIL from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:53,888", "level": "WARNING", "message": "⏱️  Rate limit reached for BSR. Waiting 4.0s..."}
+{"time": "2025-10-13 17:50:53,888", "level": "INFO", "message": "Fetching data for PVT from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:54,799", "level": "INFO", "message": "Fetched 1 records for PVT"}
+{"time": "2025-10-13 17:50:54,800", "level": "INFO", "message": "✅ PVT: All fetched data already exists"}
+{"time": "2025-10-13 17:50:54,849", "level": "INFO", "message": "Syncing PVB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:56,909", "level": "WARNING", "message": "⏱️  Rate limit reached for OIL. Waiting 4.0s..."}
+{"time": "2025-10-13 17:50:56,910", "level": "INFO", "message": "Fetching data for BSR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:50:57,643", "level": "INFO", "message": "Fetched 1 records for BSR"}
+{"time": "2025-10-13 17:50:57,644", "level": "INFO", "message": "✅ BSR: All fetched data already exists"}
+{"time": "2025-10-13 17:50:57,694", "level": "INFO", "message": "Syncing HPG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:00,885", "level": "WARNING", "message": "⏱️  Rate limit reached for PVB. Waiting 3.0s..."}
+{"time": "2025-10-13 17:51:00,885", "level": "INFO", "message": "Fetching data for OIL from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:01,730", "level": "INFO", "message": "Fetched 1 records for OIL"}
+{"time": "2025-10-13 17:51:01,731", "level": "INFO", "message": "✅ OIL: All fetched data already exists"}
+{"time": "2025-10-13 17:51:01,795", "level": "INFO", "message": "Syncing HSG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:03,885", "level": "WARNING", "message": "⏱️  Rate limit reached for HPG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:51:03,886", "level": "INFO", "message": "Fetching data for PVB from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:05,271", "level": "INFO", "message": "Fetched 1 records for PVB"}
+{"time": "2025-10-13 17:51:05,272", "level": "INFO", "message": "✅ PVB: All fetched data already exists"}
+{"time": "2025-10-13 17:51:05,321", "level": "INFO", "message": "Syncing NKG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:06,887", "level": "INFO", "message": "Fetching data for HPG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:06,889", "level": "WARNING", "message": "⏱️  Rate limit reached for HSG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:51:07,752", "level": "INFO", "message": "Fetched 1 records for HPG"}
+{"time": "2025-10-13 17:51:07,752", "level": "INFO", "message": "✅ HPG: All fetched data already exists"}
+{"time": "2025-10-13 17:51:07,802", "level": "INFO", "message": "Syncing DGC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:09,887", "level": "WARNING", "message": "⏱️  Rate limit reached for NKG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:51:09,888", "level": "INFO", "message": "Fetching data for HSG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:10,739", "level": "INFO", "message": "Fetched 1 records for HSG"}
+{"time": "2025-10-13 17:51:10,739", "level": "INFO", "message": "✅ HSG: All fetched data already exists"}
+{"time": "2025-10-13 17:51:10,803", "level": "INFO", "message": "Syncing DPM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:12,889", "level": "WARNING", "message": "⏱️  Rate limit reached for DGC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:51:12,890", "level": "INFO", "message": "Fetching data for NKG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:14,998", "level": "INFO", "message": "Fetched 1 records for NKG"}
+{"time": "2025-10-13 17:51:14,999", "level": "INFO", "message": "✅ NKG: All fetched data already exists"}
+{"time": "2025-10-13 17:51:15,046", "level": "INFO", "message": "Syncing DCM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:15,889", "level": "WARNING", "message": "⏱️  Rate limit reached for DPM. Waiting 3.0s..."}
+{"time": "2025-10-13 17:51:15,890", "level": "INFO", "message": "Fetching data for DGC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:16,693", "level": "INFO", "message": "Fetched 1 records for DGC"}
+{"time": "2025-10-13 17:51:16,694", "level": "INFO", "message": "✅ DGC: All fetched data already exists"}
+{"time": "2025-10-13 17:51:16,744", "level": "INFO", "message": "Syncing BMP from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:18,890", "level": "WARNING", "message": "⏱️  Rate limit reached for DCM. Waiting 28.1s..."}
+{"time": "2025-10-13 17:51:18,890", "level": "INFO", "message": "Fetching data for DPM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:19,725", "level": "INFO", "message": "Fetched 1 records for DPM"}
+{"time": "2025-10-13 17:51:19,726", "level": "INFO", "message": "✅ DPM: All fetched data already exists"}
+{"time": "2025-10-13 17:51:19,789", "level": "INFO", "message": "Syncing PHR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:45,975", "level": "WARNING", "message": "⏱️  Rate limit reached for BMP. Waiting 7.9s..."}
+{"time": "2025-10-13 17:51:45,975", "level": "INFO", "message": "Fetching data for DCM from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:46,764", "level": "INFO", "message": "Fetched 1 records for DCM"}
+{"time": "2025-10-13 17:51:46,765", "level": "INFO", "message": "✅ DCM: All fetched data already exists"}
+{"time": "2025-10-13 17:51:46,816", "level": "INFO", "message": "Syncing GVR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:53,888", "level": "WARNING", "message": "⏱️  Rate limit reached for PHR. Waiting 3.0s..."}
+{"time": "2025-10-13 17:51:53,889", "level": "INFO", "message": "Fetching data for BMP from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:54,716", "level": "INFO", "message": "Fetched 1 records for BMP"}
+{"time": "2025-10-13 17:51:54,716", "level": "INFO", "message": "✅ BMP: All fetched data already exists"}
+{"time": "2025-10-13 17:51:54,767", "level": "INFO", "message": "Syncing CSV from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:56,913", "level": "WARNING", "message": "⏱️  Rate limit reached for GVR. Waiting 4.0s..."}
+{"time": "2025-10-13 17:51:56,913", "level": "INFO", "message": "Fetching data for PHR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:57,802", "level": "INFO", "message": "Fetched 1 records for PHR"}
+{"time": "2025-10-13 17:51:57,803", "level": "INFO", "message": "✅ PHR: All fetched data already exists"}
+{"time": "2025-10-13 17:51:57,868", "level": "INFO", "message": "Syncing REE from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:51:59,914", "level": "WARNING", "message": "⏱️  Rate limit reached for CSV. Waiting 4.0s..."}
+{"time": "2025-10-13 17:51:59,914", "level": "INFO", "message": "Fetching data for GVR from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:02,629", "level": "INFO", "message": "Fetched 1 records for GVR"}
+{"time": "2025-10-13 17:52:02,630", "level": "INFO", "message": "✅ GVR: All fetched data already exists"}
+{"time": "2025-10-13 17:52:02,792", "level": "INFO", "message": "Syncing GEX from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:03,890", "level": "WARNING", "message": "⏱️  Rate limit reached for REE. Waiting 3.0s..."}
+{"time": "2025-10-13 17:52:03,890", "level": "INFO", "message": "Fetching data for CSV from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:05,726", "level": "INFO", "message": "Fetched 1 records for CSV"}
+{"time": "2025-10-13 17:52:05,728", "level": "INFO", "message": "✅ CSV: All fetched data already exists"}
+{"time": "2025-10-13 17:52:05,989", "level": "INFO", "message": "Syncing GEG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:06,889", "level": "INFO", "message": "Fetching data for REE from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:06,889", "level": "WARNING", "message": "⏱️  Rate limit reached for GEX. Waiting 3.0s..."}
+{"time": "2025-10-13 17:52:08,353", "level": "INFO", "message": "Fetched 1 records for REE"}
+{"time": "2025-10-13 17:52:08,353", "level": "INFO", "message": "✅ REE: All fetched data already exists"}
+{"time": "2025-10-13 17:52:08,429", "level": "INFO", "message": "Syncing PC1 from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:09,893", "level": "WARNING", "message": "⏱️  Rate limit reached for GEG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:52:09,893", "level": "INFO", "message": "Fetching data for GEX from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:10,958", "level": "INFO", "message": "Fetched 1 records for GEX"}
+{"time": "2025-10-13 17:52:10,958", "level": "INFO", "message": "✅ GEX: All fetched data already exists"}
+{"time": "2025-10-13 17:52:11,010", "level": "INFO", "message": "Syncing HT1 from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:12,893", "level": "WARNING", "message": "⏱️  Rate limit reached for PC1. Waiting 3.0s..."}
+{"time": "2025-10-13 17:52:12,893", "level": "INFO", "message": "Fetching data for GEG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:13,679", "level": "INFO", "message": "Fetched 1 records for GEG"}
+{"time": "2025-10-13 17:52:13,680", "level": "INFO", "message": "✅ GEG: All fetched data already exists"}
+{"time": "2025-10-13 17:52:13,729", "level": "INFO", "message": "Syncing C4G from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:15,893", "level": "INFO", "message": "Fetching data for PC1 from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:15,893", "level": "WARNING", "message": "⏱️  Rate limit reached for HT1. Waiting 3.0s..."}
+{"time": "2025-10-13 17:52:16,770", "level": "INFO", "message": "Fetched 1 records for PC1"}
+{"time": "2025-10-13 17:52:16,771", "level": "INFO", "message": "✅ PC1: All fetched data already exists"}
+{"time": "2025-10-13 17:52:16,835", "level": "INFO", "message": "Syncing CII from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:18,894", "level": "WARNING", "message": "⏱️  Rate limit reached for C4G. Waiting 27.1s..."}
+{"time": "2025-10-13 17:52:18,895", "level": "INFO", "message": "Fetching data for HT1 from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:19,732", "level": "INFO", "message": "Fetched 1 records for HT1"}
+{"time": "2025-10-13 17:52:19,732", "level": "INFO", "message": "✅ HT1: All fetched data already exists"}
+{"time": "2025-10-13 17:52:19,780", "level": "INFO", "message": "Syncing CTD from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:44,924", "level": "WARNING", "message": "⏱️  Rate limit reached for CII. Waiting 9.0s..."}
+{"time": "2025-10-13 17:52:44,924", "level": "INFO", "message": "Fetching data for C4G from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:45,842", "level": "INFO", "message": "Fetched 1 records for C4G"}
+{"time": "2025-10-13 17:52:45,843", "level": "INFO", "message": "✅ C4G: All fetched data already exists"}
+{"time": "2025-10-13 17:52:45,896", "level": "INFO", "message": "Syncing VCG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:53,890", "level": "WARNING", "message": "⏱️  Rate limit reached for CTD. Waiting 3.0s..."}
+{"time": "2025-10-13 17:52:53,890", "level": "INFO", "message": "Fetching data for CII from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:54,888", "level": "INFO", "message": "Fetched 1 records for CII"}
+{"time": "2025-10-13 17:52:54,888", "level": "INFO", "message": "✅ CII: All fetched data already exists"}
+{"time": "2025-10-13 17:52:54,952", "level": "INFO", "message": "Syncing VGC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:56,916", "level": "INFO", "message": "Fetching data for CTD from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:56,916", "level": "WARNING", "message": "⏱️  Rate limit reached for VCG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:52:57,840", "level": "INFO", "message": "Fetched 1 records for CTD"}
+{"time": "2025-10-13 17:52:57,840", "level": "INFO", "message": "✅ CTD: All fetched data already exists"}
+{"time": "2025-10-13 17:52:57,889", "level": "INFO", "message": "Syncing HVN from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:52:59,917", "level": "WARNING", "message": "⏱️  Rate limit reached for VGC. Waiting 4.0s..."}
+{"time": "2025-10-13 17:52:59,918", "level": "INFO", "message": "Fetching data for VCG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:00,745", "level": "INFO", "message": "Fetched 1 records for VCG"}
+{"time": "2025-10-13 17:53:00,746", "level": "INFO", "message": "✅ VCG: All fetched data already exists"}
+{"time": "2025-10-13 17:53:00,796", "level": "INFO", "message": "Syncing VJC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:02,920", "level": "WARNING", "message": "⏱️  Rate limit reached for HVN. Waiting 4.0s..."}
+{"time": "2025-10-13 17:53:02,920", "level": "INFO", "message": "Fetching data for VGC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:03,931", "level": "INFO", "message": "Fetched 1 records for VGC"}
+{"time": "2025-10-13 17:53:03,932", "level": "INFO", "message": "✅ VGC: All fetched data already exists"}
+{"time": "2025-10-13 17:53:03,996", "level": "INFO", "message": "Syncing GMD from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:06,892", "level": "WARNING", "message": "⏱️  Rate limit reached for VJC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:53:06,893", "level": "INFO", "message": "Fetching data for HVN from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:07,841", "level": "INFO", "message": "Fetched 1 records for HVN"}
+{"time": "2025-10-13 17:53:07,841", "level": "INFO", "message": "✅ HVN: All fetched data already exists"}
+{"time": "2025-10-13 17:53:07,890", "level": "INFO", "message": "Syncing HAH from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:09,897", "level": "WARNING", "message": "⏱️  Rate limit reached for GMD. Waiting 3.0s..."}
+{"time": "2025-10-13 17:53:09,897", "level": "INFO", "message": "Fetching data for VJC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:10,829", "level": "INFO", "message": "Fetched 1 records for VJC"}
+{"time": "2025-10-13 17:53:10,830", "level": "INFO", "message": "✅ VJC: All fetched data already exists"}
+{"time": "2025-10-13 17:53:10,880", "level": "INFO", "message": "Syncing VSC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:12,897", "level": "WARNING", "message": "⏱️  Rate limit reached for HAH. Waiting 3.0s..."}
+{"time": "2025-10-13 17:53:12,897", "level": "INFO", "message": "Fetching data for GMD from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:14,059", "level": "INFO", "message": "Fetched 1 records for GMD"}
+{"time": "2025-10-13 17:53:14,059", "level": "INFO", "message": "✅ GMD: All fetched data already exists"}
+{"time": "2025-10-13 17:53:14,123", "level": "INFO", "message": "Syncing PHP from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:15,896", "level": "WARNING", "message": "⏱️  Rate limit reached for VSC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:53:15,897", "level": "INFO", "message": "Fetching data for HAH from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:16,671", "level": "INFO", "message": "Fetched 1 records for HAH"}
+{"time": "2025-10-13 17:53:16,671", "level": "INFO", "message": "✅ HAH: All fetched data already exists"}
+{"time": "2025-10-13 17:53:16,720", "level": "INFO", "message": "Syncing ACV from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:18,897", "level": "INFO", "message": "Fetching data for VSC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:18,897", "level": "WARNING", "message": "⏱️  Rate limit reached for PHP. Waiting 26.0s..."}
+{"time": "2025-10-13 17:53:20,095", "level": "INFO", "message": "Fetched 1 records for VSC"}
+{"time": "2025-10-13 17:53:20,096", "level": "INFO", "message": "✅ VSC: All fetched data already exists"}
+{"time": "2025-10-13 17:53:20,145", "level": "INFO", "message": "Syncing VOS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:43,930", "level": "WARNING", "message": "⏱️  Rate limit reached for ACV. Waiting 10.0s..."}
+{"time": "2025-10-13 17:53:43,930", "level": "INFO", "message": "Fetching data for PHP from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:44,741", "level": "INFO", "message": "Fetched 1 records for PHP"}
+{"time": "2025-10-13 17:53:44,742", "level": "INFO", "message": "✅ PHP: All fetched data already exists"}
+{"time": "2025-10-13 17:53:44,808", "level": "INFO", "message": "Syncing SCS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:53,892", "level": "INFO", "message": "Fetching data for ACV from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:53,892", "level": "WARNING", "message": "⏱️  Rate limit reached for VOS. Waiting 3.0s..."}
+{"time": "2025-10-13 17:53:54,669", "level": "INFO", "message": "Fetched 1 records for ACV"}
+{"time": "2025-10-13 17:53:54,670", "level": "INFO", "message": "✅ ACV: All fetched data already exists"}
+{"time": "2025-10-13 17:53:54,718", "level": "INFO", "message": "Syncing VTO from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:56,919", "level": "WARNING", "message": "⏱️  Rate limit reached for SCS. Waiting 3.0s..."}
+{"time": "2025-10-13 17:53:56,920", "level": "INFO", "message": "Fetching data for VOS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:57,770", "level": "INFO", "message": "Fetched 1 records for VOS"}
+{"time": "2025-10-13 17:53:57,771", "level": "INFO", "message": "✅ VOS: All fetched data already exists"}
+{"time": "2025-10-13 17:53:57,822", "level": "INFO", "message": "Syncing VHC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:53:59,922", "level": "WARNING", "message": "⏱️  Rate limit reached for VTO. Waiting 3.0s..."}
+{"time": "2025-10-13 17:53:59,922", "level": "INFO", "message": "Fetching data for SCS from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:54:00,900", "level": "INFO", "message": "Fetched 1 records for SCS"}
+{"time": "2025-10-13 17:54:00,900", "level": "INFO", "message": "✅ SCS: All fetched data already exists"}
+{"time": "2025-10-13 17:54:00,965", "level": "INFO", "message": "Syncing ANV from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:54:02,922", "level": "INFO", "message": "Fetching data for VTO from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:54:02,922", "level": "WARNING", "message": "⏱️  Rate limit reached for VHC. Waiting 4.0s..."}
+{"time": "2025-10-13 17:54:03,723", "level": "INFO", "message": "Fetched 1 records for VTO"}
+{"time": "2025-10-13 17:54:03,724", "level": "INFO", "message": "✅ VTO: All fetched data already exists"}
+{"time": "2025-10-13 17:54:03,772", "level": "INFO", "message": "Syncing FMC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:54:05,924", "level": "WARNING", "message": "⏱️  Rate limit reached for ANV. Waiting 4.0s..."}
+{"time": "2025-10-13 17:54:05,924", "level": "INFO", "message": "Fetching data for VHC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:54:07,241", "level": "INFO", "message": "Fetched 1 records for VHC"}
+{"time": "2025-10-13 17:54:07,242", "level": "INFO", "message": "✅ VHC: All fetched data already exists"}
+{"time": "2025-10-13 17:54:07,291", "level": "INFO", "message": "Syncing IDI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:54:09,899", "level": "WARNING", "message": "⏱️  Rate limit reached for FMC. Waiting 3.0s..."}
+{"time": "2025-10-13 17:54:09,900", "level": "INFO", "message": "Fetching data for ANV from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:54:10,714", "level": "INFO", "message": "Fetched 1 records for ANV"}
+{"time": "2025-10-13 17:54:10,714", "level": "INFO", "message": "✅ ANV: All fetched data already exists"}
+{"time": "2025-10-13 17:54:10,784", "level": "INFO", "message": "Syncing HAG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:54:12,901", "level": "INFO", "message": "Fetching data for FMC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:54:12,901", "level": "WARNING", "message": "⏱️  Rate limit reached for IDI. Waiting 3.0s..."}
+{"time": "2025-10-13 17:54:13,859", "level": "INFO", "message": "Fetched 1 records for FMC"}
+{"time": "2025-10-13 17:54:13,861", "level": "INFO", "message": "✅ FMC: All fetched data already exists"}
+{"time": "2025-10-13 17:54:13,909", "level": "INFO", "message": "Syncing FPT from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:54:15,901", "level": "INFO", "message": "Fetching data for IDI from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:54:15,902", "level": "WARNING", "message": "⏱️  Rate limit reached for HAG. Waiting 3.0s..."}
+{"time": "2025-10-13 17:54:16,794", "level": "INFO", "message": "Fetched 1 records for IDI"}
+{"time": "2025-10-13 17:54:16,795", "level": "INFO", "message": "✅ IDI: All fetched data already exists"}
+{"time": "2025-10-13 17:54:16,846", "level": "INFO", "message": "Syncing ELC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:54:18,901", "level": "WARNING", "message": "⏱️  Rate limit reached for FPT. Waiting 25.0s..."}
+{"time": "2025-10-13 17:54:18,901", "level": "INFO", "message": "Fetching data for HAG from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:54:19,735", "level": "INFO", "message": "Fetched 1 records for HAG"}
+{"time": "2025-10-13 17:54:19,735", "level": "INFO", "message": "✅ HAG: All fetched data already exists"}
+{"time": "2025-10-13 17:54:42,960", "level": "INFO", "message": "Fetching data for FPT from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:54:42,960", "level": "WARNING", "message": "⏱️  Rate limit reached for ELC. Waiting 10.9s..."}
+{"time": "2025-10-13 17:54:43,905", "level": "INFO", "message": "Fetched 1 records for FPT"}
+{"time": "2025-10-13 17:54:43,906", "level": "INFO", "message": "✅ FPT: All fetched data already exists"}
+{"time": "2025-10-13 17:54:53,896", "level": "INFO", "message": "Fetching data for ELC from 2025-10-13 to 2025-10-13"}
+{"time": "2025-10-13 17:54:54,813", "level": "INFO", "message": "Fetched 1 records for ELC"}
+{"time": "2025-10-13 17:54:54,814", "level": "INFO", "message": "✅ ELC: All fetched data already exists"}
+{"time": "2025-10-13 17:54:54,871", "level": "INFO", "message": "✅ Sync completed: 0 success, 0 errors, 0 records inserted"}
+{"time": "2025-10-13 17:54:54,871", "level": "INFO", "message": "📊 Success rate: 0.0%, Error rate: 0.0%"}
+{"time": "2025-10-13 17:54:55,970", "level": "INFO", "message": "✅ Telegram notification sent successfully"}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+{"time": "2025-10-13 18:11:12,743", "level": "INFO", "message": "Shutting down VN Stock Sync API"}
+INFO:     Application shutdown complete.
+INFO:     Finished server process [386355]
