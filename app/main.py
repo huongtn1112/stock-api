@@ -6,7 +6,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.routers import health, sync, admin, intraday, missing_days
+from app.routers import health, sync, admin, intraday, missing_days, indicators
 from app.services.telegram_notifier import init_telegram_notifier
 from app.settings import settings
 
@@ -73,6 +73,7 @@ app.include_router(sync.router)
 app.include_router(admin.router)
 app.include_router(intraday.router)
 app.include_router(missing_days.router)
+app.include_router(indicators.router)
 
 
 @app.get("/")

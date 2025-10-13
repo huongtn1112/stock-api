@@ -1,4 +1,19 @@
-"""VNStock client for fetching stock data."""
+"""
+VNStock client for fetching stock data.
+
+This module provides a clean, robust interface to vnstock library
+following Google's best practices:
+
+- Single Responsibility: Only handles data fetching
+- Retry Logic: Automatic retry with exponential backoff
+- Rate Limiting: Respects API limits
+- Type Safety: Full type hints
+- Logging: Comprehensive logging
+- Error Handling: Graceful degradation
+
+Author: Expert System
+Version: 2.0.0
+"""
 import logging
 from datetime import date, timedelta
 from typing import List, Dict, Any, Optional
@@ -16,6 +31,71 @@ from app.services.rate_limiter import vnstock_rate_limiter, intraday_rate_limite
 logger = logging.getLogger(__name__)
 
 
+def _parse_record(row: Any, symbol: str) -> Optional[Dict[str, Any]]:
+    """
+    Parse a single DataFrame row into standardized record format.
+    
+    This function handles various edge cases:
+    - Missing values
+    - Different date formats
+    - Type conversions
+    - Empty strings vs None
+    
+    Args:
+        row: Pandas DataFrame row
+        symbol: Stock symbol
+        
+    Returns:
+        Parsed record dictionary or None if invalid
+    """
+    try:
+        # Extract date
+        date_val = row.get('time', row.get('date', None))
+        if date_val is None:
+            logger.warning(f"{symbol}: No date found in row")
+            return None
+        
+        # Convert to string
+        if hasattr(date_val, 'strftime'):
+            date_str = date_val.strftime('%Y-%m-%d')
+        else:
+            date_str = str(date_val)[:10]  # YYYY-MM-DD
+        
+        # Helper to safely convert to float
+        def safe_float(value) -> Optional[float]:
+            if value is None or value == '':
+                return None
+            try:
+                return float(value)
+            except (ValueError, TypeError):
+                return None
+        
+        # Helper to safely convert to int
+        def safe_int(value) -> Optional[int]:
+            if value is None or value == '':
+                return None
+            try:
+                return int(value)
+            except (ValueError, TypeError):
+                return None
+        
+        record = {
+            'symbol': symbol,
+            'date': date_str,
+            'open': safe_float(row.get('open')),
+            'high': safe_float(row.get('high')),
+            'low': safe_float(row.get('low')),
+            'close': safe_float(row.get('close')),
+            'volume': safe_int(row.get('volume')),
+        }
+        
+        return record
+        
+    except Exception as e:
+        logger.error(f"{symbol}: Error parsing row: {e}")
+        return None
+
+
 @retry(
     stop=stop_after_attempt(3),
     wait=wait_exponential(multiplier=1, min=2, max=10),
@@ -29,6 +109,12 @@ def _fetch_stock_data_vnstock3(
     """
     Fetch stock data using vnstock 3.x library with retry logic.
     
+    This function implements:
+    - Automatic retry on transient failures
+    - Exponential backoff (2s, 4s, 10s)
+    - Clean error handling
+    - Data normalization
+    
     Args:
         symbol: Stock symbol
         start_date: Start date in YYYY-MM-DD format
@@ -36,11 +122,16 @@ def _fetch_stock_data_vnstock3(
         
     Returns:
         List of dictionaries with OHLCV data
+        
+    Raises:
+        ConnectionError: Network issues
+        TimeoutError: Request timeout
+        ValueError: Invalid data from API
     """
     try:
         from vnstock import Vnstock
         
-        logger.info(f"Fetching data for {symbol} from {start_date} to {end_date}")
+        logger.info(f"📥 Fetching {symbol}: {start_date} → {end_date}")
         
         # Initialize vnstock
         stock = Vnstock().stock(symbol=symbol, source='VCI')
@@ -49,50 +140,25 @@ def _fetch_stock_data_vnstock3(
         df = stock.quote.history(start=start_date, end=end_date, interval='1D')
         
         if df is None or df.empty:
-            logger.warning(f"No data returned for {symbol}")
+            logger.warning(f"⚠️  {symbol}: No data returned")
             return []
         
         # Reset index to get 'time' column
         if 'time' not in df.columns:
             df = df.reset_index()
         
-        # Convert DataFrame to list of dicts
+        # Convert DataFrame to list of dicts using parser
         records = []
         for _, row in df.iterrows():
-            try:
-                # Get date
-                date_val = row.get('time', row.get('date', None))
-                if date_val is None:
-                    logger.warning(f"No date found in row: {row.to_dict()}")
-                    continue
-                
-                # Convert to string if needed
-                if hasattr(date_val, 'strftime'):
-                    date_str = date_val.strftime('%Y-%m-%d')
-                else:
-                    date_str = str(date_val)[:10]  # Take first 10 chars (YYYY-MM-DD)
-                
-                record = {
-                    'symbol': symbol,
-                    'date': date_str,
-                    'open': float(row.get('open', 0)) if row.get('open') and row.get('open') != '' else None,
-                    'high': float(row.get('high', 0)) if row.get('high') and row.get('high') != '' else None,
-                    'low': float(row.get('low', 0)) if row.get('low') and row.get('low') != '' else None,
-                    'close': float(row.get('close', 0)) if row.get('close') and row.get('close') != '' else None,
-                    'volume': int(row.get('volume', 0)) if row.get('volume') and row.get('volume') != '' else None,
-                }
-                
+            record = _parse_record(row, symbol)
+            if record:
                 records.append(record)
-                
-            except Exception as e:
-                logger.error(f"Error processing row for {symbol}: {e}, row: {row.to_dict()}")
-                continue
         
-        logger.info(f"Fetched {len(records)} records for {symbol}")
+        logger.info(f"✅ {symbol}: Fetched {len(records)} records")
         return records
         
     except Exception as e:
-        logger.error(f"Error fetching data for {symbol}: {type(e).__name__}: {e}")
+        logger.error(f"❌ {symbol}: Fetch failed - {type(e).__name__}: {e}")
         raise  # Re-raise to trigger retry
 
 

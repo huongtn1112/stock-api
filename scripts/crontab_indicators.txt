@@ -1,0 +1,126 @@
+# TECHNICAL INDICATORS - CRON JOBS
+# Add these to your crontab: crontab -e
+
+################################################################################
+# DAILY JOBS (Chạy hàng ngày)
+################################################################################
+
+# 1. Calculate daily indicators at 18:00 (after market close)
+# Tính chỉ báo cho TẤT CẢ cổ phiếu trong stock_config
+0 18 * * 1-5 curl -s "http://localhost:8000/indicators/calculate-daily" >> /var/log/indicators/daily.log 2>&1
+
+# 2. Alternative: With retry on failure
+0 18 * * 1-5 curl -s --retry 3 --retry-delay 60 "http://localhost:8000/indicators/calculate-daily" >> /var/log/indicators/daily.log 2>&1
+
+################################################################################
+# WEEKLY JOBS (Chạy hàng tuần)
+################################################################################
+
+# 3. Backdate last 30 days every Sunday at 2AM (quality check)
+0 2 * * 0 curl -s "http://localhost:8000/indicators/backdate?lookback_days=30" >> /var/log/indicators/weekly.log 2>&1
+
+################################################################################
+# MONTHLY JOBS (Chạy hàng tháng)
+################################################################################
+
+# 4. Backdate last 90 days on 1st of month at 3AM (data validation)
+0 3 1 * * curl -s "http://localhost:8000/indicators/backdate?lookback_days=90" >> /var/log/indicators/monthly.log 2>&1
+
+################################################################################
+# MONITORING JOBS
+################################################################################
+
+# 5. Check database size every day at 23:00
+0 23 * * * psql "postgres://app:AVNS_jH9k03rs5ef6FzZG0Qc@api-trade-huongtr1112.b.aivencloud.com:22198/app?sslmode=require" \
+    -c "SELECT pg_size_pretty(pg_total_relation_size('vni.indicator_values')) as size, COUNT(*) as records FROM vni.indicator_values;" \
+    >> /var/log/indicators/size.log 2>&1
+
+# 6. Check calculation success rate every day at 23:30
+30 23 * * * psql "postgres://app:AVNS_jH9k03rs5ef6FzZG0Qc@api-trade-huongtr1112.b.aivencloud.com:22198/app?sslmode=require" \
+    -c "SELECT calculation_type, status, COUNT(*) as count FROM vni.indicator_calculation_log WHERE created_at >= CURRENT_DATE GROUP BY calculation_type, status;" \
+    >> /var/log/indicators/stats.log 2>&1
+
+################################################################################
+# EXAMPLES - Not enabled by default
+################################################################################
+
+# Calculate for specific symbols only (testing)
+# 0 19 * * 1-5 curl -s "http://localhost:8000/indicators/calculate-daily?symbols=VCB,MBB,CTG" >> /var/log/indicators/test.log 2>&1
+
+# Backdate 1 year (initial setup or major recalculation)
+# 0 2 * * 6 curl -s "http://localhost:8000/indicators/backdate?lookback_days=365" >> /var/log/indicators/backdate.log 2>&1
+
+################################################################################
+# SETUP INSTRUCTIONS
+################################################################################
+
+# 1. Create log directory
+#    sudo mkdir -p /var/log/indicators
+#    sudo chown $(whoami):$(whoami) /var/log/indicators
+
+# 2. Add to crontab
+#    crontab -e
+#    (Copy the jobs you need from above)
+
+# 3. Verify cron jobs
+#    crontab -l
+
+# 4. Monitor logs
+#    tail -f /var/log/indicators/daily.log
+
+# 5. Rotate logs (add to /etc/logrotate.d/indicators)
+#    /var/log/indicators/*.log {
+#        daily
+#        rotate 30
+#        compress
+#        delaycompress
+#        notifempty
+#        create 0644 your_user your_group
+#    }
+
+################################################################################
+# PRODUCTION RECOMMENDATIONS
+################################################################################
+
+# ✅ DO:
+# - Use daily calculation at 18:00 (after market close)
+# - Weekly validation with 30-day backdate
+# - Monitor database size
+# - Setup log rotation
+# - Use --retry for network resilience
+
+# ❌ DON'T:
+# - Don't run during trading hours
+# - Don't run concurrent backdate jobs
+# - Don't skip monitoring
+# - Don't ignore failed calculations
+
+################################################################################
+# TROUBLESHOOTING
+################################################################################
+
+# If daily job fails:
+# 1. Check logs: tail -100 /var/log/indicators/daily.log
+# 2. Test manually: curl "http://localhost:8000/indicators/calculate-daily"
+# 3. Check server: curl "http://localhost:8000/health"
+# 4. Check database: psql ... -c "SELECT COUNT(*) FROM vni.stock_data WHERE date = CURRENT_DATE;"
+
+# If backdate is slow:
+# 1. Use batch script: ./scripts/backdate_3years.sh
+# 2. Reduce lookback_days
+# 3. Process specific symbols only
+# 4. Check PostgreSQL RAM usage
+
+################################################################################
+# NOTIFICATIONS (Optional - requires additional setup)
+################################################################################
+
+# Send notification on success (requires mail/telegram setup)
+# 0 18 * * 1-5 curl -s "http://localhost:8000/indicators/calculate-daily" && \
+#     echo "✅ Daily indicators calculated" | mail -s "Indicators Success" admin@example.com
+
+# Send notification on failure
+# 0 18 * * 1-5 curl -s "http://localhost:8000/indicators/calculate-daily" || \
+#     echo "❌ Daily indicators FAILED" | mail -s "Indicators FAILED" admin@example.com
+
+################################################################################

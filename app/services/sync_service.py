@@ -9,6 +9,7 @@ from app.settings import settings
 from app.crud import get_active_symbols, get_existing_dates, bulk_upsert_stock_data
 from app.services.vnstock_client import fetch_ohlcv
 from app.services.trading_calendar import get_missing_trading_days, generate_trading_days
+from app.services.data_validator import validate_and_filter, ValidationSeverity
 from app.db import async_session_maker
 
 logger = logging.getLogger(__name__)
@@ -157,6 +158,31 @@ async def sync_symbol(
                 "inserted": 0,
                 "updated": 0
             }
+        
+        # ✨ NEW: Validate data quality before inserting
+        try:
+            validated_records, validation_issues = validate_and_filter(
+                records, 
+                symbol, 
+                fail_on_critical=False  # Log but don't fail on critical issues
+            )
+            
+            # Log validation summary
+            critical_count = sum(1 for i in validation_issues if i.severity == ValidationSeverity.CRITICAL)
+            error_count = sum(1 for i in validation_issues if i.severity == ValidationSeverity.ERROR)
+            warning_count = sum(1 for i in validation_issues if i.severity == ValidationSeverity.WARNING)
+            
+            if critical_count > 0:
+                logger.error(f"❌ {symbol}: {critical_count} critical data quality issues (filtered out)")
+            if error_count > 0:
+                logger.warning(f"⚠️  {symbol}: {error_count} errors, {warning_count} warnings")
+            
+            # Use validated records
+            records = validated_records
+            
+        except Exception as e:
+            logger.error(f"⚠️  {symbol}: Validation failed: {e} - proceeding with unvalidated data")
+            # Continue with original records if validation fails
         
         # Filter to only missing dates
         filtered_records = []

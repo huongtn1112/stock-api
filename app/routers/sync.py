@@ -2,12 +2,15 @@
 from datetime import date, timedelta
 from typing import Optional
 import asyncio
+import logging
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import get_db
+
+logger = logging.getLogger(__name__)
 from app.services.sync_service import (
     sync_symbol,
     sync_all_symbols,
@@ -242,6 +245,170 @@ async def sync_batch_daily():
         raise HTTPException(
             status_code=500, 
             detail=f"Failed to start background sync: {str(e)}"
+        )
+
+
+
+async def run_batch_today_background():
+    """
+    Context-aware background sync for today's data.
+    
+    Architecture Principles:
+    1. Single Responsibility: Route to correct sync method
+    2. Tách logic khỏi I/O: Delegates to helpers
+    3. Config-driven: Time-based, database config
+    4. Stateless: No session state
+    5. Reproducible: Same time = same behavior
+    6. Logging: Telegram + structured logs
+    """
+    from datetime import datetime
+    from app.services.sync_helpers import (
+        sync_intraday_realtime_prices,
+        sync_eod_batch_all_symbols,
+        is_market_hours
+    )
+    
+    telegram = get_telegram_notifier()
+    
+    try:
+        # Determine mode
+        trading_hours = is_market_hours()
+        mode = "INTRADAY" if trading_hours else "EOD"
+        today = date.today()
+        now = datetime.now()
+        
+        logger.info(f"🚀 batch-today: mode={mode}, time={now.strftime('%H:%M:%S')}")
+        
+        # INTRADAY MODE
+        if trading_hours:
+            if telegram:
+                await telegram.send_message(
+                    f"📊 *Intraday Realtime Update*\n\n"
+                    f"🕐 Time: {now.strftime('%H:%M:%S')}\n"
+                    f"📈 Market: OPEN\n"
+                    f"_Updating live prices..._"
+                )
+            
+            metrics = await sync_intraday_realtime_prices(telegram)
+            
+            if telegram:
+                await telegram.send_message(
+                    f"✅ *Realtime Complete*\n\n"
+                    f"  • Updated: {metrics['success']}/{metrics['total']}\n"
+                    f"  • Errors: {metrics['errors']}\n"
+                    f"  • Time: {metrics['time']}"
+                )
+        
+        # EOD MODE
+        else:
+            if telegram:
+                await telegram.send_message(
+                    f"📅 *EOD Sync Started*\n\n"
+                    f"📆 Date: {today}\n"
+                    f"🕐 Time: {now.strftime('%H:%M:%S')}\n"
+                    f"_Syncing EOD data..._"
+                )
+            
+            metrics = await sync_eod_batch_all_symbols(telegram)
+            
+            if telegram:
+                await telegram.send_message(
+                    f"✅ *EOD Complete*\n\n"
+                    f"  • Success: {metrics['success']}/{metrics['total']}\n"
+                    f"  • Records: {metrics['records']}\n"
+                    f"  • Rate: {metrics['success_rate']}%"
+                )
+        
+    except Exception as e:
+        logger.error(f"❌ batch-today failed: {e}", exc_info=True)
+        if telegram:
+            await telegram.send_message(
+                f"❌ *Sync Failed*\n\nError: {str(e)}"
+            )
+
+
+
+@router.get("/batch-today")
+async def sync_batch_today():
+    """
+    📅 SMART BATCH SYNC: Context-aware sync for today's data.
+    
+    **Intelligent Behavior:**
+    
+    🕐 **During Trading Hours (9:00-15:00):**
+    - Syncs REALTIME prices for priority symbols only
+    - Uses `stock_data_detail_config` table for symbol list
+    - Fast updates (intraday/realtime API)
+    - Perfect for monitoring active positions
+    
+    📊 **After Market Close (>15:00):**
+    - Full EOD batch sync for ALL symbols
+    - Uses `stock_config` table for complete list
+    - Historical OHLCV data with volume
+    - Ready for indicators calculation
+    
+    **Database Tables Used:**
+    - `stock_data_detail_config`: Priority symbols (intraday mode)
+    - `stock_config`: All symbols (EOD mode)
+    - `stock_data`: OHLCV storage
+    - `stock_realtime_price`: Live prices (trading hours)
+    
+    **Optimized for:**
+    - ✅ Real-time tracking during market hours
+    - ✅ Complete EOD data after close
+    - ✅ Minimal API calls (context-aware)
+    - ✅ PostgreSQL 1GB RAM friendly
+    
+    **Returns:**
+    - Immediate 200 response (background task)
+    - Telegram notifications on completion
+    - Different messages for intraday vs EOD mode
+    
+    **Recommended Schedule:**
+    ```bash
+    # Intraday updates every 5 minutes (9:00-15:00)
+    */5 9-14 * * 1-5 curl http://localhost:8000/v1/sync/batch-today
+    
+    # EOD sync after market close (15:30)
+    30 15 * * 1-5 curl http://localhost:8000/v1/sync/batch-today
+    ```
+    
+    **Architecture:**
+    - Context-aware: Behavior changes based on time
+    - Stateless: No session state
+    - Config-driven: Different symbol lists per mode
+    - Optimized: Minimal load on 1GB PostgreSQL
+    """
+    from datetime import datetime, time as dt_time
+    
+    try:
+        # Determine mode based on current time
+        now = datetime.now()
+        current_time = now.time()
+        market_open = dt_time(9, 0)
+        market_close = dt_time(15, 0)
+        
+        is_trading_hours = market_open <= current_time <= market_close
+        mode = "INTRADAY" if is_trading_hours else "EOD"
+        
+        # Start background sync task
+        asyncio.create_task(run_batch_today_background())
+        
+        return {
+            "status": "accepted",
+            "message": f"Smart sync started in background ({mode} mode)",
+            "date": date.today().isoformat(),
+            "time": now.strftime("%H:%M:%S"),
+            "mode": mode,
+            "scope": "Priority symbols (realtime)" if is_trading_hours else "All symbols (EOD)",
+            "timestamp": now.isoformat(),
+            "note": "Check Telegram for completion notifications"
+        }
+        
+    except Exception as e:
+        raise HTTPException(
+            status_code=500, 
+            detail=f"Failed to start smart sync: {str(e)}"
         )
 
 

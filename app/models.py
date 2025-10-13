@@ -1,5 +1,5 @@
 """SQLAlchemy ORM models."""
-from datetime import date, datetime
+from datetime import date as date_type, datetime
 from decimal import Decimal
 from typing import Optional
 
@@ -163,7 +163,7 @@ class SyncLog(Base):
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
     sync_type: Mapped[str] = mapped_column(String(50), nullable=False)
     symbol: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
-    sync_date: Mapped[date] = mapped_column(Date, nullable=False)
+    sync_date: Mapped[date_type] = mapped_column(Date, nullable=False)
     start_time: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
     end_time: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
     status: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
@@ -184,9 +184,83 @@ class MissingDay(Base):
         {"schema": "vni"}
     )
     
-    date: Mapped[date] = mapped_column(Date, primary_key=True)
+    date: Mapped[date_type] = mapped_column(Date, primary_key=True)
     reason: Mapped[str] = mapped_column(String(255), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
     
     def __repr__(self) -> str:
         return f"<MissingDay(date={self.date}, reason={self.reason})>"
+
+
+class IndicatorValue(Base):
+    """
+    Vertical format indicator storage - one row per indicator value.
+    
+    Design:
+    - Flexible schema - add new indicators without ALTER TABLE
+    - Efficient for sparse data
+    - Easy to extend
+    """
+    
+    __tablename__ = "indicator_values"
+    __table_args__ = (
+        Index("idx_indicator_values_symbol", "symbol"),
+        Index("idx_indicator_values_date", "date"),
+        Index("idx_indicator_values_indicator", "indicator_name"),
+        Index("idx_indicator_values_symbol_date", "symbol", "date"),
+        Index("idx_indicator_values_symbol_indicator", "symbol", "indicator_name"),
+        {"schema": "vni", "extend_existing": True}
+    )
+    
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    symbol: Mapped[str] = mapped_column(String(10), nullable=False)
+    date: Mapped[date_type] = mapped_column(Date, nullable=False)
+    indicator_name: Mapped[str] = mapped_column(String(50), nullable=False)
+    value_numeric: Mapped[Optional[Decimal]] = mapped_column(DECIMAL(18, 6), nullable=True)
+    value_text: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)
+    calculated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
+    
+    def __repr__(self) -> str:
+        return f"<IndicatorValue(symbol={self.symbol}, date={self.date}, indicator={self.indicator_name})>"
+
+
+class IndicatorCalculationLog(Base):
+    """Audit log for indicator calculations per symbol."""
+    
+    __tablename__ = "indicator_calculation_log"
+    __table_args__ = (
+        Index("idx_calc_log_symbol", "symbol"),
+        Index("idx_calc_log_type", "calculation_type"),
+        Index("idx_calc_log_date", "calculated_at"),
+        {"schema": "vni", "extend_existing": True}
+    )
+    
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    symbol: Mapped[str] = mapped_column(String(10), nullable=False)
+    calculation_type: Mapped[str] = mapped_column(String(20), nullable=False)
+    from_date: Mapped[date_type] = mapped_column(Date, nullable=False)
+    to_date: Mapped[date_type] = mapped_column(Date, nullable=False)
+    records_calculated: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    duration_seconds: Mapped[Decimal] = mapped_column(DECIMAL(10, 2), nullable=False)
+    status: Mapped[str] = mapped_column(String(20), nullable=False)
+    error_message: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    calculated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
+    
+    def __repr__(self) -> str:
+        return f"<IndicatorCalculationLog(symbol={self.symbol}, type={self.calculation_type}, status={self.status})>"
+
+    
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    symbol: Mapped[str] = mapped_column(String(20), nullable=False)
+    calculation_type: Mapped[str] = mapped_column(String(50), nullable=False)
+    from_date: Mapped[date_type] = mapped_column(Date, nullable=False)
+    to_date: Mapped[date_type] = mapped_column(Date, nullable=False)
+    records_calculated: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    duration_seconds: Mapped[Decimal] = mapped_column(DECIMAL(10, 2), nullable=False)
+    status: Mapped[str] = mapped_column(String(20), nullable=False)
+    error_message: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    calculated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
+    
+    def __repr__(self) -> str:
+        return f"<IndicatorCalculationLog(symbol={self.symbol}, type={self.calculation_type}, status={self.status})>"
+

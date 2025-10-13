@@ -209,7 +209,7 @@ def _load_missing_days_sync() -> Set[date]:
     # For now, return hardcoded missing days
     # In production, you might want to load this from DB on startup
     missing_days = {
-        date(2025, 10, 13),  # KRX system upgrade
+        # date(2025, 10, 13),  # REMOVED: vnstock has data for this day
         date(2025, 12, 24),  # Christmas Eve
         date(2025, 12, 25),  # Christmas
         date(2025, 12, 31),  # New Year Eve

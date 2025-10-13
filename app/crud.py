@@ -468,3 +468,303 @@ async def is_date_missing(
     stmt = select(MissingDay).where(MissingDay.date == check_date)
     result = await session.execute(stmt)
     return result.scalar_one_or_none() is not None
+
+
+# ============================================================================
+# INDICATOR CRUD OPERATIONS
+# ============================================================================
+
+
+async def get_stock_data_for_indicators(
+    session: AsyncSession,
+    symbol: str,
+    from_date: Optional[date] = None,
+    to_date: Optional[date] = None,
+    limit: Optional[int] = None
+) -> List[Dict[str, Any]]:
+    """
+    Get stock price data for indicator calculation.
+    
+    Args:
+        session: Database session
+        symbol: Stock symbol
+        from_date: Start date (optional)
+        to_date: End date (optional)
+        limit: Maximum number of records (optional)
+        
+    Returns:
+        List of dictionaries with OHLCV data
+    """
+    stmt = (
+        select(
+            StockData.symbol,
+            StockData.date,
+            StockData.open,
+            StockData.high,
+            StockData.low,
+            StockData.close,
+            StockData.volume
+        )
+        .where(StockData.symbol == symbol)
+        .order_by(StockData.date.asc())
+    )
+    
+    if from_date:
+        from_dt = datetime.combine(from_date, datetime.min.time())
+        stmt = stmt.where(StockData.date >= from_dt)
+    
+    if to_date:
+        to_dt = datetime.combine(to_date, datetime.max.time())
+        stmt = stmt.where(StockData.date <= to_dt)
+    
+    if limit:
+        stmt = stmt.limit(limit)
+    
+    result = await session.execute(stmt)
+    rows = result.mappings().all()
+    
+    # Convert to list of dicts
+    return [dict(row) for row in rows]
+
+
+async def bulk_upsert_indicators(
+    session: AsyncSession,
+    rows: List[Dict[str, Any]]
+) -> int:
+    """
+    Bulk upsert indicator values (VERTICAL FORMAT) - OPTIMIZED.
+    
+    Uses PostgreSQL UPSERT (INSERT ... ON CONFLICT DO UPDATE).
+    Accepts wide-format data and converts to vertical format.
+    
+    OPTIMIZATION: Only stores NOT NULL and NOT NaN values to save space.
+    
+    Args:
+        session: Database session
+        rows: List of dictionaries with indicator data (wide format from calculator)
+        
+    Returns:
+        Number of indicator values inserted/updated
+    """
+    if not rows:
+        return 0
+    
+    from app.models import IndicatorValue
+    from sqlalchemy.dialects.postgresql import insert
+    import pandas as pd
+    import numpy as np
+    
+    # Convert wide format to vertical format
+    vertical_rows = []
+    for row in rows:
+        symbol = row.get('symbol')
+        date_val = row.get('date')
+        
+        # Convert datetime to date if needed
+        if isinstance(date_val, datetime):
+            date_val = date_val.date()
+        
+        # Extract all indicator values
+        for key, value in row.items():
+            if key in ['symbol', 'date']:
+                continue
+            
+            # ✅ OPTIMIZATION: Skip None, NaN, inf values (save storage)
+            if value is None or pd.isna(value) or (isinstance(value, float) and np.isinf(value)):
+                continue
+            
+            # Determine if numeric or text
+            if isinstance(value, str):
+                vertical_rows.append({
+                    'symbol': symbol,
+                    'date': date_val,
+                    'indicator_name': key,
+                    'value_numeric': None,
+                    'value_text': value
+                })
+            else:
+                vertical_rows.append({
+                    'symbol': symbol,
+                    'date': date_val,
+                    'indicator_name': key,
+                    'value_numeric': float(value),
+                    'value_text': None
+                })
+    
+    if not vertical_rows:
+        return 0
+    
+    # Batch insert with UPSERT
+    stmt = insert(IndicatorValue).values(vertical_rows)
+    
+    # Update on conflict
+    stmt = stmt.on_conflict_do_update(
+        constraint='uq_indicator_values',
+        set_={
+            'value_numeric': stmt.excluded.value_numeric,
+            'value_text': stmt.excluded.value_text,
+            'calculated_at': datetime.utcnow()
+        }
+    )
+    
+    result = await session.execute(stmt)
+    await session.commit()
+    
+    return len(vertical_rows)
+
+
+async def get_indicators(
+    session: AsyncSession,
+    symbol: str,
+    from_date: Optional[date] = None,
+    to_date: Optional[date] = None,
+    limit: Optional[int] = None
+) -> List[Dict[str, Any]]:
+    """
+    Get calculated indicators for a symbol (VERTICAL FORMAT -> WIDE FORMAT).
+    
+    Converts vertical storage to wide format for easy consumption.
+    
+    Args:
+        session: Database session
+        symbol: Stock symbol
+        from_date: Start date (optional)
+        to_date: End date (optional)
+        limit: Maximum number of date records (optional)
+        
+    Returns:
+        List of dictionaries with indicator data in wide format
+    """
+    from app.models import IndicatorValue
+    from sqlalchemy import func
+    
+    # Get distinct dates first
+    date_stmt = (
+        select(IndicatorValue.date)
+        .where(IndicatorValue.symbol == symbol)
+        .distinct()
+        .order_by(IndicatorValue.date.desc())
+    )
+    
+    if from_date:
+        date_stmt = date_stmt.where(IndicatorValue.date >= from_date)
+    if to_date:
+        date_stmt = date_stmt.where(IndicatorValue.date <= to_date)
+    if limit:
+        date_stmt = date_stmt.limit(limit)
+    
+    date_result = await session.execute(date_stmt)
+    dates = [row[0] for row in date_result.fetchall()]
+    
+    if not dates:
+        return []
+    
+    # Get all indicator values for these dates
+    stmt = (
+        select(IndicatorValue)
+        .where(
+            IndicatorValue.symbol == symbol,
+            IndicatorValue.date.in_(dates)
+        )
+        .order_by(IndicatorValue.date.desc(), IndicatorValue.indicator_name)
+    )
+    
+    result = await session.execute(stmt)
+    indicator_values = result.scalars().all()
+    
+    # Convert to wide format (pivot)
+    wide_data = {}
+    for iv in indicator_values:
+        date_key = str(iv.date)
+        if date_key not in wide_data:
+            wide_data[date_key] = {
+                'symbol': iv.symbol,
+                'date': iv.date
+            }
+        
+        # Use appropriate value
+        value = iv.value_text if iv.value_text is not None else iv.value_numeric
+        wide_data[date_key][iv.indicator_name] = value
+    
+    # Convert to list and sort by date descending
+    result_list = list(wide_data.values())
+    result_list.sort(key=lambda x: x['date'], reverse=True)
+    
+    return result_list
+
+
+async def delete_indicators_in_range(
+    session: AsyncSession,
+    symbol: str,
+    from_date: date,
+    to_date: date
+) -> int:
+    """
+    Delete indicators for a symbol in a date range (for backdate recalculation).
+    
+    Args:
+        session: Database session
+        symbol: Stock symbol
+        from_date: Start date
+        to_date: End date
+        
+    Returns:
+        Number of indicator values deleted
+    """
+    from sqlalchemy import delete
+    from app.models import IndicatorValue
+    
+    stmt = delete(IndicatorValue).where(
+        IndicatorValue.symbol == symbol,
+        IndicatorValue.date >= from_date,
+        IndicatorValue.date <= to_date
+    )
+    
+    result = await session.execute(stmt)
+    await session.commit()
+    
+    return result.rowcount or 0
+
+
+async def log_indicator_calculation(
+    session: AsyncSession,
+    symbol: str,
+    calculation_type: str,
+    from_date: date,
+    to_date: date,
+    records_calculated: int,
+    duration_seconds: float,
+    status: str = "success",
+    error_message: Optional[str] = None
+) -> None:
+    """
+    Log indicator calculation to audit table.
+    
+    Args:
+        session: Database session
+        symbol: Stock symbol
+        calculation_type: Type of calculation (daily/backdate)
+        from_date: Start date
+        to_date: End date
+        records_calculated: Number of indicator values calculated
+        duration_seconds: Calculation duration in seconds
+        status: Calculation status
+        error_message: Error message if failed
+    """
+    from app.models import IndicatorCalculationLog
+    from decimal import Decimal
+    
+    log_entry = IndicatorCalculationLog(
+        symbol=symbol,
+        calculation_type=calculation_type,
+        from_date=from_date,
+        to_date=to_date,
+        records_calculated=records_calculated,
+        duration_seconds=Decimal(str(duration_seconds)),
+        status=status,
+        error_message=error_message
+    )
+    
+    session.add(log_entry)
+    await session.commit()
+
