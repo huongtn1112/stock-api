@@ -778,3 +778,84 @@ async def log_indicator_calculation(
     session.add(log_entry)
     await session.commit()
 
+
+async def get_trading_days(
+    session: AsyncSession,
+    from_date: date,
+    to_date: date
+) -> List[date]:
+    """
+    Get list of trading days (dates with stock data) in date range.
+    
+    Args:
+        session: Database session
+        from_date: Start date
+        to_date: End date
+        
+    Returns:
+        List of trading dates (sorted ascending)
+    """
+    from app.models import StockData
+    
+    stmt = (
+        select(StockData.date)
+        .where(
+            StockData.date >= from_date,
+            StockData.date <= to_date
+        )
+        .distinct()
+        .order_by(StockData.date)
+    )
+    
+    result = await session.execute(stmt)
+    trading_days = [row[0] for row in result.fetchall()]
+    
+    return trading_days
+
+
+async def get_stock_data_range(
+    session: AsyncSession,
+    symbol: str,
+    from_date: date,
+    to_date: date
+) -> List[Dict[str, Any]]:
+    """
+    Get stock data for a symbol in date range (for indicator calculation).
+    
+    Args:
+        session: Database session
+        symbol: Stock symbol
+        from_date: Start date
+        to_date: End date
+        
+    Returns:
+        List of stock data records (OHLCV format)
+    """
+    stmt = (
+        select(StockData)
+        .where(
+            StockData.symbol == symbol,
+            StockData.date >= from_date,
+            StockData.date <= to_date
+        )
+        .order_by(StockData.date)
+    )
+    
+    result = await session.execute(stmt)
+    stock_data = result.scalars().all()
+    
+    # Convert to dict format for indicator calculator
+    data_list = [
+        {
+            "date": row.date,
+            "open": float(row.open) if row.open else None,
+            "high": float(row.high) if row.high else None,
+            "low": float(row.low) if row.low else None,
+            "close": float(row.close) if row.close else None,
+            "volume": int(row.volume) if row.volume else 0
+        }
+        for row in stock_data
+    ]
+    
+    return data_list
+
