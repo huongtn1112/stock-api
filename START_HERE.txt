@@ -1,0 +1,167 @@
+```
+╔════════════════════════════════════════════════════════════════════╗
+║                                                                    ║
+║     🚨 DATABASE RECOVERY - QUICK START GUIDE                      ║
+║                                                                    ║
+╚════════════════════════════════════════════════════════════════════╝
+
+📌 TÌNH HUỐNG: Database của bạn bị off vài ngày → missing data
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 GIẢI PHÁP NHANH NHẤT:
+
+   ./scripts/quick_recovery.sh
+
+   → Interactive wizard sẽ hướng dẫn bạn từng bước:
+      1. Check health
+      2. Analyze missing data  
+      3. Sync missing data
+      4. Verify results
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📖 HOẶC THỰC HIỆN THU CÔNG:
+
+   1️⃣ CHECK MISSING DATA
+   
+      python scripts/check_missing_data.py --days 90
+      
+      → Hiển thị report chi tiết:
+         - Symbols nào bị thiếu data
+         - Mức độ nghiêm trọng (CRITICAL/HIGH/MEDIUM/LOW)
+         - Coverage percentage
+
+   2️⃣ CHECK DATABASE HEALTH
+   
+      curl http://localhost:8000/health/detailed
+      
+      → Kiểm tra:
+         - Database connection
+         - Database size (free tier: 1GB limit)
+         - Data freshness
+         - Missing data
+         - Table statistics
+
+   3️⃣ SYNC MISSING DATA
+   
+      ./scripts/sync_missing_data.sh 1 sequential
+      
+      → Sync 1 năm gần nhất, sequential mode (an toàn cho free tier)
+      
+      Hoặc dùng API:
+      
+      curl -X POST http://localhost:8000/admin/sync-all-missing \
+        -H "Content-Type: application/json" \
+        -d '{"years_back": 1, "parallel": true, "max_workers": 2}'
+
+   4️⃣ VERIFY KẾT QUẢ
+   
+      python scripts/check_missing_data.py --days 30
+      curl http://localhost:8000/health/detailed
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 TÀI LIỆU CHI TIẾT:
+
+   • COMPLETION_CHECKLIST.md           → Tóm tắt hoàn thành
+   • MISSING_DATA_RECOVERY.md          → Hướng dẫn chi tiết recovery
+   • DB_HEALTH_GUIDE.md                → Health monitoring guide
+   • scripts/cheatsheet.sh             → Quick reference commands
+   
+   Xem tất cả commands:
+   
+      ./scripts/cheatsheet.sh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🛠️ TOOLS CÓ SẴN:
+
+   Scripts:
+   ✅ check_missing_data.py    → Phân tích missing data chi tiết
+   ✅ sync_missing_data.sh     → Sync helper script
+   ✅ quick_recovery.sh        → Interactive recovery wizard
+   ✅ test_health_apis.sh      → Test API endpoints
+   ✅ cheatsheet.sh            → Quick reference guide
+   
+   APIs:
+   ✅ GET  /health             → Basic health check
+   ✅ GET  /health/database    → DB connection check
+   ✅ GET  /health/detailed    → Full health report + alerts
+   ✅ POST /admin/sync-all-missing → Sync missing data
+   ✅ GET  /admin/stats        → Database statistics
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ LƯU Ý CHO FREE TIER (1GB RAM, 1 CPU):
+
+   • Ưu tiên sequential mode thay vì parallel
+   • Max workers: 2-3 (không nên > 3)
+   • Giữ data tối đa 3-5 năm
+   • Monitor database size thường xuyên
+   • Vacuum database định kỳ
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🤔 TROUBLESHOOTING:
+
+   Problem: Script không chạy được
+   Solution: pip install -r requirements.txt
+   
+   Problem: API không response
+   Solution: uvicorn app.main:app --reload
+   
+   Problem: Database connection failed
+   Solution: Check .env file → DATABASE_URL
+   
+   → Xem thêm: MISSING_DATA_RECOVERY.md (Troubleshooting section)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 AUTOMATION (Khuyến nghị):
+
+   # Setup cron job để tự động sync mỗi ngày
+   crontab -e
+   
+   # Daily sync (4 PM, sau khi đóng cửa)
+   0 16 * * 1-5 /path/to/stock-api/scripts/sync_missing_data.sh 1 sequential
+   
+   # Weekly report (Monday 8 AM)
+   0 8 * * 1 python /path/to/stock-api/scripts/check_missing_data.py --save /var/log/report.json
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ CHECKLIST:
+
+   [ ] 1. Đọc COMPLETION_CHECKLIST.md để hiểu tổng quan
+   [ ] 2. Chạy ./scripts/cheatsheet.sh để xem commands
+   [ ] 3. Test: python scripts/check_missing_data.py --help
+   [ ] 4. Chạy recovery: ./scripts/quick_recovery.sh
+   [ ] 5. Setup automation (cron jobs)
+   [ ] 6. Bookmark documentation files
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 WORKFLOW KHUYẾN NGHỊ:
+
+   Daily:
+   • Morning:  curl http://localhost:8000/health/detailed
+   • Evening:  Auto sync via cron job
+   
+   Weekly:
+   • Review:   python scripts/check_missing_data.py --days 7
+   • Report:   Save JSON report for analysis
+   
+   Monthly:
+   • Cleanup:  Delete old data (> 3 years)
+   • Vacuum:   VACUUM FULL vni.stock_data;
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+                        🚀 READY TO GO!
+                        
+           Need help? Check scripts/cheatsheet.sh
+                Version: 2.1.0 | 2025-11-04
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```

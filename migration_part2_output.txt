@@ -1,0 +1,10 @@
+psql:/home/huongtn/git/stock-api/migrations/005_optimize_indicator_storage_part2.sql:8: NOTICE:  table "indicator_values_v2" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+psql:/home/huongtn/git/stock-api/migrations/005_optimize_indicator_storage_part2.sql:54: ERROR:  functions in index predicate must be marked IMMUTABLE
+psql:/home/huongtn/git/stock-api/migrations/005_optimize_indicator_storage_part2.sql:60: NOTICE:  Optimized table created with 5 indexes
+DO
